@@ -172,6 +172,7 @@ button.card.on{border-color:#e2a400;background:#fff4c4}
   <h2 class="title">Puppy Block<br><span>Christmas</span></h2>
   <p id="homeXmas"></p>
   <button class="go start" id="startBtn">▶ Start</button>
+  <p id="noJs" style="background:#fff3c4;color:#5a3a00;border-radius:14px;padding:10px 14px;max-width:420px;margin:10px auto;font-weight:700">If Start does nothing, this window can't run games. Open the game's claude.ai page in your web browser instead.</p>
   <p class="small" id="homeNow"></p>
   <div class="row"><button class="back" id="chPup">🐶 Change puppy</button><button class="back" id="chMode">🎨 Change mode</button></div>
 </div>
@@ -1434,7 +1435,7 @@ window.__pbScr=(wx,wy)=>{const r=cv.getBoundingClientRect();return[r.left+(wx-ca
 window.__pbA=()=>animals.map(a=>({k:a.k,x:a.x,y:a.y,pet:!!a.pet,shelter:!!a.shelter}));
 window.__pbV=()=>villagers.map(v=>({n:v.p.name,x:v.x,y:v.y}));
 window.__pb=()=>({mode,zoom,gm,playing,brush,sled:!!(player&&player.sled),ride:!!(player&&player.ride),photos:photos.length,pup,tab,sel,sheet:sheetOpen,undo:undo.length,food,hp,cookies});
-homeText();resize();requestAnimationFrame(loop);
+homeText();resize();requestAnimationFrame(loop);{const nj=document.getElementById('noJs');if(nj)nj.remove()}
 }
 </script>
 </body>
