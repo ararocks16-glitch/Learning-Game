@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, giggly, big and simple — made for a 6-year-old on Christmas morning.
-   IDEA: a snowy toy box world where a puppy digs and builds and hunts for hidden presents.
-   PICTURE: the game itself fills the screen: snowy hills, pine trees, falling snow, a wagging puppy.
+   IDEA: a snowy toy box world with a puppy village, where a puppy digs, builds and hunts for hidden presents.
+   PICTURE: the game itself fills the screen: snowy hills, a little village, falling snow, a wagging puppy.
    COLOUR and TYPE: night-sky navy, snow white, holly red accent, pine green; Baloo 2, round and friendly.
    LAYOUT: small title bar, big game, chunky touch buttons underneath. */
 :root{color-scheme:light dark;--bg:#13254a;--ink:#fff;--red:#e23b3b;--green:#2f8f4e;--gold:#ffd23f}
@@ -17,10 +17,11 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Baloo 2",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-header{display:flex;align-items:center;gap:12px;padding:6px 14px;background:#0d1b38;flex-wrap:wrap}
+header{display:flex;align-items:center;gap:10px;padding:6px 14px;background:#0d1b38;flex-wrap:wrap}
 header h1{font-size:clamp(20px,4vw,30px);margin:0;line-height:1.05;font-weight:800}
 header h1 span{color:var(--red)}
-.gifts{margin-left:auto;font-size:20px;font-weight:700;background:#ffffff1a;border-radius:99px;padding:2px 14px;white-space:nowrap}
+.pill{font-size:20px;font-weight:700;background:#ffffff1a;border-radius:99px;padding:2px 14px;white-space:nowrap}
+#gifts{margin-left:auto}
 .hbtn{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:12px;padding:6px 12px;min-height:40px;background:#ffffff22;color:#fff;cursor:pointer}
 #wrap{flex:1;position:relative}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -31,9 +32,11 @@ header h1 span{color:var(--red)}
 .mode{font:inherit;font-weight:800;font-size:18px;height:64px;padding:0 16px;border-radius:18px;border:3px solid transparent;background:#ffffff1f;color:#fff;cursor:pointer}
 .mode.on{border-color:var(--gold);background:#ffd23f33}
 .blocks{display:flex;gap:6px;overflow-x:auto;padding:4px;max-width:100%}
-.blk{flex:none;width:52px;height:52px;border-radius:12px;border:3px solid transparent;cursor:pointer;padding:0;background:none}
+.blk{flex:none;position:relative;width:52px;height:52px;border-radius:12px;border:3px solid transparent;cursor:pointer;padding:0;background:none}
 .blk.on{border-color:var(--gold);transform:scale(1.08)}
+.blk.empty canvas{opacity:.3}
 .blk canvas{width:100%;height:100%;border-radius:8px;display:block}
+.blk b{position:absolute;right:-2px;bottom:-4px;background:#0d1b38;color:#fff;font-size:14px;border-radius:8px;padding:0 5px;line-height:1.3}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .screen{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#24407a,#0b1630);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;z-index:5;text-align:center;overflow:auto}
 .screen h2{font-size:clamp(32px,7vw,52px);margin:0;line-height:1.05;text-wrap:balance}
@@ -42,9 +45,19 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pup{font:inherit;color:#fff;background:#ffffff14;border:4px solid #ffffff33;border-radius:22px;padding:10px;cursor:pointer;font-size:22px;font-weight:800}
 .pup:hover,.pup:focus-visible{border-color:var(--gold);background:#ffd23f22}
 .pup canvas{width:100%;aspect-ratio:1;display:block}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;width:min(620px,100%)}
+.gm{font:inherit;color:#fff;border:4px solid #ffffff33;border-radius:24px;padding:18px;cursor:pointer;text-align:center}
+.gm:hover,.gm:focus-visible{border-color:var(--gold)}
+.gm strong{display:block;font-size:32px;line-height:1.1}
+.gm span{display:block;font-size:17px;margin-top:6px}
+.gm i{display:block;font-style:normal;font-size:54px;line-height:1.1}
+#gmC{background:#2f8f4e}#gmS{background:#b83a2e}
 .go{font:inherit;font-size:24px;font-weight:800;border:0;border-radius:20px;padding:12px 30px;background:var(--red);color:#fff;cursor:pointer;min-height:60px}
-#toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#13254a;font-weight:800;font-size:22px;padding:8px 22px;border-radius:20px;box-shadow:0 6px 20px #0006;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.back{font:inherit;font-size:17px;font-weight:700;border:0;border-radius:14px;padding:8px 18px;min-height:44px;background:#ffffff22;color:#fff;cursor:pointer}
+#toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#13254a;font-weight:800;font-size:22px;padding:8px 22px;border-radius:20px;box-shadow:0 6px 20px #0006;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
 #toast.show{opacity:1}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:8px}
+.zoom button{font:inherit;font-weight:800;font-size:30px;width:56px;height:56px;border-radius:16px;border:0;background:#0d1b38cc;color:#fff;cursor:pointer}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 @media(max-width:600px){.big{width:56px;height:56px}.mode{height:56px;font-size:16px;padding:0 10px}}
 </style>
@@ -52,10 +65,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <body>
 <header>
   <h1>Puppy Block <span>Christmas</span></h1>
-  <button class="hbtn" id="pupBtn">Change puppy</button>
-  <div class="gifts" id="gifts">🎁 0 / 12</div>
+  <button class="hbtn" id="menuBtn">Menu</button>
+  <div class="pill" id="gifts">🎁 0 / 12</div>
+  <div class="pill" id="hearts" hidden></div>
 </header>
-<div id="wrap"><canvas id="c"></canvas><div id="toast"></div></div>
+<div id="wrap">
+  <canvas id="c"></canvas><div id="toast"></div>
+  <div class="zoom" id="zoom" hidden>
+    <button id="zIn" aria-label="Zoom in">＋</button>
+    <button id="zOut" aria-label="Zoom out">－</button>
+  </div>
+</div>
 <div class="bar">
   <div class="pad">
     <button class="big" id="bL" aria-label="Walk left">◀</button>
@@ -64,13 +84,22 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   </div>
   <button class="mode on" id="mDig">⛏ Dig</button>
   <button class="mode" id="mBuild">🧱 Build</button>
+  <button class="mode" id="eat" hidden>🍎 Eat</button>
   <div class="blocks" id="blocks"></div>
 </div>
 
 <div class="screen" id="start">
   <h2>Pick your puppy!</h2>
-  <p>Dig, build and find all 12 hidden Christmas presents.</p>
+  <p>Dig, build, visit the puppy village and find all 12 hidden Christmas presents.</p>
   <div class="pups" id="pups"></div>
+</div>
+<div class="screen" id="modeScr" hidden>
+  <h2>How do you want to play?</h2>
+  <div class="modes">
+    <button class="gm" id="gmC"><i>🎨</i><strong>Creative</strong><span>Build anything you want. Blocks never run out. Zoom in and out!</span></button>
+    <button class="gm" id="gmS"><i>❤️</i><strong>Survival</strong><span>Dig to collect blocks. Watch your hearts and eat apples.</span></button>
+  </div>
+  <button class="back" id="backPup">◀ Pick a different puppy</button>
 </div>
 <div class="screen" id="win" hidden>
   <h2>You found every present! 🎄</h2>
@@ -86,62 +115,88 @@ const PUPS=[
   {name:'Cocoa',fur:'#7a4a2c',dark:'#5b331b',belly:'#c79a74',ear:'#4a2814',spot:null},
   {name:'Maple',fur:'#c8552d',dark:'#9a3a1a',belly:'#f2d2b6',ear:'#8a2f12',spot:'#f2d2b6'}
 ];
+const TOWN=[
+  {name:'Juniper',fur:'#d9d2c3',dark:'#b0a796',belly:'#fff',ear:'#8c7a64',spot:null,hat:'Elf hat'},
+  {name:'Otis',fur:'#3b3b3b',dark:'#222',belly:'#c9a06a',ear:'#222',spot:null,hat:'Red scarf'},
+  {name:'Hazel',fur:'#b5835a',dark:'#8a5f3c',belly:'#efd8bd',ear:'#6e4528',spot:'#efd8bd',hat:'Santa hat'},
+  {name:'Bean',fur:'#f0e6d0',dark:'#cbbf9f',belly:'#fff',ear:'#c98b4a',spot:'#c98b4a',hat:'Gold bow'}
+];
+const NICE=['Merry Christmas!','I love your hat!','You are a great builder!','Want to see my house?','Happy holidays, friend!','The snow is so pretty!','Thanks for visiting our village!','You are very kind!'];
 const HATS=['Santa hat','Reindeer antlers','Red scarf','Elf hat','Gold bow','Snowflake crown'];
-// block types: 0 air, 1 snow-grass, 2 dirt, 3 stone, 4 wood, 5 leaves, 6 brick, 7 glass, 8 lights, 9 gold, 10 sand, 11 ice, 12 bedrock, 13 present, 14 snow
-const B={1:{c:'#6b4423',top:'#fafcff'},2:{c:'#7a4f2b'},3:{c:'#8a8f98'},4:{c:'#8b5a2b'},5:{c:'#2f8f4e'},6:{c:'#b83a2e'},7:{c:'#bfe6ff'},8:{c:'#1f5e35'},9:{c:'#f2c230'},10:{c:'#e7d29a'},11:{c:'#9ad8f0'},12:{c:'#33363d'},14:{c:'#f4f8ff'}};
-const PAL=[14,2,3,4,5,6,7,8,9,10,11];
-const W=140,H=44;
-let world,player,gifts,found,hats,pup=0,mode='dig',sel=14,cam={x:0,y:0},parts=[],snow=[],t=0;
-const cv=document.getElementById('c'),cx=cv.getContext('2d');
-let TS=40,dpr=1;
+// block types: 0 air, 1 snow-grass, 2 dirt, 3 stone, 4 wood, 5 leaves, 6 brick, 7 glass, 8 lights, 9 gold, 10 sand, 11 ice, 12 bedrock, 13 present, 14 snow, 15 planks
+const B={1:{c:'#6b4423',top:'#fafcff'},2:{c:'#7a4f2b'},3:{c:'#8a8f98'},4:{c:'#8b5a2b'},5:{c:'#2f8f4e'},6:{c:'#b83a2e'},7:{c:'#bfe6ff'},8:{c:'#1f5e35'},9:{c:'#f2c230'},10:{c:'#e7d29a'},11:{c:'#9ad8f0'},12:{c:'#33363d'},14:{c:'#f4f8ff'},15:{c:'#c8945a'}};
+const PAL=[14,2,3,4,15,5,6,7,8,9,10,11];
+const NAMES={1:'dirt',2:'dirt',3:'stone',4:'wood',5:'leaves',6:'brick',7:'glass',8:'lights',9:'gold',10:'sand',11:'ice',14:'snow',15:'planks'};
+const W=160,H=44,VX0=28,VX1=74,GROUND=20,MAXH=5;
+let world,player,gifts,found,hats,pup=0,gm='creative',inv={},food=0,hp=MAXH,zoom=1,spawn={x:30,y:18};
+let villagers=[],mode='dig',sel=14,cam={x:0,y:0},parts=[],snow=[],t=0,playing=false;
+const $=id=>document.getElementById(id);
+const cv=$('c'),cx=cv.getContext('2d');
+let TS=40,BASE=40,dpr=1;
 
 function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function get(x,y){if(x<0||x>=W||y>=H)return 12;if(y<0)return 0;return world[y*W+x]}
+function set(x,y,v){if(x>=0&&x<W&&y>=0&&y<H)world[y*W+x]=v}
+function solid(v){return v!==0&&v!==13}
+function surf(x){let y=0;while(y<H&&!solid(get(x,y)))y++;return y}
+
+function house(x0,w,wall,roof){
+  const g=GROUND,hh=4;
+  for(let x=x0;x<x0+w;x++)set(x,g,15); // floor
+  for(let y=g-hh;y<g;y++){set(x0,y,wall);set(x0+w-1,y,wall)}
+  set(x0,g-1,0);set(x0,g-2,0); // front door
+  set(x0+w-1,g-2,7); // back window
+  for(let x=x0+1;x<x0+w-1;x++)set(x,g-hh,wall);
+  set(x0+2,g-hh,7);set(x0+w-3,g-hh,7); // skylights
+  for(let i=0;i<=Math.ceil(w/2);i++)for(let x=x0-1+i;x<=x0+w-i;x++)set(x,g-hh-1-i,roof);
+  set(x0+Math.floor(w/2),g-1,8); // a glowing lamp inside
+}
 function gen(){
   const r=rnd(Date.now()%100000+7);
   world=new Uint8Array(W*H);
-  const hs=[];
-  const a=r()*6,b=r()*6;
+  const hs=[];const a=r()*6,b=r()*6;
   for(let x=0;x<W;x++){
-    const h=Math.round(20+Math.sin(x/9+a)*3+Math.sin(x/4.3+b)*1.5);
+    let h=Math.round(GROUND+Math.sin(x/9+a)*3+Math.sin(x/4.3+b)*1.5);
+    if(x>=VX0-3&&x<=VX1+3){const e=Math.min(x-(VX0-3),(VX1+3)-x);h=e>=3?GROUND:Math.round(h+(GROUND-h)*e/3)}
     hs.push(h);
-    for(let y=h;y<H;y++){
-      let v=y===h?1:y<h+4?2:3;
-      if(y===H-1)v=12;
-      set(x,y,v);
-    }
+    for(let y=h;y<H;y++){let v=y===h?1:y<h+4?2:3;if(v===3&&r()<.04)v=9;if(y===H-1)v=12;set(x,y,v)}
   }
-  // ice pond
-  const px=60+Math.floor(r()*20);for(let x=px;x<px+6;x++)set(x,hs[x],11);
+  // village: 3 houses, a path and a big Christmas tree
+  house(VX0+2,7,6,4);house(VX0+13,8,15,6);house(VX0+25,7,4,6);
+  for(let x=VX0;x<=VX1;x++)if(get(x,GROUND)===1)set(x,GROUND,10);
+  const tx=VX1-6;
+  for(let i=1;i<=2;i++)set(tx,GROUND-i,4);
+  for(let row=0;row<6;row++){const half=3-Math.floor(row/2);for(let dx=-half;dx<=half;dx++)set(tx+dx,GROUND-3-row,(dx+row)%3===0?8:5)}
+  set(tx,GROUND-9,9);
+  // ice pond, away from the village
+  const px=100+Math.floor(r()*30);for(let x=px;x<px+6;x++)set(x,hs[x],11);
   // trees
   for(let x=4;x<W-4;x+=6+Math.floor(r()*6)){
-    if(x>=px-1&&x<px+7)continue;
+    if((x>=VX0-4&&x<=VX1+4)||(x>=px-1&&x<px+7))continue;
     const g=hs[x];const th=4+Math.floor(r()*2);
     for(let i=1;i<=th;i++)set(x,g-i,4);
-    for(let dy=-2;dy<=1;dy++)for(let dx=-2;dx<=2;dx++){
-      if(Math.abs(dx)+Math.abs(dy)>3)continue;
-      const tx=x+dx,ty=g-th-1+dy;if(get(tx,ty)===0)set(tx,ty,5);
-    }
+    for(let dy=-2;dy<=1;dy++)for(let dx=-2;dx<=2;dx++){if(Math.abs(dx)+Math.abs(dy)>3)continue;const tx2=x+dx,ty=g-th-1+dy;if(get(tx2,ty)===0)set(tx2,ty,5)}
     set(x,g-th-3,5);
   }
   // presents: 6 on top, 6 buried
   gifts=[];const used=new Set();
   while(gifts.length<12){
-    const x=6+Math.floor(r()*(W-12));if(used.has(x)||(x>=px&&x<px+6)||Math.abs(x-10)<3)continue;used.add(x);
-    let y;
-    if(gifts.length<6){y=hs[x]-1;while(get(x,y)!==0)y--;}
-    else y=hs[x]+2+Math.floor(r()*(H-hs[x]-5));
+    const x=4+Math.floor(r()*(W-8));if(used.has(x)||(x>=px&&x<px+6)||(x>=VX0&&x<=VX1))continue;used.add(x);
+    let y;if(gifts.length<6){y=hs[x]-1;while(get(x,y)!==0)y--}else y=hs[x]+2+Math.floor(r()*(H-hs[x]-5));
     set(x,y,13);gifts.push({x,y,col:['#e23b3b','#2f8fd8','#9b4fd8','#2fb86a','#ff8a1f','#e23ba0'][gifts.length%6]});
   }
-  found=0;hats=[];
-  let sy=hs[10]-1;while(get(10,sy)!==0)sy--;
-  player={x:10.1,y:sy-0.95,vx:0,vy:0,face:1,ground:false,walk:0};
+  found=0;hats=[];inv={};food=gm==='survival'?2:0;hp=MAXH;
+  spawn={x:VX0+.5,y:GROUND-.95};
+  player={x:spawn.x,y:spawn.y,vx:0,vy:0,face:1,ground:false,walk:0};
+  makeVillagers();
 }
-function get(x,y){if(x<0||x>=W||y>=H)return 12;if(y<0)return 0;return world[y*W+x]}
-function set(x,y,v){if(x>=0&&x<W&&y>=0&&y<H)world[y*W+x]=v}
-function solid(v){return v!==0&&v!==13}
+function makeVillagers(){villagers=TOWN.map((p,i)=>({p,x:VX0+6+i*10+.5,y:GROUND-.95,vx:0,vy:0,face:1,ground:false,walk:0,dir:0,think:1+i,say:'',sayT:0,gave:0}))}
 
-function save(){try{localStorage.setItem('pupblocks',JSON.stringify({w:Array.from(world),g:gifts,f:found,h:hats,p:pup,pl:{x:player.x,y:player.y}}))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem('pupblocks'));if(!s||s.w.length!==W*H)return false;world=Uint8Array.from(s.w);gifts=s.g;found=s.f;hats=s.h;pup=s.p;player={x:s.pl.x,y:s.pl.y,vx:0,vy:0,face:1,ground:false,walk:0};return true}catch(e){return false}}
+const key=()=>'pupblocks-'+gm;
+function save(){if(!world)return;try{localStorage.setItem(key(),JSON.stringify({w:Array.from(world),g:gifts,f:found,h:hats,inv,food,hp,pl:{x:player.x,y:player.y}}));localStorage.setItem('pupblocks-pup',pup)}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(key()));if(!s||s.w.length!==W*H)return false;world=Uint8Array.from(s.w);gifts=s.g;found=s.f;hats=s.h;inv=s.inv||{};food=s.food||0;hp=s.hp||MAXH;
+  spawn={x:VX0+.5,y:GROUND-.95};player={x:s.pl.x,y:s.pl.y,vx:0,vy:0,face:1,ground:false,walk:0};makeVillagers();return true}catch(e){return false}}
+try{const p=+localStorage.getItem('pupblocks-pup');if(p>=0&&p<PUPS.length)pup=p}catch(e){}
 
 // sound
 let ac=null;
@@ -150,13 +205,14 @@ function beep(f,d,type='sine',v=.15,delay=0){
 }
 function jingle(){[659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((f,i)=>f&&beep(f,.18,'triangle',.18,i*.13))}
 
-// drawing blocks
+// drawing
 function drawBlock(g,v,x,y,s){
   if(v===13)return;
   const d=B[v];g.fillStyle=d.c;g.fillRect(x,y,s,s);
   if(v===1){g.fillStyle=d.top;g.fillRect(x,y,s,s*.32);for(let i=0;i<4;i++){g.beginPath();g.arc(x+s*(.12+i*.26),y+s*.32,s*.1,0,Math.PI);g.fill()}}
-  else if(v===2||v===3){g.fillStyle=v===2?'#6a4222':'#767b84';for(let i=0;i<4;i++){const px=((i*37+x*0)%5)/5;g.fillRect(x+s*[.15,.6,.35,.75][i],y+s*[.2,.3,.65,.7][i],s*.14,s*.12)}}
+  else if(v===2||v===3){g.fillStyle=v===2?'#6a4222':'#767b84';for(let i=0;i<4;i++)g.fillRect(x+s*[.15,.6,.35,.75][i],y+s*[.2,.3,.65,.7][i],s*.14,s*.12)}
   else if(v===4){g.fillStyle='#6f4520';g.fillRect(x+s*.28,y,s*.08,s);g.fillRect(x+s*.64,y,s*.08,s)}
+  else if(v===15){g.fillStyle='#a87444';g.fillRect(x,y+s*.32,s,s*.05);g.fillRect(x,y+s*.66,s,s*.05);g.fillRect(x+s*.45,y,s*.05,s*.32);g.fillRect(x+s*.2,y+s*.37,s*.05,s*.29)}
   else if(v===5){g.fillStyle='#257a40';g.beginPath();g.arc(x+s*.3,y+s*.35,s*.18,0,7);g.arc(x+s*.72,y+s*.65,s*.16,0,7);g.fill();g.fillStyle='#fafcff';g.fillRect(x,y,s,s*.12)}
   else if(v===6){g.fillStyle='#e8d9c8';g.fillRect(x,y+s*.48,s,s*.05);g.fillRect(x+s*.5,y,s*.05,s*.48);g.fillRect(x+s*.2,y+s*.53,s*.05,s*.47)}
   else if(v===7){g.fillStyle='#ffffffaa';g.fillRect(x+s*.15,y+s*.15,s*.12,s*.4);g.strokeStyle='#8ec9ee';g.lineWidth=s*.06;g.strokeRect(x+s*.03,y+s*.03,s*.94,s*.94)}
@@ -169,33 +225,26 @@ function drawBlock(g,v,x,y,s){
 }
 function drawGift(g,gf,x,y,s){
   const bob=Math.sin(t*3+gf.x)*s*.05;
-  g.save();g.shadowColor='#ffd23f';g.shadowBlur=s*.5;
-  g.fillStyle=gf.col;g.fillRect(x+s*.12,y+s*.3+bob,s*.76,s*.62);g.restore();
+  g.save();g.shadowColor='#ffd23f';g.shadowBlur=s*.5;g.fillStyle=gf.col;g.fillRect(x+s*.12,y+s*.3+bob,s*.76,s*.62);g.restore();
   g.fillStyle='#ffd23f';g.fillRect(x+s*.44,y+s*.3+bob,s*.12,s*.62);g.fillRect(x+s*.12,y+s*.5+bob,s*.76,s*.1);
   g.beginPath();g.ellipse(x+s*.36,y+s*.24+bob,s*.13,s*.08,-.5,0,7);g.ellipse(x+s*.64,y+s*.24+bob,s*.13,s*.08,.5,0,7);g.fill();
 }
 function drawPup(g,p,x,y,s,face,walk,hatList){
-  // x,y = feet centre; s = size of one block
   g.save();g.translate(x,y);g.scale(face,1);
   const leg=Math.sin(walk)*s*.08;
   g.fillStyle=p.dark;
   [[-.28,leg],[-.12,-leg],[.14,leg],[.28,-leg]].forEach(([lx,o])=>{g.fillRect(lx*s-s*.05,-s*.28+o*.3,s*.1,s*.28)});
-  // tail (wags)
   g.strokeStyle=p.fur;g.lineWidth=s*.08;g.lineCap='round';g.beginPath();g.moveTo(-s*.34,-s*.45);g.quadraticCurveTo(-s*.5,-s*.6,-s*.46+Math.sin(t*12)*s*.08,-s*.78);g.stroke();
-  // body
   g.fillStyle=p.fur;g.beginPath();g.ellipse(0,-s*.42,s*.4,s*.2,0,0,7);g.fill();
   g.fillStyle=p.belly;g.beginPath();g.ellipse(s*.04,-s*.34,s*.26,s*.1,0,0,7);g.fill();
   if(p.spot){g.fillStyle=p.spot;g.beginPath();g.arc(-s*.15,-s*.5,s*.08,0,7);g.arc(s*.12,-s*.52,s*.05,0,7);g.fill()}
-  // head
   g.fillStyle=p.fur;g.beginPath();g.arc(s*.36,-s*.7,s*.22,0,7);g.fill();
   g.fillStyle=p.belly;g.beginPath();g.ellipse(s*.52,-s*.63,s*.13,s*.09,0,0,7);g.fill();
-  g.fillStyle='#222';g.beginPath();g.arc(s*.63,-s*.66,s*.045,0,7);g.fill(); // nose
-  g.beginPath();g.arc(s*.42,-s*.76,s*.035,0,7);g.fill(); // eye
+  g.fillStyle='#222';g.beginPath();g.arc(s*.63,-s*.66,s*.045,0,7);g.fill();
+  g.beginPath();g.arc(s*.42,-s*.76,s*.035,0,7);g.fill();
   g.fillStyle='#fff';g.beginPath();g.arc(s*.43,-s*.775,s*.012,0,7);g.fill();
-  g.fillStyle='#ff8aa0';g.beginPath();g.arc(s*.5,-s*.56,s*.035,0,Math.PI);g.fill(); // tongue
-  // floppy ear
+  g.fillStyle='#ff8aa0';g.beginPath();g.arc(s*.5,-s*.56,s*.035,0,Math.PI);g.fill();
   g.fillStyle=p.ear;g.beginPath();g.ellipse(s*.24,-s*.7,s*.07,s*.15,.3,0,7);g.fill();
-  // hats
   const hset=new Set(hatList||[]);
   if(hset.has('Red scarf')){g.fillStyle='#e23b3b';g.fillRect(s*.2,-s*.55,s*.26,s*.07);g.fillRect(s*.18,-s*.55,s*.06,s*.18)}
   if(hset.has('Gold bow')){g.fillStyle='#ffd23f';g.beginPath();g.moveTo(s*.3,-s*.55);g.lineTo(s*.2,-s*.62);g.lineTo(s*.2,-s*.48);g.moveTo(s*.3,-s*.55);g.lineTo(s*.4,-s*.62);g.lineTo(s*.4,-s*.48);g.fill()}
@@ -205,46 +254,77 @@ function drawPup(g,p,x,y,s,face,walk,hatList){
   else if(hset.has('Santa hat')){g.fillStyle='#e23b3b';g.beginPath();g.moveTo(s*.18,-s*.86);g.lineTo(s*.54,-s*.86);g.lineTo(s*.2,-s*1.14);g.fill();g.fillStyle='#fff';g.fillRect(s*.16,-s*.9,s*.4,s*.07);g.beginPath();g.arc(s*.2,-s*1.14,s*.06,0,7);g.fill()}
   g.restore();
 }
-function blockIcon(v){const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');drawBlock(g,v,0,0,48);return c}
+function blockIcon(v){const c=document.createElement('canvas');c.width=c.height=48;drawBlock(c.getContext('2d'),v,0,0,48);return c}
 
 // screens
-const pupsEl=document.getElementById('pups');
 PUPS.forEach((p,i)=>{
   const b=document.createElement('button');b.className='pup';
   const c=document.createElement('canvas');c.width=c.height=240;const g=c.getContext('2d');
   g.fillStyle='#fafcff';g.fillRect(0,180,240,60);drawPup(g,p,100,190,170,1,0,[]);
   b.appendChild(c);b.appendChild(document.createTextNode(p.name));
-  b.onclick=()=>{pup=i;document.getElementById('start').hidden=true;beep(880,.15,'triangle');beep(1175,.2,'triangle',.15,.1);save()};
-  pupsEl.appendChild(b);
+  b.onclick=()=>{pup=i;$('start').hidden=true;$('modeScr').hidden=false;beep(880,.15,'triangle');beep(1175,.2,'triangle',.15,.1)};
+  $('pups').appendChild(b);
 });
-document.getElementById('pupBtn').onclick=()=>{document.getElementById('start').hidden=false};
-document.getElementById('again').onclick=()=>{document.getElementById('win').hidden=true};
+$('backPup').onclick=()=>{$('modeScr').hidden=true;$('start').hidden=false};
+function begin(m){
+  if(world)save();
+  gm=m;if(!load())gen();
+  zoom=1;resize();$('modeScr').hidden=true;playing=true;
+  $('zoom').hidden=gm!=='creative';$('hearts').hidden=gm!=='survival';$('eat').hidden=gm!=='survival';
+  buildPalette();updHud();save();
+  toast(gm==='creative'?'🎨 Creative mode! Build anything.':'❤️ Survival mode! Dig to collect blocks.');
+}
+$('gmC').onclick=()=>begin('creative');
+$('gmS').onclick=()=>begin('survival');
+$('menuBtn').onclick=()=>{save();playing=false;$('start').hidden=false};
+$('again').onclick=()=>{$('win').hidden=true};
 
-const blocksEl=document.getElementById('blocks');
-PAL.forEach(v=>{const b=document.createElement('button');b.className='blk'+(v===sel?' on':'');b.setAttribute('aria-label','block '+v);b.appendChild(blockIcon(v));
-  b.onclick=()=>{sel=v;setMode('build');document.querySelectorAll('.blk').forEach(e=>e.classList.toggle('on',e===b))};blocksEl.appendChild(b)});
-function setMode(m){mode=m;document.getElementById('mDig').classList.toggle('on',m==='dig');document.getElementById('mBuild').classList.toggle('on',m==='build')}
-document.getElementById('mDig').onclick=()=>setMode('dig');
-document.getElementById('mBuild').onclick=()=>setMode('build');
+function buildPalette(){
+  const el=$('blocks');el.innerHTML='';
+  PAL.forEach(v=>{const b=document.createElement('button');b.className='blk';b.dataset.v=v;b.setAttribute('aria-label',NAMES[v]+' block');b.appendChild(blockIcon(v));
+    if(gm==='survival')b.appendChild(document.createElement('b'));
+    b.onclick=()=>{sel=v;setMode('build');updPalette()};el.appendChild(b)});
+  updPalette();
+}
+function updPalette(){document.querySelectorAll('.blk').forEach(b=>{const v=+b.dataset.v;b.classList.toggle('on',v===sel&&mode==='build');
+  if(gm==='survival'){const n=inv[v]||0;b.querySelector('b').textContent=n;b.classList.toggle('empty',!n)}})}
+function setMode(m){mode=m;$('mDig').classList.toggle('on',m==='dig');$('mBuild').classList.toggle('on',m==='build');updPalette()}
+$('mDig').onclick=()=>setMode('dig');
+$('mBuild').onclick=()=>setMode('build');
+$('eat').onclick=()=>{
+  if(!food){toast('No apples yet! Dig leaves to find some 🍃');return}
+  if(hp>=MAXH){toast('Your puppy is not hungry!');return}
+  food--;hp=Math.min(MAXH,hp+2);beep(660,.1,'sine');beep(880,.12,'sine',.15,.1);toast('Yum! 🍎');updHud();save();
+};
+function setZoom(z){zoom=Math.max(.45,Math.min(2,z));TS=BASE*zoom}
+$('zIn').onclick=()=>setZoom(zoom*1.25);
+$('zOut').onclick=()=>setZoom(zoom/1.25);
+cv.addEventListener('wheel',e=>{if(gm!=='creative')return;e.preventDefault();setZoom(zoom*(e.deltaY<0?1.1:1/1.1))},{passive:false});
 
 const keys={};
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowleft','arrowright','arrowdown'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key==='1')setMode('dig');if(e.key==='2')setMode('build')});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowleft','arrowright','arrowdown'].includes(k))e.preventDefault();
+  if(k==='1')setMode('dig');if(k==='2')setMode('build');if(gm==='creative'&&(k==='+'||k==='='))setZoom(zoom*1.25);if(gm==='creative'&&k==='-')setZoom(zoom/1.25)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 const held={L:false,R:false,J:false};
-[['bL','L'],['bR','R'],['bJ','J']].forEach(([id,k])=>{const el=document.getElementById(id);
+[['bL','L'],['bR','R'],['bJ','J']].forEach(([id,k])=>{const el=$(id);
   const on=e=>{e.preventDefault();held[k]=true;el.classList.add('on')},off=()=>{held[k]=false;el.classList.remove('on')};
   el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off)});
 
 let toastT;
-function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2200)}
-function updGifts(){document.getElementById('gifts').textContent='🎁 '+found+' / 12'}
+function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2400)}
+function updHud(){$('gifts').textContent='🎁 '+found+' / 12';$('hearts').textContent='❤️'.repeat(hp)+'🤍'.repeat(MAXH-hp)+'  🍎 '+food}
 
 // tapping the world
 cv.addEventListener('pointerdown',e=>{
+  if(!playing)return;
   const r=cv.getBoundingClientRect();
-  const tx=Math.floor((e.clientX-r.left)/TS+cam.x),ty=Math.floor((e.clientY-r.top)/TS+cam.y);
-  const dx=tx+.5-player.x,dy=ty+.5-(player.y+.45);
-  if(Math.hypot(dx,dy)>6){toast('Walk closer!');return}
+  const wx=(e.clientX-r.left)/TS+cam.x,wy=(e.clientY-r.top)/TS+cam.y;
+  const tx=Math.floor(wx),ty=Math.floor(wy);
+  // talk to a villager
+  const vg=villagers.find(v=>Math.abs(wx-v.x)<.7&&wy>v.y-.4&&wy<v.y+1);
+  if(vg){talk(vg);return}
+  const reach=gm==='creative'?14:6;
+  if(Math.hypot(tx+.5-player.x,ty+.5-(player.y+.45))>reach){toast('Walk closer!');return}
   const v=get(tx,ty);
   if(mode==='dig'){
     if(v===12){beep(150,.1,'square',.08);toast('Too hard to dig!');return}
@@ -252,79 +332,122 @@ cv.addEventListener('pointerdown',e=>{
     if(v===0)return;
     set(tx,ty,0);beep(220+Math.random()*80,.08,'square',.08);
     for(let i=0;i<8;i++)parts.push({x:tx+.5,y:ty+.5,vx:(Math.random()-.5)*6,vy:-Math.random()*6,life:.6,c:B[v].c});
+    if(gm==='survival'){const got=v===1?2:v;inv[got]=(inv[got]||0)+1;
+      if(v===5&&Math.random()<.3){food++;toast('You found an apple! 🍎')}
+      if(v===9)toast('Shiny gold! ✨');updPalette();updHud()}
   }else{
     if(v!==0)return;
+    if(gm==='survival'&&!(inv[sel]>0)){toast('You need '+NAMES[sel]+' blocks! Dig some first.');return}
     if(tx+1>player.x-.4&&tx<player.x+.4&&ty+1>player.y&&ty<player.y+.9)return;
     set(tx,ty,sel);beep(440,.06,'triangle',.1);
+    if(gm==='survival'){inv[sel]--;updPalette()}
   }
   save();
 });
+
+function talk(vg){
+  vg.say=NICE[Math.floor(Math.random()*NICE.length)];vg.sayT=3;vg.dir=0;vg.think=3;vg.face=player.x<vg.x?-1:1;
+  beep(700,.08,'triangle');beep(900,.1,'triangle',.12,.08);
+  if(gm==='survival'&&t-vg.gave>20){
+    vg.gave=t;const pick=[6,7,8,15][Math.floor(Math.random()*4)];inv[pick]=(inv[pick]||0)+3;food++;
+    vg.say='Here are 3 '+NAMES[pick]+' blocks and an apple!';updPalette();updHud();save();
+  }
+}
 
 function collect(x,y){
   set(x,y,0);found++;
   const h=HATS[(found-1)%HATS.length];
   if(found<=HATS.length)hats.push(h);
   for(let i=0;i<24;i++)parts.push({x:x+.5,y:y+.5,vx:(Math.random()-.5)*8,vy:-Math.random()*8,life:1,c:['#ffd23f','#e23b3b','#fff','#2fb86a'][i%4]});
-  jingle();updGifts();
+  jingle();updHud();
   toast(found<=HATS.length?'🎁 A present! You got a '+h+'!':'🎁 You found a present!');
-  if(found===12){setTimeout(()=>{document.getElementById('winTxt').textContent='Merry Christmas from '+PUPS[pup].name+'! Keep digging and building as long as you like.';document.getElementById('win').hidden=false},1500)}
+  if(found===12)setTimeout(()=>{$('winTxt').textContent='Merry Christmas from '+PUPS[pup].name+'! Keep digging and building as long as you like.';$('win').hidden=false},1500);
   save();
 }
 
-// physics
+// physics, shared by your puppy and the village puppies
 function hit(x,y,w,h){for(let ty=Math.floor(y);ty<=Math.floor(y+h-.001);ty++)for(let tx=Math.floor(x);tx<=Math.floor(x+w-.001);tx++)if(solid(get(tx,ty)))return true;return false}
-function step(dt){
-  const p=player,left=keys['arrowleft']||keys['a']||held.L,right=keys['arrowright']||keys['d']||held.R,jump=keys['arrowup']||keys['w']||keys[' ']||held.J;
-  const sp=5.5;p.vx=(right-left)*sp;if(p.vx)p.face=p.vx>0?1:-1;
-  if(jump&&p.ground){p.vy=-11.2;p.ground=false;beep(520,.1,'sine',.08)}
-  p.vy=Math.min(p.vy+30*dt,18);
-  const pw=.8,ph=.9;
-  let nx=p.x-pw/2+p.vx*dt;
+function move(p,dir,jump,dt,sp){
+  const pw=.8,ph=.9;let land=0;
+  p.vx=dir*sp;if(p.vx)p.face=p.vx>0?1:-1;
+  if(jump&&p.ground){p.vy=-11.2;p.ground=false;if(p===player)beep(520,.1,'sine',.08)}
+  p.vy=Math.min(p.vy+30*dt,22);
+  const nx=p.x-pw/2+p.vx*dt;let blocked=false;
   if(!hit(nx,p.y,pw,ph))p.x+=p.vx*dt;
-  else if(p.ground&&!hit(nx,p.y-1,pw,ph)&&!hit(p.x-pw/2,p.y-1,pw,ph)){p.y-=1;p.x+=p.vx*dt} // step up one block
-  let ny=p.y+p.vy*dt;
+  else if(p.ground&&!hit(nx,p.y-1,pw,ph)&&!hit(p.x-pw/2,p.y-1,pw,ph)){p.y-=1;p.x+=p.vx*dt}
+  else blocked=true;
+  const ny=p.y+p.vy*dt;
   if(!hit(p.x-pw/2,ny,pw,ph)){p.y=ny;p.ground=false}
-  else{if(p.vy>0){p.y=Math.floor(ny+ph)-ph;p.ground=true}else p.y=Math.floor(ny)+1;p.vy=0}
+  else{if(p.vy>0){land=p.vy;p.y=Math.floor(ny+ph)-ph;p.ground=true}else p.y=Math.floor(ny)+1;p.vy=0}
   p.x=Math.max(.5,Math.min(W-.5,p.x));
   p.walk=p.vx&&p.ground?p.walk+dt*14:0;
-  // touch presents
-  for(let ty=Math.floor(p.y);ty<=Math.floor(p.y+ph);ty++)for(let tx=Math.floor(p.x-pw/2);tx<=Math.floor(p.x+pw/2);tx++)if(get(tx,ty)===13)collect(tx,ty);
+  return {land,blocked};
+}
+function step(dt){
+  const p=player,left=keys['arrowleft']||keys['a']||held.L,right=keys['arrowright']||keys['d']||held.R,jump=keys['arrowup']||keys['w']||keys[' ']||held.J;
+  const res=move(p,(right?1:0)-(left?1:0),jump,dt,5.5);
+  if(gm==='survival'&&res.land>17){hurt(res.land>20?2:1)}
+  if(p.y>H)hurt(MAXH);
+  for(let ty=Math.floor(p.y);ty<=Math.floor(p.y+.9);ty++)for(let tx=Math.floor(p.x-.4);tx<=Math.floor(p.x+.4);tx++)if(get(tx,ty)===13)collect(tx,ty);
+  villagers.forEach(v=>{
+    v.think-=dt;v.sayT-=dt;
+    if(v.think<=0){v.think=1.5+Math.random()*3;v.dir=v.sayT>0?0:[-1,0,1][Math.floor(Math.random()*3)]}
+    if(v.x<VX0+1)v.dir=1;if(v.x>VX1-1)v.dir=-1;
+    const r=move(v,v.dir,false,dt,1.6);
+    if(r.blocked&&v.ground){v.vy=-11.2;v.ground=false}
+  });
   parts.forEach(q=>{q.vy+=20*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt});parts=parts.filter(q=>q.life>0);
+}
+function hurt(n){
+  hp=Math.max(0,hp-n);beep(200,.2,'sawtooth',.1);updHud();
+  if(hp===0){hp=MAXH;player.x=spawn.x;player.y=spawn.y;player.vy=0;toast('💤 Sleepy puppy! Back to the village to rest.');updHud()}
+  else toast('Ouch! Big fall.');
+  save();
 }
 
 function resize(){
   dpr=Math.min(devicePixelRatio||1,2);
   const r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;
-  TS=Math.max(30,Math.min(64,r.height/12));
+  BASE=Math.max(30,Math.min(64,r.height/12));TS=BASE*zoom;
   snow=Array.from({length:90},()=>({x:Math.random()*r.width,y:Math.random()*r.height,s:1+Math.random()*3,v:20+Math.random()*40}));
 }
 const ro=new ResizeObserver(resize);ro.observe(cv);
 
+function bubble(text,x,y){
+  cx.font='700 15px "Baloo 2",system-ui,sans-serif';const w=cx.measureText(text).width+20;
+  const bx=Math.max(4,x-w/2);cx.fillStyle='#fff';cx.beginPath();cx.roundRect(bx,y-34,w,28,12);cx.fill();
+  cx.beginPath();cx.moveTo(x-6,y-7);cx.lineTo(x+6,y-7);cx.lineTo(x,y);cx.fill();
+  cx.fillStyle='#13254a';cx.textAlign='left';cx.fillText(text,bx+10,y-15);
+}
 function draw(dt){
   const r=cv.getBoundingClientRect(),vw=r.width,vh=r.height;
   cx.setTransform(dpr,0,0,dpr,0,0);
   const sky=cx.createLinearGradient(0,0,0,vh);sky.addColorStop(0,'#0f1f45');sky.addColorStop(1,'#3d5f9e');cx.fillStyle=sky;cx.fillRect(0,0,vw,vh);
-  // moon + stars
   cx.fillStyle='#fff8d8';cx.beginPath();cx.arc(vw*.82,vh*.16,Math.min(vw,vh)*.06,0,7);cx.fill();
-  cx.fillStyle='#ffffffaa';for(let i=0;i<40;i++){const sx=(i*137.5)%vw,sy=(i*71.3)%(vh*.5);cx.fillRect(sx,sy,2,2)}
-  // far hills
+  cx.fillStyle='#ffffffaa';for(let i=0;i<40;i++)cx.fillRect((i*137.5)%vw,(i*71.3)%(vh*.5),2,2);
   cx.fillStyle='#2b4680';cx.beginPath();cx.moveTo(0,vh);for(let x=0;x<=vw;x+=20)cx.lineTo(x,vh*.55+Math.sin((x+cam.x*8)/90)*30);cx.lineTo(vw,vh);cx.fill();
+  if(!world)return;
   const tw=vw/TS,th=vh/TS;
   cam.x+=((player.x-tw/2)-cam.x)*Math.min(1,dt*6);cam.y+=((player.y-th/2)-cam.y)*Math.min(1,dt*6);
-  cam.x=Math.max(0,Math.min(W-tw,cam.x));cam.y=Math.max(-4,Math.min(H-th,cam.y));
-  const x0=Math.floor(cam.x),y0=Math.floor(cam.y);
+  cam.x=tw>=W?(W-tw)/2:Math.max(0,Math.min(W-tw,cam.x));cam.y=Math.max(-6,Math.min(H-th,cam.y));
+  const x0=Math.floor(cam.x),y0=Math.floor(cam.y),s=Math.ceil(TS);
   for(let y=y0;y<=y0+th+1;y++)for(let x=x0;x<=x0+tw+1;x++){
-    const v=get(x,y);if(!v||y<0)continue;
-    const sx=Math.round((x-cam.x)*TS),sy=Math.round((y-cam.y)*TS),s=Math.ceil(TS);
+    const v=get(x,y);if(!v||y<0||x<0||x>=W)continue;
+    const sx=Math.round((x-cam.x)*TS),sy=Math.round((y-cam.y)*TS);
     if(v===13){const gf=gifts.find(g=>g.x===x&&g.y===y);if(gf)drawGift(cx,gf,sx,sy,s)}else drawBlock(cx,v,sx,sy,s);
   }
-  // reach highlight under mouse
+  // village sign
+  const sgx=(VX0-2-cam.x)*TS,sgy=(GROUND-cam.y)*TS;
+  if(sgx>-TS*4&&sgx<vw+TS){cx.fillStyle='#6f4520';cx.fillRect(sgx+TS*.45,sgy-TS*1.6,TS*.12,TS*1.6);cx.fillStyle='#c8945a';cx.fillRect(sgx-TS*.6,sgy-TS*2.2,TS*2.2,TS*.8);
+    cx.fillStyle='#3b2410';cx.font='800 '+Math.max(10,TS*.32)+'px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText('Puppy Village',sgx+TS*.5,sgy-TS*1.68)}
   if(mouse){const tx=Math.floor(mouse.x/TS+cam.x),ty=Math.floor(mouse.y/TS+cam.y);
-    const ok=Math.hypot(tx+.5-player.x,ty+.5-(player.y+.45))<=6;
+    const ok=Math.hypot(tx+.5-player.x,ty+.5-(player.y+.45))<=(gm==='creative'?14:6);
     cx.strokeStyle=ok?(mode==='dig'?'#ffd23f':'#7dff6a'):'#ffffff44';cx.lineWidth=3;cx.strokeRect((tx-cam.x)*TS+1.5,(ty-cam.y)*TS+1.5,TS-3,TS-3)}
   parts.forEach(q=>{cx.fillStyle=q.c;cx.globalAlpha=Math.max(0,q.life);cx.fillRect((q.x-cam.x)*TS-3,(q.y-cam.y)*TS-3,6,6)});cx.globalAlpha=1;
+  villagers.forEach(v=>{const vx=(v.x-cam.x)*TS,vy=(v.y+.9-cam.y)*TS;drawPup(cx,v.p,vx,vy,TS*1.1,v.face,v.walk,[v.p.hat]);
+    if(v.sayT>0)bubble(v.say,vx,vy-TS*1.2);
+    else if(Math.abs(v.x-player.x)<3){cx.fillStyle='#ffffffdd';cx.font='700 '+Math.max(11,TS*.3)+'px "Baloo 2",sans-serif';cx.textAlign='center';cx.fillText(v.p.name,vx,vy-TS*1.25)}});
   drawPup(cx,PUPS[pup],(player.x-cam.x)*TS,(player.y+.9-cam.y)*TS,TS*1.1,player.face,player.walk,hats);
-  // falling snow
   cx.fillStyle='#ffffffcc';snow.forEach(f=>{f.y+=f.v*dt;f.x+=Math.sin(t+f.s)*10*dt;if(f.y>vh){f.y=-4;f.x=Math.random()*vw}cx.beginPath();cx.arc(f.x,f.y,f.s,0,7);cx.fill()});
 }
 let mouse=null;
@@ -333,9 +456,8 @@ cv.addEventListener('pointerleave',()=>{mouse=null});
 
 let last=performance.now();
 function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;t+=dt;
-  if(document.getElementById('start').hidden)step(dt);draw(dt);requestAnimationFrame(loop)}
-if(load()){document.getElementById('start').hidden=true}else gen();
-updGifts();resize();requestAnimationFrame(loop);
+  if(playing)step(dt);draw(dt);requestAnimationFrame(loop)}
+resize();requestAnimationFrame(loop);
 }
 </script>
 </body>
