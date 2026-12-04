@@ -662,7 +662,9 @@ $('musicBtn').onclick=()=>setMusic(!settings.music);
 const keys={};
 addEventListener('keydown',e=>{if(sheetOpen)return;const k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowleft','arrowright','arrowdown'].includes(k))e.preventDefault();
   if(k==='1')setMode('dig');if(k==='2')setMode('build');if(k==='3')setMode('use');if(gm==='creative'&&(k==='+'||k==='='))setZoom(zoom*1.25);if(gm==='creative'&&k==='-')setZoom(zoom/1.25);if((e.ctrlKey||e.metaKey)&&k==='z')doUndo()});
-addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(playing&&!sheetOpen&&(e.key===' '||e.key==='Enter')&&document.activeElement&&document.activeElement.tagName==='BUTTON')e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.closest('.sheet')&&!b.closest('.screen'))b.blur()});
+addEventListener('keydown',e=>{if(playing&&!sheetOpen&&(e.key===' '||e.key==='Enter')&&document.activeElement&&document.activeElement.tagName==='BUTTON'){e.preventDefault();document.activeElement.blur()}},true);
 const held={L:false,R:false,J:false};
 [['bL','L'],['bR','R'],['bJ','J']].forEach(([id,k])=>{const el=$(id);
   const on=e=>{e.preventDefault();held[k]=true;el.classList.add('on')},off=()=>{held[k]=false;el.classList.remove('on')};
@@ -714,7 +716,7 @@ $('galBtn').onclick=()=>{
   openSheet(`<h3>🖼️ My photos</h3>${photos.length?'<p>To keep a picture: press and hold it on a tablet, or right-click it on a computer and pick “Save image”.</p><div class="photos">'+photos.map(p=>`<img alt="A photo from the game" src="${esc(p)}">`).join('')+'</div>':'<p>No photos yet. Press 📷 Photo while you play!</p>'}`);
 };
 const HELP=[['◀ ▶','Walk. ⤒ jumps. In water, ⤒ swims up.'],['⛏','Dig: tap a block to dig it.'],['🧱','Build: pick a block at the bottom, then tap an empty spot.'],['✋','Use: tap doors to open them, beds to sleep and ovens to bake cookies.'],
-  ['🐰','Tap an animal to pet it and give it a snack. Tap it 3 times to ask it to be your pet!'],['🐴','Tap a horse to ride it. Tap it again to get off.'],['🐶','Tap the village puppies to say hi. Poppy runs the shop under the striped roof.'],
+  ['🐰','Tap an animal to pet it and give it a snack. In ✋ Use, tap it 3 times to ask it to be your pet!'],['🐴','In ✋ Use, tap a horse to ride it. Tap it again to get off.'],['🐶','Tap the village puppies to say hi. Poppy runs the shop under the striped roof.'],
   ['🎁','Find 12 presents and 3 sparkly snowflakes every day.'],['🧦','Tap the stockings on the village houses for a surprise.'],['🛷','Sled to go fast. ↩️ Undo fixes mistakes. 📷 takes a picture.'],['⭐','Earn stickers. 👕 dresses up your puppy.']];
 $('helpBtn').onclick=()=>{
   openSheet(`<h3>❓ How to play</h3><p><button class="pbtn b" id="readHelp">🔊 Read to me</button></p><div class="help">${HELP.map(h=>`<div><b>${h[0]}</b>${esc(h[1])}</div>`).join('')}</div>`,body=>{
@@ -794,10 +796,10 @@ cv.addEventListener('pointerdown',e=>{
   const si=STOCKINGS.findIndex(s=>Math.abs(wx-(s.x+.5))<.5&&wy>s.y&&wy<s.y+1);
   if(si>=0&&!stockOpen[si]){openStocking(si);return}
   if(player.ride&&Math.abs(wx-player.x)<1.2&&wy>player.y-1&&wy<player.y+1.2){dismount();return}
-  const vg=villagers.find(v=>Math.abs(wx-v.x)<.7&&wy>v.y-.4&&wy<v.y+1);
+  const vg=villagers.find(v=>Math.abs(wx-v.x)<.7&&wy>v.y-.4&&wy<v.y+.92);
   if(vg){talk(vg);return}
-  const an=animals.find(a=>{if(a.ridden)return false;const w=a.k==='horse'?1.1:.7,h=a.k==='horse'?1.6:1.1;return Math.abs(wx-a.x)<w&&wy>a.y+.9-h&&wy<a.y+1.1});
-  if(an){if(an.k==='horse')mount(an);else pet(an);return}
+  const an=animals.find(a=>{if(a.ridden)return false;const w=a.k==='horse'?1.1:.7,h=a.k==='horse'?1.6:1.1;return Math.abs(wx-a.x)<w&&wy>a.y+.9-h&&wy<a.y+.92});
+  if(an){if(an.k==='horse'&&mode==='use')mount(an);else pet(an);return}
   const bd=birds.find(b=>Math.hypot(wx-b.x,wy-b.y)<.6);
   if(bd){bd.say='Tweet tweet!';bd.sayT=2;beep(2000,.06,'sine',.08);beep(2400,.06,'sine',.08,.08);stats.pet.bird=(stats.pet.bird||0)+1;saveStats();if(bd.state==='sit'){bd.state='fly';pickBirdTarget(bd)}return}
   const reach=gm==='creative'?14:6;
@@ -850,7 +852,8 @@ function pet(a){
   if(a.k==='sheep'&&gm==='survival'&&t-a.gave>20){a.gave=t;invAdd(16,2);a.say='Baa! (You got 2 wool)'}
   saveStats();updHud();
   if(a.pet){a.say='I love you, '+PUPS[pup].name+'!';return}
-  if(a.k==='duck')return;
+  if(a.k==='duck'||a.k==='horse')return;
+  if(mode!=='use'){if(!stats.st.adopt&&!a.hint){a.hint=1;setTimeout(()=>say('Tip: press ✋ Use and tap an animal 3 times to make it your pet!'),900)}return}
   if(t-a.tapT>6)a.taps=0;a.taps++;a.tapT=t;
   if(a.taps>=3){a.taps=0;setTimeout(()=>{if(playing&&!sheetOpen)adopt(a)},500)}
 }
@@ -1085,6 +1088,7 @@ function loop(now){const dt=Math.min(.033,(now-last)/1000);last=now;t+=dt;
 $('musicBtn').classList.toggle('on',settings.music);
 document.addEventListener('pointerdown',()=>{if(settings.music&&!musicGain)setMusic(true)},{once:true});
 addEventListener('pagehide',()=>{if(playing)save()});
+window.__pb=()=>({mode,zoom,gm,playing,brush,sled:!!(player&&player.sled),ride:!!(player&&player.ride),photos:photos.length,pup,tab,sel,sheet:sheetOpen,undo:undo.length,food,hp,cookies});
 homeText();resize();requestAnimationFrame(loop);
 }
 </script>
