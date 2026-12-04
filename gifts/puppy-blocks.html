@@ -52,6 +52,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .gm span{display:block;font-size:17px;margin-top:6px}
 .gm i{display:block;font-style:normal;font-size:54px;line-height:1.1}
 #gmC{background:#2f8f4e}#gmS{background:#b83a2e}
+.title{font-size:clamp(44px,10vw,76px)!important}.title span{color:var(--red)}
+.go.start{font-size:36px;padding:14px 60px;min-height:80px;border-radius:26px;box-shadow:0 8px 0 #8f1f1f}
+.go.start:active{transform:translateY(4px);box-shadow:0 4px 0 #8f1f1f}
 .go{font:inherit;font-size:24px;font-weight:800;border:0;border-radius:20px;padding:12px 30px;background:var(--red);color:#fff;cursor:pointer;min-height:60px}
 .back{font:inherit;font-size:17px;font-weight:700;border:0;border-radius:14px;padding:8px 18px;min-height:44px;background:#ffffff22;color:#fff;cursor:pointer}
 #toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:#fff;color:#13254a;font-weight:800;font-size:22px;padding:8px 22px;border-radius:20px;box-shadow:0 6px 20px #0006;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
@@ -88,7 +91,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   <div class="blocks" id="blocks"></div>
 </div>
 
-<div class="screen" id="start">
+<div class="screen" id="home">
+  <canvas id="homePups" width="720" height="240" style="width:min(560px,92vw);height:auto"></canvas>
+  <h2 class="title">Puppy Block<br><span>Christmas</span></h2>
+  <p>Dig, build and find the hidden presents!</p>
+  <button class="go start" id="startBtn">▶ Start</button>
+</div>
+<div class="screen" id="start" hidden>
   <h2>Pick your puppy!</h2>
   <p>Dig, build, visit the puppy village and find all 12 hidden Christmas presents.</p>
   <div class="pups" id="pups"></div>
@@ -265,6 +274,8 @@ PUPS.forEach((p,i)=>{
   b.onclick=()=>{pup=i;$('start').hidden=true;$('modeScr').hidden=false;beep(880,.15,'triangle');beep(1175,.2,'triangle',.15,.1)};
   $('pups').appendChild(b);
 });
+{const g=$('homePups').getContext('2d');g.fillStyle='#fafcff';g.beginPath();g.roundRect(0,190,720,50,20);g.fill();PUPS.forEach((p,i)=>drawPup(g,p,95+i*175,205,140,1,0,[['Santa hat','Elf hat','Reindeer antlers','Red scarf'][i]]))}
+$('startBtn').onclick=()=>{$('home').hidden=true;$('start').hidden=false;beep(660,.12,'triangle');beep(880,.12,'triangle',.15,.1);beep(1320,.2,'triangle',.15,.2)};
 $('backPup').onclick=()=>{$('modeScr').hidden=true;$('start').hidden=false};
 function begin(m){
   if(world)save();
@@ -276,7 +287,7 @@ function begin(m){
 }
 $('gmC').onclick=()=>begin('creative');
 $('gmS').onclick=()=>begin('survival');
-$('menuBtn').onclick=()=>{save();playing=false;$('start').hidden=false};
+$('menuBtn').onclick=()=>{save();playing=false;$('home').hidden=false};
 $('again').onclick=()=>{$('win').hidden=true};
 
 function buildPalette(){
