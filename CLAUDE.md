@@ -41,7 +41,7 @@ A browser life-simulation game for kids. Plain HTML/CSS/JS, no build tools neede
 - `js/reading.js`: real books you pick up and read page by page, the daily newspaper, fliers in the mail (jobs, events, sales), the quick-action buttons at the top (brush teeth, wash hands, toilet, shower, clean, eat, read, sleep)
 - `js/ui.js`: screens
 - `js/wallet.js` (loads after ui.js): bank account (pay is deposited) + cash wallet, ATMs, "Where did my money go?", saving with a backup copy
-- `js/adopt.js` (loads last): your own Dog Adoption Center (care for rescue dogs, learn about them and their breeds, tell families honestly, earn adoption fees) + dog supplies sold at Happy Paws Pet Shop
+- `js/adopt.js` (loads last): your own Pet Adoption Center: dogs, cats, small pets (hamsters, guinea pigs, rabbits), fish and birds (care for them, learn about them, tell families honestly, earn adoption fees) + animal supplies sold at Happy Paws Pet Shop. The animals are saved as `S.adopt.dogs` so old saves keep working
 
 ## What the game must never have (the owner's rules)
 
