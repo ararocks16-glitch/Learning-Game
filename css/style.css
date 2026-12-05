@@ -395,3 +395,9 @@ details.walls summary { cursor: pointer; }
 .walletbtn:hover { background: var(--bg2); }
 .bill { display: inline-block; padding: 2px 8px; margin: 2px; border-radius: 4px; background: #d7ecd0; color: #1b4d1b; border: 1px solid #8cbf86; font-weight: 700; font-size: .85rem; }
 .bill.coin { border-radius: 999px; background: #eee3c2; color: #5b4a1a; border-color: #c9b27a; }
+
+/* dog adoption center */
+canvas.adoptpic { width: 100%; max-width: 220px; height: auto; display: block; border-radius: 8px; margin: 0 auto 6px; }
+canvas.adoptpic.big { max-width: 300px; }
+.adq { margin: 10px 0; padding: 8px 10px; background: #fff8ee; border-radius: 8px; }
+.adopt-opt { display: inline-flex; align-items: center; gap: 4px; margin: 4px 10px 0 0; cursor: pointer; }
