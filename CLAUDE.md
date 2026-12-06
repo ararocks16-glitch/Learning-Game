@@ -81,3 +81,16 @@ After ANY change to the game:
    Pushing to `main` is what updates the Vercel website. Check that the push said it worked.
 
 To give the owner a file to download (one file, works offline): run `python3 tools/build-download.py` and send `dist/The-Big-Game-of-Life.html`.
+
+## The second game: Pet Adoption Center (its own game)
+
+A separate game in the `pet-adoption/` folder: you run your own pet adoption center (dogs, cats, small pets, fish, birds),
+learn about the animals, tell families honestly, earn adoption fees and spend them in the Pet Shop.
+It does NOT share anything with The Big Game of Life (its own save in the browser, its own files).
+
+- `pet-adoption/index.html`, `style.css`, `game.js` (all the rules)
+- `pet-adoption/art.js`: the animal drawings, copied once from the Big Game (`js/pets.js`, `js/room.js`, `js/map.js`). If those drawings change, copy them again.
+- Website: `/pet-adoption/` on the Vercel site (push to `main`, same as the Big Game).
+- Artifact (private, pinned in the owner's sidebar): https://claude.ai/artifact/RWXvHq4eHTRKt4f2TagxjA
+  After changes, republish the 4 files with `publish_files` to that artifact (`as` = `index.html`, `style.css`, `art.js`, `game.js`). Same privacy rules as the Big Game artifact.
+- One-file download: `python3 tools/build-pets.py` writes `dist/Pet-Adoption-Center.html`.

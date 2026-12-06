@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pet Adoption Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="paw" aria-hidden="true">🐾</span><div><h1 id="cname">Pet Adoption Center</h1><p id="owner" class="sub">Your own animal rescue</p></div></div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <main>
+    <section class="stage">
+      <canvas id="scene" width="1000" height="420" aria-label="Inside your adoption center. Tap an animal to see it."></canvas>
+      <div class="stagebar" id="stagebar"></div>
+    </section>
+    <nav class="tabs" id="tabs"></nav>
+    <section id="view" class="view"></section>
+  </main>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modal" class="modal" role="dialog" aria-modal="true"><div class="mbox"><div id="mbody"></div><div id="mbtns" class="mbtns"></div></div></div>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

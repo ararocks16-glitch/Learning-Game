@@ -1,0 +1,102 @@
+/* VOICE: warm, playful, kind; a real little rescue that a kid runs.
+   IDEA: the adoption center itself, with the "kennel card" that hangs on every real shelter cage.
+   PICTURE: the room drawn large at the top, every animal in its space; tap one to meet it.
+   COLOUR and TYPE: shelter orange leads, teal for care, pink for hearts; Baloo 2 titles, Nunito text.
+   LAYOUT: room on top, tabs under it, cards in an even grid that stacks on phones. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff6ea, #1c130e);
+  --card: light-dark(#ffffff, #2a1e17);
+  --ink: light-dark(#2b1d14, #fbeee2);
+  --muted: light-dark(#7a6253, #c8b3a3);
+  --line: light-dark(#f0dcc6, #4a372b);
+  --orange: #ef6c00;
+  --orange2: light-dark(#ffe0b2, #5a3412);
+  --teal: light-dark(#00796b, #4db6ac);
+  --teal2: light-dark(#e0f2f1, #12352f);
+  --pink: #e91e63;
+  --warn: light-dark(#fff3cd, #4a3a10);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Nunito, system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3 { font-family: "Baloo 2", system-ui, sans-serif; line-height: 1.1; margin: 0 0 6px; }
+h2 { font-size: 26px; } h3 { font-size: 20px; }
+button { font: inherit; }
+a { color: var(--teal); cursor: pointer; font-weight: 800; }
+
+.top { background: var(--orange); color: #fff; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; padding: 12px max(4vw, 14px); }
+.brand { display: flex; gap: 10px; align-items: center; }
+.paw { font-size: 34px; background: #fff; border-radius: 50%; width: 52px; height: 52px; display: grid; place-items: center; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.top h1 { font-size: clamp(24px, 4vw, 34px); margin: 0; }
+.sub { margin: 0; font-weight: 700; opacity: .9; font-size: 14px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat { background: rgba(255,255,255,.18); border-radius: 12px; padding: 4px 12px; font-weight: 800; white-space: nowrap; }
+.stat b { font-size: 18px; }
+
+main { max-width: 1240px; margin: 0 auto; padding: 14px max(3vw, 12px) 60px; }
+.stage { background: var(--card); border-radius: 18px; padding: 8px; box-shadow: 0 4px 0 var(--line); }
+#scene { width: 100%; height: auto; display: block; border-radius: 12px; cursor: pointer; aspect-ratio: 1000 / 420; }
+.stagebar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 4px 2px; }
+.stagebar .clock { font-family: "Baloo 2", sans-serif; font-size: 20px; font-weight: 800; margin-right: auto; }
+
+.tabs { display: flex; gap: 6px; overflow-x: auto; margin: 14px 0 10px; padding-bottom: 4px; }
+.tab { flex: none; border: 0; background: var(--card); color: var(--ink); border-radius: 999px; padding: 10px 16px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 var(--line); min-height: 44px; }
+.tab.on { background: var(--teal); color: #fff; box-shadow: none; }
+.tab .n { background: var(--pink); color: #fff; border-radius: 999px; padding: 0 7px; margin-left: 4px; font-size: 13px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.grid.two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.card { background: var(--card); border-radius: 16px; padding: 14px; box-shadow: 0 4px 0 var(--line); }
+.card.flash { animation: flash 1.2s ease; }
+@keyframes flash { 0%, 60% { box-shadow: 0 0 0 4px var(--pink); } }
+.pet .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.pet .head b { font-family: "Baloo 2", sans-serif; font-size: 21px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+canvas.pic { width: 100%; height: auto; aspect-ratio: 2 / 1; display: block; border-radius: 12px; margin-bottom: 8px; }
+canvas.pic.big { max-width: 320px; margin: 6px auto 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.chip { background: var(--teal2); color: var(--ink); border-radius: 999px; padding: 1px 9px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.chip.q { background: var(--warn); }
+.bars { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; align-items: center; font-size: 13px; margin: 6px 0 8px; }
+.bar { height: 9px; background: var(--line); border-radius: 9px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 9px; background: #43a047; }
+.bar i.mid { background: #f9a825; } .bar i.low { background: #e53935; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { border: 0; border-radius: 12px; padding: 8px 13px; min-height: 40px; font-weight: 800; cursor: pointer; background: var(--orange); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.2); }
+.btn.alt { background: var(--teal2); color: var(--ink); box-shadow: 0 3px 0 var(--line); }
+.btn.night { background: #3949ab; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn:focus-visible, .tab:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+.lesson { background: var(--teal2); border-left: 5px solid var(--teal); padding: 9px 12px; border-radius: 10px; }
+.sect { margin: 18px 0 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.shopitem .price { font-family: "Baloo 2", sans-serif; font-size: 22px; color: var(--orange); font-weight: 800; }
+.log { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+.log li { padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.log li.good { color: var(--teal); }
+.log li.bad { color: #c62828; }
+ul.facts { padding-left: 20px; margin: 4px 0; }
+ul.facts li { margin: 3px 0; }
+.goal { display: flex; gap: 10px; align-items: center; }
+.goal .gi { font-size: 30px; filter: grayscale(1); opacity: .45; }
+.goal.done .gi { filter: none; opacity: 1; }
+.goal.done b::after { content: " ✓"; color: var(--teal); }
+
+.toasts { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 30; width: min(92vw, 460px); pointer-events: none; }
+.toast { background: var(--teal); color: #fff; padding: 10px 14px; border-radius: 12px; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: opacity .4s; }
+.toast.bad { background: #c62828; }
+.toast.gone { opacity: 0; }
+.modal { position: fixed; inset: 0; background: rgba(20,10,5,.55); display: none; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto; z-index: 40; }
+.modal.open { display: flex; }
+.mbox { background: var(--card); color: var(--ink); border-radius: 18px; padding: 18px; width: min(560px, 100%); margin-top: 4vh; box-shadow: 0 16px 50px rgba(0,0,0,.4); }
+.mbtns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+.q { margin: 10px 0; padding: 10px 12px; background: var(--orange2); border-radius: 12px; }
+.opt { display: inline-flex; align-items: center; gap: 5px; margin: 6px 12px 0 0; cursor: pointer; min-height: 32px; }
+.opt input { width: 18px; height: 18px; }
+.field { display: block; margin: 10px 0; font-weight: 800; }
+.field input { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; font: inherit; font-size: 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); }
+@media (max-width: 600px) { .stats { width: 100%; } .stat { flex: 1; text-align: center; } h2 { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .card.flash { animation: none; } }
