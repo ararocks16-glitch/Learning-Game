@@ -6,6 +6,7 @@ const TOYS = {
   bricks:    { name: 'Building Bricks', icon: '🧱', price: 40, hours: 1, fun: 12, skill: ['build', 1.5], desc: 'Snap bricks together to build anything! Building skill.' },
   puzzle:    { name: '500-Piece Puzzle', icon: '🧩', price: 12, hours: 1, fun: 9, skill: ['math', 0.8], desc: 'Finish it a piece at a time. Good for your brain!' },
   boardgame: { name: 'Board Game', icon: '🎲', price: 25, hours: 1.5, fun: 15, skill: ['comm', 1], desc: 'You need at least 2 players — play with friends or family!' },
+  capyboard: { name: 'Capybara Hot Springs (board game)', icon: '♨️', price: 20, hours: 1, fun: 18, skill: ['math', 0.6], desc: 'Race capybaras to the hot spring! Play with friends on the same screen, or with robots.' },
   rccar:     { name: 'Remote Control Car', icon: '🏎️', price: 60, hours: 0.75, fun: 14, desc: 'Zoom zoom! It needs batteries (Mall).' },
   yoyo:      { name: 'Yo-Yo', icon: '🪀', price: 5, hours: 0.5, fun: 7, desc: 'Practice to learn cool tricks.' },
   slime:     { name: 'Slime Kit', icon: '🟢', price: 12, hours: 0.75, fun: 10, skill: ['sci', 1], consumable: 3, desc: 'Mix your own slime — it\'s science! Makes 3 batches. A bit messy.' },
@@ -74,6 +75,7 @@ function playToy(id, friendIdx) {
   if (t.outside && !outside) return nope(`${t.icon} The ${t.name.toLowerCase()} is an outside toy. Take it to the 🌳 Park or the 🏖️ Beach!`);
   if (t.outside && (S.weather === 'rainy' || S.storm)) return nope('It\'s raining! Play with it another day.');
   if (S.powerOut && id === 'trainset') return nope('🔌 The power is out — the train needs electricity!');
+  if (id === 'capyboard') return capyGame();
   let msg;
   if (id === 'rccar') {
     if (S.toys.batteries <= 0) return nope('🔋 The batteries are dead! Buy batteries at the Mall.');
