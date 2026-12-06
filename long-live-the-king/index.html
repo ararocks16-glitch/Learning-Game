@@ -68,7 +68,7 @@ footer{padding:8px 14px 14px;color:var(--dim);font-size:14px;text-align:center}
   <div class="hud" aria-live="polite">
     <span>Lives <span class="hearts" id="hLives">♥♥♥♥♥</span></span>
     <span><span class="coin"></span><span id="hCoins">0</span> coins</span>
-    <span>Wave <span id="hWave">0</span></span>
+    <span>Level <span id="hWave">0</span></span>
     <span>Weapon: <span id="hWpn">Royal Blaster</span></span>
   </div>
   <div class="btns">
@@ -129,11 +129,11 @@ footer{padding:8px 14px 14px;color:var(--dim);font-size:14px;text-align:center}
   </ul>
   <h3>The bad guys</h3>
   <ul>
-    <li><b>Raider</b>: runs at you. 5 coins.</li>
-    <li><b>Sharpshooter</b>: stays back and blasts at you. 8 coins.</li>
-    <li><b>Brute</b>: big and slow, takes 5 hits. 15 coins.</li>
-    <li><b>Dark Captain</b>: comes every 5th wave. Very strong! 60 coins.</li>
+    <li>Every level has a <b>boss</b> and his <b>workers</b>. Beat the boss and all his workers to move on to the next level.</li>
+    <li>There are 103 kinds of bad guys and 25 bosses. Each level brings new ones.</li>
   </ul>
+  <h3>Kinds of bad guys</h3>
+  <ul id="kinds"></ul>
   <div class="row-btns"><button class="big" id="bHelpClose">Got it!</button></div>
 </div></div>
 
@@ -147,9 +147,9 @@ footer{padding:8px 14px 14px;color:var(--dim);font-size:14px;text-align:center}
 
 <!-- Wave cleared -->
 <div class="ov" id="ovWave"><div class="card">
-  <h2 id="wTitle">Wave cleared!</h2>
+  <h2 id="wTitle">Level complete!</h2>
   <p id="wText"></p>
-  <div class="row-btns"><button class="big" id="bNext">Next wave</button><button class="ghost" id="bWaveShop">Visit the Shop</button></div>
+  <div class="row-btns"><button class="big" id="bNext">Next level</button><button class="ghost" id="bWaveShop">Visit the Shop</button></div>
 </div></div>
 
 <!-- Pause -->
@@ -182,11 +182,31 @@ const WEAPONS=[
  {name:'Mega Cannon',cost:200,cd:.6,sp:470,dmg:5,r:13,col:'#ff7ad9',pat:[[0,0]],pierce:1,desc:'A huge blast that goes through bad guys.'}];
 const LIFE_COST=25,MAX_LIVES=9;
 const SKINS=['#f1c6a0','#d9a273','#a86c43','#7a4a2c','#e8b48c'];
-const ETYPES={
- raider:{r:16,hp:1,sp:78,coins:5,body:'#6a2c91',trim:'#3b1356',s:1},
- shooter:{r:16,hp:2,sp:66,coins:8,body:'#2f6b4f',trim:'#163a2a',s:1,shoot:2.4},
- brute:{r:27,hp:5,sp:46,coins:15,body:'#a2461f',trim:'#5a230c',s:1.6},
- captain:{r:38,hp:30,sp:40,coins:60,body:'#7d1020',trim:'#2a0410',s:2.2,shoot:1.6,boss:1}};
+/* bad guys: the first 3, then 100 more (10 lands x 10 kinds); each level brings 4 new ones */
+const ROLES=[
+ {n:'Raider',beh:'chase',hp:1,sp:78,c:5,tip:'runs at you'},
+ {n:'Scout',beh:'chase',hp:1,sp:125,c:6,s:.85,r:14,tip:'small and very fast'},
+ {n:'Bandit',beh:'zig',hp:2,sp:85,c:7,tip:'zigzags so he is hard to hit'},
+ {n:'Slinger',beh:'shoot',hp:2,sp:66,c:8,shoot:2.6,tip:'stays back and blasts at you'},
+ {n:'Spearman',beh:'charge',hp:2,sp:60,c:9,spear:1,tip:'stops, then charges at you fast'},
+ {n:'Shieldbearer',beh:'chase',hp:4,sp:52,c:10,shield:1,tip:'carries a shield, takes lots of hits'},
+ {n:'Sharpshooter',beh:'shoot',hp:2,sp:70,c:10,shoot:1.8,bs:300,tip:'blasts often and fast'},
+ {n:'Brute',beh:'chase',hp:5,sp:46,c:15,s:1.6,r:27,tip:'big and slow'},
+ {n:'Bomber',beh:'shoot',hp:3,sp:58,c:14,shoot:2.6,spread:1,s:1.15,r:19,tip:'blasts 3 at a time'},
+ {n:'Knight',beh:'charge',hp:6,sp:62,c:18,s:1.25,r:20,shield:1,spear:1,tip:'strong, with a shield and a charge'}];
+const LANDS=[['Swamp','#5b6b2a','#2f3a12'],['Dusty','#8a6a4a','#4a3520'],['River','#1f6f7a','#0d3a40'],['Forest','#2f6b3a','#163a1e'],['Mountain','#6b6f7a','#363a44'],
+ ['Desert','#b8863a','#6a4a18'],['Night','#23306b','#0e1538'],['Storm','#4b5a75','#222b3d'],['Iron','#7a8494','#3a414d'],['Shadow','#3b1f4f','#1a0b26']];
+const TYPES=[
+ {name:'Raider',beh:'chase',hp:1,sp:78,coins:5,body:'#6a2c91',trim:'#3b1356',s:1,r:16,tip:'runs at you'},
+ {name:'Sharpshooter',beh:'shoot',hp:2,sp:66,coins:8,body:'#2f6b4f',trim:'#163a2a',s:1,r:16,shoot:2.4,tip:'stays back and blasts at you'},
+ {name:'Brute',beh:'chase',hp:5,sp:46,coins:15,body:'#a2461f',trim:'#5a230c',s:1.6,r:27,tip:'big and slow'}];
+LANDS.forEach(([ln,body,trim],t)=>ROLES.forEach(o=>TYPES.push({name:ln+' '+o.n,beh:o.beh,hp:Math.max(1,Math.round(o.hp*(1+t*.12))),sp:o.sp*(1+t*.03),coins:o.c+t,body,trim,
+ s:o.s||1,r:o.r||16,shoot:o.shoot&&o.shoot*(1-t*.03),bs:o.bs,spread:o.spread,spear:o.spear,shield:o.shield,tip:o.tip})));
+const BOSSES=['Baron Grimwald','Captain Blackthorn','Duke Mudsworth','General Grumble','Lord Ironfist','Sir Sneakalot','Count Crookshank','Chief Rumblebelly','Warlord Stormbrow','Baroness Bramble',
+ 'Major Mischief','Admiral Saltbeard','Marshal Dustcloak','Duchess Darkmoor','Commander Frostjaw','Earl of Gloom','Captain Cranky','Lord Thunderboots','Sir Grumblesnout','Chief Rockbottom',
+ 'Baron Snatchcrown','General Gloomhelm','Lady Shadowmere','Warlord Ironjaw','The Shadow Emperor'];
+const bossName=n=>(n>BOSSES.length?'Return of ':'')+BOSSES[(n-1)%BOSSES.length];
+const newTypes=n=>TYPES.slice(Math.max(3,4*(n-1)),Math.min(TYPES.length,4*n)).map(t=>t.name);
 
 let S=null,keys={},hintCount=store.get('lltk_hints',0),best=store.get('lltk_best',0),sound=store.get('lltk_sound',true);
 let stack=['ovTitle'];
@@ -267,18 +287,21 @@ function allyFire(a){
  S.shots.push({x:a.x+Math.cos(ang)*22,y:a.y-2+Math.sin(ang)*22,vx:Math.cos(ang)*480,vy:Math.sin(ang)*480,r:3.5,dmg:.34,col:a.king?'#fff3a8':'#bfe9ff',ally:1,hit:new Set()});
 }
 function nextWave(first){
- S.wave++;S.queue=[];const n=S.wave,cnt=3+n*2;
- for(let i=0;i<cnt;i++){const r=Math.random();S.queue.push(n>=3&&r<.18?'brute':n>=2&&r<.45?'shooter':'raider')}
- if(n%5===0)S.queue.splice(Math.floor(S.queue.length/2),0,'captain');
- S.spawnT=1.6;S.banner=2.2;S.bolts=[];hud();
+ S.wave++;S.queue=[];const n=S.wave,cnt=Math.min(28,4+n*2),top=Math.min(TYPES.length,4*n),lo=Math.max(0,top-4);
+ for(let i=0;i<cnt;i++)S.queue.push(Math.random()<.5?lo+Math.floor(Math.random()*(top-lo)):Math.floor(Math.random()*top));
+ S.queue.splice(Math.floor(S.queue.length*.6),0,'boss');S.boss=bossName(n);
+ S.spawnT=1.6;S.banner=3;S.bolts=[];hud();
+ const nt=newTypes(n);if(nt.length)setTimeout(()=>toast('New bad guys: '+nt.join(', ')),first?6000:900);
  if(!first&&n===2&&hintCount<2){showHint();hintCount++;store.set('lltk_hints',hintCount)}
 }
 function spawn(type){
- const T=ETYPES[type],n=S.wave;let x=W+40,y=60+Math.random()*(H-110);
- if(Math.random()<.25){x=420+Math.random()*(W-460);y=Math.random()<.5?-30:H+30}
- const hp=T.boss?T.hp+n*2:T.hp;
- S.foes.push({type,x,y,r:T.r,hp,max:hp,sp:T.sp+(T.boss?0:n*3),coins:T.coins,shoot:T.shoot,st:1+Math.random()*1.5,flash:0,walk:Math.random()*6,
-  body:T.body,trim:T.trim,s:T.s,boss:T.boss,skin:SKINS[Math.floor(Math.random()*SKINS.length)]});
+ const n=S.wave,land=LANDS[Math.min(9,Math.floor((n-1)/2.5))];
+ const T=type==='boss'?{name:S.boss,beh:'chase',hp:18+n*5,sp:40,coins:40+n*5,body:land[1],trim:'#1a0b10',s:2.1,r:36,shoot:Math.max(1,1.8-n*.03),boss:1}:TYPES[type];
+ let x=W+40,y=60+Math.random()*(H-110);
+ if(!T.boss&&Math.random()<.25){x=420+Math.random()*(W-460);y=Math.random()<.5?-30:H+30}
+ S.foes.push({name:T.name,beh:T.beh,x,y,r:T.r,hp:T.hp,max:T.hp,sp:T.sp+(T.boss?0:Math.min(30,n*2)),coins:T.coins,shoot:T.shoot,bs:T.bs,spread:T.spread,spear:T.spear,shield:T.shield,
+  st:1+Math.random()*1.5,ct:1+Math.random()*2,dash:0,flash:0,walk:Math.random()*6,body:T.body,trim:T.trim,s:T.s,boss:T.boss,skin:SKINS[Math.floor(Math.random()*SKINS.length)]});
+ if(T.boss){toast(T.name+' is here! Beat him to finish the level!');snd(110,.6,'sawtooth',.05,60)}
 }
 function fire(){
  const p=S.p,w=WEAPONS[S.wpn];p.cd=w.cd;const base=Math.atan2(p.dy,p.dx);
@@ -287,8 +310,8 @@ function fire(){
  snd(S.wpn===4?220:660,.1,'square',.03,-300);
 }
 function shootAt(f){
- const a=Math.atan2(S.p.y-f.y,S.p.x-f.x),list=f.boss?[-.4,-.2,0,.2,.4]:[0];
- for(const d of list)S.bolts.push({x:f.x+Math.cos(a)*f.r,y:f.y+Math.sin(a)*f.r,vx:Math.cos(a+d)*(f.boss?210:240),vy:Math.sin(a+d)*(f.boss?210:240),r:f.boss?8:6});
+ const a=Math.atan2(S.p.y-f.y,S.p.x-f.x),list=f.boss?[-.4,-.2,0,.2,.4]:f.spread?[-.25,0,.25]:[0],v=f.boss?210:f.bs||240;
+ for(const d of list)S.bolts.push({x:f.x+Math.cos(a)*f.r,y:f.y+Math.sin(a)*f.r,vx:Math.cos(a+d)*v,vy:Math.sin(a+d)*v,r:f.boss?8:6});
  snd(180,.15,'sawtooth',.025,-80);
 }
 function puff(x,y,n,col){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=40+Math.random()*120;S.fx.push({k:'puff',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.6,max:.6,r:6+Math.random()*8,col})}}
@@ -304,13 +327,14 @@ function hurt(){
 }
 function gameOver(){
  S.over=true;if(S.wave>best){best=S.wave;store.set('lltk_best',best)}
- $('oText').textContent=`You defended the King for ${S.wave} wave${S.wave===1?'':'s'} and earned ${S.score} points. Best ever: wave ${best}. Long live the King!`;
+ $('oText').textContent=`You made it to level ${S.wave} and earned ${S.score} points. Best ever: level ${best}. Long live the King!`;
  openOv('ovOver');
 }
 function waveClear(){
  const bonus=5+S.wave*2;S.coins+=bonus;hud();snd(523,.15,'triangle',.05);setTimeout(()=>snd(659,.15,'triangle',.05),120);setTimeout(()=>snd(784,.25,'triangle',.05),240);
- $('wTitle').textContent=`Wave ${S.wave} cleared!`;
- $('wText').textContent=`The King cheers for you! You get ${bonus} bonus coins. You now have ${S.coins} coins.`+((S.wave+1)%5===0?' Watch out: the Dark Captain comes next wave!':'');
+ const nt=newTypes(S.wave+1);
+ $('wTitle').textContent=`Level ${S.wave} complete!`;
+ $('wText').textContent=`You beat ${S.boss} and all his workers! The King cheers for you. You get ${bonus} bonus coins and now have ${S.coins} coins. Next: Level ${S.wave+1}, with the boss ${bossName(S.wave+1)}.`+(nt.length?` New bad guys: ${nt.join(', ')}.`:'');
  openOv('ovWave');
 }
 function update(dt){
@@ -330,7 +354,10 @@ function update(dt){
   const ax=p.x-f.x,ay=p.y-f.y,d=Math.hypot(ax,ay)||1;let vx=ax/d,vy=ay/d;
   if(f.shoot&&!f.boss){if(d<210){vx=-vx;vy=-vy}else if(d<320){const t=vx;vx=-vy*.7;vy=t*.7}}
   if(f.shoot){f.st-=dt;if(f.st<=0&&f.x<W-20&&f.y>20&&f.y<H-20){f.st=f.shoot*(.8+Math.random()*.4);shootAt(f)}}
-  f.x+=vx*f.sp*dt;f.y+=vy*f.sp*dt;f.walk+=dt*9;f.flash-=dt;
+  let spd=f.sp;
+  if(f.beh==='zig'){const w=Math.sin(S.t*5+f.walk)*.9,t=vx;vx+=-vy*w;vy+=t*w}
+  if(f.beh==='charge'){f.ct-=dt;if(f.ct<=0){f.dash=.55;f.ct=2.6+Math.random()}if(f.dash>0){f.dash-=dt;spd*=3.2}else spd*=.6}
+  f.x+=vx*spd*dt;f.y+=vy*spd*dt;f.walk+=dt*9;f.flash-=dt;
   if(f.x<W-20)f.in=1;if(f.in)f.x=Math.min(f.x,W-24);f.x=Math.max(f.x,160);
   if(f.y>0&&f.y<H)f.y=clamp(f.y,36,H-24);
   for(const b of S.shots){if(b.dead||b.hit.has(f))continue;
@@ -364,6 +391,10 @@ function draw(){
   const a=Math.atan2(S.p.y-o.y,S.p.x-o.x);
   person(o.x,o.y,{body:o.body,trim:o.trim,skin:o.skin,helm:'#3b3f4a',spikes:1,mad:1,face:Math.cos(a)<0?-1:1,walk:o.walk,s:o.s,flash:o.flash>0,cape:o.boss?'#1a1a1a':null,
    aim:o.shoot?a:null,gun:'#444',glow:'#ff5a3c'});
+  if(o.spear){const c=Math.cos(a),sn=Math.sin(a),L=36*o.s;g.strokeStyle='#8a6a3a';g.lineWidth=3*o.s;g.beginPath();g.moveTo(o.x-c*10,o.y-sn*10);g.lineTo(o.x+c*L,o.y+sn*L);g.stroke();
+   g.fillStyle='#c9ced8';g.beginPath();g.moveTo(o.x+c*(L+10),o.y+sn*(L+10));g.lineTo(o.x+c*L-sn*5,o.y+sn*L+c*5);g.lineTo(o.x+c*L+sn*5,o.y+sn*L-c*5);g.fill()}
+  if(o.shield){g.fillStyle=o.flash>0?'#fff':o.trim;g.strokeStyle='#c9ced8';g.lineWidth=2.5;g.beginPath();g.ellipse(o.x+Math.cos(a)*14*o.s,o.y+Math.sin(a)*8*o.s,7*o.s,12*o.s,0,0,7);g.fill();g.stroke()}
+  if(o.boss){g.font='800 15px Nunito,sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(o.name,o.x,o.y-o.r*2-24);g.fillStyle='#ffd0d4';g.fillText(o.name,o.x,o.y-o.r*2-24)}
   if(o.max>1){const w=o.r*2;g.fillStyle='rgba(0,0,0,.5)';g.fillRect(o.x-w/2,o.y-o.r*2-18,w,6);g.fillStyle=o.boss?'#ff4d5e':'#ffb74d';g.fillRect(o.x-w/2,o.y-o.r*2-18,w*Math.max(0,o.hp/o.max),6)}
  }
  if(S){
@@ -374,8 +405,8 @@ function draw(){
    if(e.k==='puff'){g.fillStyle=e.col;g.beginPath();g.arc(e.x,e.y,e.r*(1.6-a),0,7);g.fill()}
    else{g.font='800 20px Nunito,sans-serif';g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.6)';g.strokeText(e.txt,e.x,e.y);g.fillStyle=e.col;g.fillText(e.txt,e.x,e.y)}}
   g.globalAlpha=1;
-  if(S.banner>0){g.globalAlpha=Math.min(1,S.banner);g.textAlign='center';g.font='900 54px Cinzel,serif';g.lineWidth=8;g.strokeStyle='#2a0410';g.strokeText('Wave '+S.wave,W/2+40,H/2-40);g.fillStyle='#f2c14e';g.fillText('Wave '+S.wave,W/2+40,H/2-40);
-   if(S.wave%5===0){g.font='800 24px Nunito,sans-serif';g.lineWidth=5;g.strokeText('The Dark Captain is coming!',W/2+40,H/2);g.fillStyle='#ff8a93';g.fillText('The Dark Captain is coming!',W/2+40,H/2)}
+  if(S.banner>0){g.globalAlpha=Math.min(1,S.banner);g.textAlign='center';g.font='900 54px Cinzel,serif';g.lineWidth=8;g.strokeStyle='#2a0410';g.strokeText('Level '+S.wave,W/2+40,H/2-40);g.fillStyle='#f2c14e';g.fillText('Level '+S.wave,W/2+40,H/2-40);
+   g.font='800 24px Nunito,sans-serif';g.lineWidth=5;g.strokeText('Boss: '+S.boss+' and his workers',W/2+40,H/2);g.fillStyle='#ff8a93';g.fillText('Boss: '+S.boss+' and his workers',W/2+40,H/2)
    g.globalAlpha=1}
  }
  g.restore();
@@ -428,7 +459,8 @@ function pause(){if(!S||S.over)return;if(stack[stack.length-1]==='ovPause')back(
 $('bPause').onclick=pause;
 const sb=$('bSound');sb.textContent='Sound: '+(sound?'on':'off');
 sb.onclick=()=>{sound=!sound;store.set('lltk_sound',sound);sb.textContent='Sound: '+(sound?'on':'off');audio()};
-const best0=$('bestLine');if(best)best0.textContent=`Your best: wave ${best}.`;
+$('kinds').innerHTML=['Raider','Scout','Bandit','Slinger','Spearman','Shieldbearer','Sharpshooter','Brute','Bomber','Knight'].map(n=>{const r=ROLES.find(o=>o.n===n);return `<li><b>${n}</b>: ${r.tip}.</li>`}).join('')+'<li>They come from 10 lands: '+LANDS.map(l=>l[0]).join(', ')+'. Each land is a bit tougher than the last.</li>';
+const best0=$('bestLine');if(best)best0.textContent=`Your best: level ${best}.`;
 
 addEventListener('keydown',e=>{
  const k=e.key.length===1?e.key.toLowerCase():e.key;
