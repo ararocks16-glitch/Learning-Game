@@ -86,7 +86,7 @@ function pupSVG(id, o = {}) {
 
 // ---------- the Game Room ----------
 const GR = { me: null, timers: [], keys: null };
-function grClearTimers() { GR.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); GR.timers = []; }
+function grClearTimers() { GR.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); GR.timers = []; if (GR.raf) { cancelAnimationFrame(GR.raf); GR.raf = 0; } if (typeof TG !== 'undefined' && TG) TG.over = true; }
 function grLater(fn, ms) { const t = setTimeout(fn, ms); GR.timers.push(t); return t; }
 function grBody(html) { $('#gr-body').innerHTML = html; }
 function grShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -124,7 +124,9 @@ function gamesMenu() {
     ['simonStart', '🙋', 'Simon Says', 'Only move when Simon says so!'],
     ['trailStart', '🍭', 'Sweet Treat Trail', 'Draw color cards and race to the Ice Cream Party.'],
     ['poisonStart', '🍬', 'Poison the Candy', 'Pick the secret yucky candy. Who eats the most before finding it?'],
-    ['teacherStart', '🍎', 'Make the Teacher Mad', 'Be silly while Ms. Maple writes on the board. Don\'t get caught!']
+    ['teacherStart', '🍎', 'Make the Teacher Mad', 'Be silly while Ms. Maple writes on the board. Don\'t get caught!'],
+    ['hideSeekStart', '🙈', 'Hide and Seek', 'Find your friends in the backyard, then find a good hiding spot!'],
+    ['tagStart', '🏃', 'Tag', 'Run around the park. Don\'t get tagged, or you\'re It!']
   ];
   grBody(`<div class="gr-me">${pupSVG(GR.me, { pose: 'up', size: 80 })}<div><b>You are ${PUPS[GR.me].name}!</b><br><button class="btn" onclick="gamesPickPup()">Change puppy</button></div></div>
   <div class="gr-games">${G.map(g => `<button class="gr-game" onclick="${g[0]}()"><span>${g[1]}</span><b>${g[2]}</b><small>${g[3]}</small></button>`).join('')}</div>`);
@@ -467,6 +469,192 @@ function tmLose() {
     <h2>Caught three times!</h2><p>Ms. Maple smiles: "Nice try, ${PUPS[GR.me].name}! Let's finish our work, then it's recess." 🙂</p>`);
 }
 
+// ===================== 5. HIDE AND SEEK =====================
+const HS_SPOTS = [['🌳', 'Big tree', 8, 12], ['🌲', 'Pine tree', 78, 8], ['🛝', 'Slide', 44, 6], ['📦', 'Big box', 22, 52], ['🚗', 'Car', 70, 50],
+  ['🌻', 'Flowers', 6, 72], ['🪵', 'Log pile', 46, 40], ['🏡', 'Shed', 86, 72], ['🧺', 'Laundry basket', 36, 76], ['🪴', 'Big plant', 60, 80]];
+let HS = null;
+function hideSeekStart() {
+  grClearTimers(); grTitle('🙈 Hide and Seek'); grLog('Hide and Seek');
+  HS = { phase: 'intro', hiders: grOthers(), at: {}, found: [], looked: [], tries: 0, maxTries: 7, seeker: null, myScore: 0, msg: '' };
+  grBody(`<p class="gr-say">First, <b>you</b> are the seeker! Your friends hide in the backyard. You can look in <b>7</b> places to find all 3. Watch for wiggles and listen for giggles! 🤭</p>
+    <p class="gr-say">Then it's your turn to <b>hide</b>!</p>
+    <div class="gr-center"><button class="btn primary big" onclick="hsCount()">Start counting! 🙈</button></div>`);
+}
+function hsCount(n = 5) {
+  grClearTimers();
+  if (n === 5) {
+    HS.phase = 'counting'; HS.found = []; HS.looked = []; HS.tries = 0; HS.at = {};
+    const spots = grShuffle([...HS_SPOTS.keys()]);
+    HS.hiders.forEach((k, i) => HS.at[k] = spots[i]);
+  }
+  if (n === 0) { HS.phase = 'seek'; HS.msg = 'Ready or not, here I come! 👀 Click a place to look there.'; hsDraw(); hsHints(); return; }
+  grBody(`<div class="gr-end">${pupSVG(GR.me, { pose: 'eyes', size: 120 })}<h2>${n}…</h2><p>The puppies are running to hide! 🐾🐾🐾</p></div>`);
+  grLater(() => hsCount(n - 1), 800);
+}
+function hsHints() {
+  grLater(() => {
+    if (HS.phase !== 'seek') return;
+    const left = HS.hiders.filter(k => !HS.found.includes(k));
+    if (left.length) {
+      const k = grPick(left), el = document.getElementById('hs-' + HS.at[k]);
+      if (el) { el.classList.add('wiggle'); setTimeout(() => el.classList.remove('wiggle'), 900); }
+      if (Math.random() < 0.4) { HS.msg = '🤭 You hear a little giggle somewhere…'; const m = $('#hs-msg'); if (m) m.innerHTML = HS.msg; }
+    }
+    hsHints();
+  }, 2600 + Math.random() * 2000);
+}
+function hsScene(clickFn, extra = () => '') {
+  return `<div class="hs-yard">${HS_SPOTS.map((s, i) => `<button class="hs-spot ${HS.looked.includes(i) ? 'looked' : ''}" id="hs-${i}" style="left:${s[2]}%;top:${s[3]}%" onclick="${clickFn}(${i})" aria-label="${s[1]}"><span>${s[0]}</span><small>${s[1]}</small>${extra(i)}</button>`).join('')}</div>`;
+}
+function hsDraw() {
+  const found = k => HS.found.includes(k);
+  grBody(`<div class="gr-stats"><span>Found: <b>${HS.found.length}</b> of 3</span><span>Looks left: <b>${HS.maxTries - HS.tries}</b></span></div>
+    <div class="hs-found">${HS.hiders.map(k => `<div class="gr-pal">${pupSVG(k, { size: 44, mood: found(k) ? 'laugh' : 'happy' })}<small>${found(k) ? '✅ ' : '❓ '}${PUPS[k].name}</small></div>`).join('')}</div>
+    ${hsScene('hsLook', i => { const k = HS.hiders.find(h => HS.at[h] === i && found(h)); return k ? `<i class="hs-peek">${pupSVG(k, { size: 40, mood: 'laugh', pose: 'wave' })}</i>` : ''; })}
+    <p class="gr-msg" id="hs-msg">${HS.msg}</p>`);
+}
+function hsLook(i) {
+  if (HS.phase !== 'seek' || HS.looked.includes(i)) return;
+  HS.looked.push(i); HS.tries++;
+  const k = HS.hiders.find(h => HS.at[h] === i);
+  if (k) { HS.found.push(k); HS.msg = `🎉 Found ${PUPS[k].name} behind the ${HS_SPOTS[i][1].toLowerCase()}! "Aww, you found me!"`; }
+  else HS.msg = `Nobody behind the ${HS_SPOTS[i][1].toLowerCase()}. Keep looking! 🔍`;
+  HS.myScore = HS.found.length;
+  if (HS.found.length === 3) { HS.msg = '🏆 You found everybody! Great seeking!'; HS.phase = 'seekdone'; }
+  else if (HS.tries >= HS.maxTries) {
+    HS.phase = 'seekdone';
+    HS.hiders.filter(h => !HS.found.includes(h)).forEach(h => HS.found.push(h));
+    HS.msg = `Out of looks! The others come out: "Here we are!" 😄 You found ${HS.myScore}.`;
+  }
+  hsDraw();
+  if (HS.phase === 'seekdone') { grClearTimers(); grLater(hsHideIntro, 2600); }
+}
+function hsHideIntro() {
+  HS.phase = 'hide'; HS.looked = []; HS.seeker = grPick(HS.hiders); HS.mine = -1;
+  HS.msg = `Now YOU hide! ${PUPS[HS.seeker].name} is counting… 10, 9, 8… Click a place to hide! (${PUPS[HS.seeker].name} can look in 4 places.)`;
+  hsHideDraw();
+}
+function hsHideDraw() {
+  grBody(`<div class="hs-found"><div class="gr-pal">${pupSVG(HS.seeker, { size: 60, pose: HS.phase === 'hide' ? 'eyes' : 'stand', mood: HS.seekMood || 'happy' })}<small>${PUPS[HS.seeker].name} (seeker)</small></div></div>
+    ${hsScene('hsHideAt', i => i === HS.mine ? `<i class="hs-peek">${pupSVG(GR.me, { size: 40, mood: HS.meMood || 'happy' })}</i>` : '')}
+    <p class="gr-msg" id="hs-msg">${HS.msg}</p>
+    <div class="gr-center">${HS.phase === 'end' ? `<button class="btn primary big" onclick="hideSeekStart()">Play again</button> <button class="btn big" onclick="gamesMenu()">Other games</button>` : ''}</div>`);
+}
+function hsHideAt(i) {
+  if (HS.phase !== 'hide') return;
+  HS.mine = i; HS.phase = 'hiding'; HS.checks = 0;
+  HS.msg = `Shh! You're hiding behind the ${HS_SPOTS[i][1].toLowerCase()}. 🤫 "Ready or not, here I come!"`;
+  HS.order = grShuffle([...HS_SPOTS.keys()]).slice(0, 4);
+  hsHideDraw(); grLater(hsSeekerLook, 1600);
+}
+function hsSeekerLook() {
+  const i = HS.order[HS.checks++];
+  HS.looked.push(i);
+  if (i === HS.mine) {
+    HS.phase = 'end'; HS.meMood = 'laugh'; HS.seekMood = 'laugh';
+    HS.msg = `👀 "Found you, ${PUPS[GR.me].name}!" ${PUPS[HS.seeker].name} found you behind the ${HS_SPOTS[i][1].toLowerCase()}. Good hiding try! You found ${HS.myScore} of 3 when you were seeking.`;
+    return hsHideDraw();
+  }
+  HS.msg = `${PUPS[HS.seeker].name} looks behind the ${HS_SPOTS[i][1].toLowerCase()}… nobody there! 😮`;
+  if (HS.checks >= HS.order.length) {
+    HS.phase = 'end'; HS.meMood = 'laugh'; HS.seekMood = 'surprised';
+    HS.msg = `🏆 ${PUPS[HS.seeker].name} gives up: "I can't find you! Come out!" You win the hiding round! (And you found ${HS.myScore} of 3 when seeking.)`;
+    return hsHideDraw();
+  }
+  hsHideDraw(); grLater(hsSeekerLook, 1500);
+}
+
+// ===================== 6. TAG =====================
+let TG = null;
+function tagStart() {
+  grClearTimers(); grTitle('🏃 Tag'); grLog('Tag');
+  grBody(`<p class="gr-say">Run around the park! Whoever is <b>"It"</b> 🔴 chases everyone else. If It touches you, now <b>you</b> are It!</p>
+    <p class="gr-say">Move with the <b>arrow keys</b> (or W A S D), or <b>hold your finger / mouse</b> where you want to run.<br>No tag-backs: after a tag, the new It has to wait a moment. Try to be It for the shortest time! ⏱️</p>
+    <div class="gr-center"><button class="btn primary big" onclick="tagGo()">Start! ▶</button></div>`);
+}
+function tagGo() {
+  grClearTimers();
+  const ids = [GR.me, ...grOthers()];
+  const starts = [[50, 80], [15, 20], [85, 20], [50, 30]];
+  TG = { W: 100, H: 62, t: 60, p: ids.map((id, i) => ({ id, x: starts[i][0], y: starts[i][1] * 0.62, vx: 0, vy: 0, itTime: 0 })),
+    it: 1 + Math.floor(Math.random() * 3), freeze: 1.5, keys: {}, ptr: null, last: performance.now(), msg: '', over: false };
+  TG.msg = `${PUPS[TG.p[TG.it].id].name} is It! Run! 🏃`;
+  grBody(`<div class="gr-stats"><span>⏱️ <b id="tg-t">60</b> s</span><span>You were It: <b id="tg-me">0</b> s</span></div>
+    <div class="tg-park" id="tg-park">${TG.p.map((p, i) => `<div class="tg-pup" id="tg-${i}">${pupSVG(p.id, { size: 46, pose: 'jump' })}<small>${i === 0 ? 'You' : PUPS[p.id].name}</small></div>`).join('')}
+      <span class="tg-deco" style="left:6%;top:8%">🌳</span><span class="tg-deco" style="left:88%;top:62%">🌳</span><span class="tg-deco" style="left:42%;top:4%">🌷</span><span class="tg-deco" style="left:10%;top:80%">🌼</span><span class="tg-deco" style="left:72%;top:10%">🌼</span></div>
+    <p class="gr-msg" id="tg-msg">${TG.msg}</p>`);
+  const park = $('#tg-park');
+  const setPtr = e => { const r = park.getBoundingClientRect(); TG.ptr = { x: (e.clientX - r.left) / r.width * TG.W, y: (e.clientY - r.top) / r.height * TG.H }; };
+  park.onpointerdown = e => { e.preventDefault(); park.setPointerCapture(e.pointerId); setPtr(e); };
+  park.onpointermove = e => { if (TG.ptr) setPtr(e); };
+  park.onpointerup = park.onpointercancel = () => { TG.ptr = null; };
+  const K = { ArrowUp: 'u', KeyW: 'u', ArrowDown: 'd', KeyS: 'd', ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r' };
+  GR.keys = {
+    d: e => { if (K[e.code]) { e.preventDefault(); e.stopPropagation(); TG.keys[K[e.code]] = true; } },
+    u: e => { if (K[e.code]) { e.preventDefault(); e.stopPropagation(); TG.keys[K[e.code]] = false; } }
+  };
+  window.addEventListener('keydown', GR.keys.d, true); window.addEventListener('keyup', GR.keys.u, true);
+  const loop = now => { if (!TG || TG.over) return; tagStep(Math.min(0.05, (now - TG.last) / 1000)); TG.last = now; GR.raf = requestAnimationFrame(loop); };
+  GR.raf = requestAnimationFrame(loop);
+}
+function tagStep(dt) {
+  const T = TG, me = T.p[0], it = T.p[T.it];
+  T.t -= dt; T.freeze = Math.max(0, T.freeze - dt);
+  it.itTime += dt;
+  T.p.forEach((p, i) => {
+    let ax = 0, ay = 0;
+    const speed = (i === T.it ? 23 : 21) * (i === 0 ? 1.05 : 1);
+    if (i === T.it && T.freeze > 0) { p.vx = p.vy = 0; return; }
+    if (i === 0) {
+      if (T.keys.l) ax--; if (T.keys.r) ax++; if (T.keys.u) ay--; if (T.keys.d) ay++;
+      if (T.ptr && !ax && !ay) { ax = T.ptr.x - p.x; ay = T.ptr.y - p.y; if (Math.hypot(ax, ay) < 1.5) ax = ay = 0; }
+    } else if (i === T.it) {   // chase the closest pup (not the one who just tagged)
+      let best = null, bd = 1e9;
+      T.p.forEach((q, j) => { if (j === i || j === T.lastIt) return; const d = Math.hypot(q.x - p.x, q.y - p.y); if (d < bd) { bd = d; best = q; } });
+      if (best) { ax = best.x - p.x; ay = best.y - p.y; }
+    } else {                   // run away from It, and stay off the edges
+      const d = Math.hypot(p.x - it.x, p.y - it.y);
+      if (d < 35) { ax = (p.x - it.x) / d; ay = (p.y - it.y) / d; }
+      else { p.wx = p.wx ?? Math.random() * 2 - 1; p.wy = p.wy ?? Math.random() * 2 - 1; if (Math.random() < 0.02) { p.wx = Math.random() * 2 - 1; p.wy = Math.random() * 2 - 1; } ax = p.wx * 0.4; ay = p.wy * 0.4; }
+      const m = 10; if (p.x < m) ax += 1.2; if (p.x > T.W - m) ax -= 1.2; if (p.y < m) ay += 1.2; if (p.y > T.H - m) ay -= 1.2;
+      ax += (Math.random() - 0.5) * 0.3;
+    }
+    const L = Math.hypot(ax, ay);
+    if (L > 0) { ax /= L; ay /= L; }
+    p.vx += (ax * speed - p.vx) * Math.min(1, dt * 6); p.vy += (ay * speed - p.vy) * Math.min(1, dt * 6);
+    p.x = Math.max(3, Math.min(T.W - 3, p.x + p.vx * dt)); p.y = Math.max(4, Math.min(T.H - 3, p.y + p.vy * dt));
+  });
+  if (T.freeze === 0) T.p.forEach((q, j) => {
+    if (j === T.it || j === T.lastIt && T.noBack > 0) return;
+    if (Math.hypot(q.x - it.x, q.y - it.y) < 5.5) {
+      T.lastIt = T.it; T.it = j; T.freeze = 1.5; T.noBack = 1;
+      const a = T.lastIt === 0 ? 'You' : PUPS[it.id].name, b = j === 0 ? 'you' : PUPS[q.id].name;
+      T.msg = `🔴 ${a} tagged ${b}! ${j === 0 ? 'Now YOU are It! Count to 3, then chase!' : `${PUPS[q.id].name} is It!`}`;
+      const m = $('#tg-msg'); if (m) m.textContent = T.msg;
+    }
+  });
+  if (T.it !== T.lastIt) T.noBack = Math.max(0, (T.noBack || 0) - dt * 0.4);
+  T.p.forEach((p, i) => {
+    const el = document.getElementById('tg-' + i); if (!el) return;
+    el.style.left = (p.x / T.W * 100) + '%'; el.style.top = (p.y / T.H * 100) + '%';
+    el.classList.toggle('it', i === T.it); el.classList.toggle('wait', i === T.it && T.freeze > 0);
+  });
+  const tt = $('#tg-t'), tm = $('#tg-me');
+  if (tt) tt.textContent = Math.max(0, Math.ceil(T.t)); if (tm) tm.textContent = Math.round(me.itTime);
+  if (T.t <= 0) tagEnd();
+}
+function tagEnd() {
+  TG.over = true; grClearTimers(); grStopKeys();
+  const rank = TG.p.slice().sort((a, b) => a.itTime - b.itTime);
+  const place = rank.indexOf(TG.p[0]) + 1;
+  grBody(`<div class="gr-end">${pupSVG(GR.me, { mood: place === 1 ? 'laugh' : 'happy', pose: place === 1 ? 'up' : 'wave' })}
+    <h2>${place === 1 ? '🏆 You were It the least! You win!' : 'Time\'s up! Good running!'}</h2>
+    <p>How long everyone was It:</p>
+    <ol class="tg-rank">${rank.map(p => `<li>${p === TG.p[0] ? '<b>You</b>' : PUPS[p.id].name}: ${Math.round(p.itTime)} seconds</li>`).join('')}</ol>
+    <p>Everyone is out of breath! Water break! 💧</p>
+    <button class="btn primary big" onclick="tagGo()">Play again</button> <button class="btn big" onclick="gamesMenu()">Other games</button></div>`);
+}
+
 // ---------- styles ----------
 (function () {
   const css = `
@@ -503,6 +691,24 @@ function tmLose() {
 .gr-end { text-align: center; background: #fff; border-radius: 20px; padding: 16px 24px; max-width: 560px; }
 .pup.jump { animation: grJump .5s ease-in-out infinite alternate; }
 .pup.spin { animation: grSpin 1s linear infinite; }
+.hs-found { display: flex; gap: 16px; justify-content: center; }
+.hs-yard { position: relative; width: min(680px, 100%); height: 380px; background: linear-gradient(#bae6fd 0 18%, #86efac 18%); border-radius: 18px; box-shadow: 0 3px 10px #0002; overflow: hidden; }
+.hs-spot { position: absolute; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; font: inherit; color: #14532d; padding: 0; }
+.hs-spot span { font-size: 3rem; line-height: 1.1; filter: drop-shadow(0 3px 2px #0003); }
+.hs-spot small { background: #fffc; border-radius: 8px; padding: 0 6px; font-size: .75rem; }
+.hs-spot.looked span { opacity: .55; }
+.hs-spot:hover span { transform: scale(1.1); }
+.hs-spot.wiggle span { animation: grWig .12s linear 7 alternate; }
+.hs-peek { position: absolute; left: 60%; top: -6px; }
+.tg-park { position: relative; width: min(720px, 100%); aspect-ratio: 100 / 62; background: repeating-linear-gradient(90deg, #86efac 0 40px, #7ddf9c 40px 80px); border: 6px solid #a16207; border-radius: 18px; touch-action: none; overflow: hidden; cursor: crosshair; user-select: none; }
+.tg-pup { position: absolute; transform: translate(-50%, -70%); display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 2; }
+.tg-pup small { background: #fffd; border-radius: 6px; padding: 0 5px; font-weight: bold; font-size: .75rem; }
+.tg-pup.it small { background: #ef4444; color: #fff; }
+.tg-pup.it small::after { content: ' (It!)'; }
+.tg-pup.it svg { filter: drop-shadow(0 0 6px #ef4444); }
+.tg-pup.wait { opacity: .7; }
+.tg-deco { position: absolute; font-size: 2.2rem; pointer-events: none; }
+.tg-rank { text-align: left; display: inline-block; }
 @keyframes grJump { to { transform: translateY(-12px); } }
 @keyframes grSpin { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
 .tr-wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }

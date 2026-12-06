@@ -42,7 +42,7 @@ A browser life-simulation game for kids. Plain HTML/CSS/JS, no build tools neede
 - `js/ui.js`: screens
 - `js/wallet.js` (loads after ui.js): bank account (pay is deposited) + cash wallet, ATMs, "Where did my money go?", saving with a backup copy
 - `js/adopt.js`: your own Pet Adoption Center: dogs, cats, small pets (hamsters, guinea pigs, rabbits), fish and birds (care for them, learn about them, tell families honestly, earn adoption fees) + animal supplies sold at Happy Paws Pet Shop. The animals are saved as `S.adopt.dogs` so old saves keep working
-- `js/games.js` (loads last): the 🎲 Games room with the Puppy Pals (our own cartoon dogs, not characters from a TV show): Simon Says, Sweet Treat Trail (color board game), Poison the Candy, Make the Teacher Mad
+- `js/games.js` (loads last): the 🎲 Games room with the Puppy Pals (our own cartoon dogs, not characters from a TV show): Simon Says, Sweet Treat Trail (color board game), Poison the Candy, Make the Teacher Mad, Hide and Seek, Tag
 
 ## What the game must never have (the owner's rules)
 
