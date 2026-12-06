@@ -23,6 +23,7 @@ A browser life-simulation game for kids. Plain HTML/CSS/JS, no build tools neede
 - `js/cars.js`: driver's license, gas station, car care, rush hour, traffic lights, hair salon, airport and trips
 - `js/build.js`: buying land and building your own house
 - `js/toys.js`: toys (buy at the Mall, play at home, kites and balls outside)
+- `js/capybara.js`: Capybara Hot Springs, a real board game (you, friends on the same screen, and robot players)
 - `js/everyday.js`: stores at far places (camp store, beach shack...), going to bed anywhere, saying nice things, holiday trees
 - `js/home2.js`: things breaking at home, the real garden, decorating, roommates, moving day, wild animals, safety
 - `js/people2.js`: brothers and sisters, Grandma, pen pals, promotions, hiring workers, first-day training, graduation and student loans, retirement
@@ -40,6 +41,8 @@ A browser life-simulation game for kids. Plain HTML/CSS/JS, no build tools neede
 - `js/reading.js`: real books you pick up and read page by page, the daily newspaper, fliers in the mail (jobs, events, sales), the quick-action buttons at the top (brush teeth, wash hands, toilet, shower, clean, eat, read, sleep)
 - `js/ui.js`: screens
 - `js/wallet.js` (loads after ui.js): bank account (pay is deposited) + cash wallet, ATMs, "Where did my money go?", saving with a backup copy
+- `js/adopt.js`: your own Pet Adoption Center: dogs, cats, small pets (hamsters, guinea pigs, rabbits), fish and birds (care for them, learn about them, tell families honestly, earn adoption fees) + animal supplies sold at Happy Paws Pet Shop. The animals are saved as `S.adopt.dogs` so old saves keep working
+- `js/games.js` (loads last): the 🎲 Games room with the Puppy Pals (our own cartoon dogs, not characters from a TV show): Simon Says, Sweet Treat Trail (color board game), Poison the Candy, Make the Teacher Mad
 
 ## What the game must never have (the owner's rules)
 
@@ -73,7 +76,7 @@ https://claude.ai/artifact/Faqvr9mFAk22ZSvkjTXGEs
 After ANY change to the game:
 1. Run `python3 tools/build-artifact.py` (writes `dist/play.html`).
 2. Republish with the Artifact tool to the URL above: `file_path` = `dist/play.html`, `url` = the URL above,
-   and `files` = `{"css/style.css": "css/style.css", "js/data.js": "js/data.js", "js/game.js": "js/game.js", "js/people.js": "js/people.js", "js/map.js": "js/map.js", "js/world.js": "js/world.js", "js/money.js": "js/money.js", "js/home.js": "js/home.js", "js/room.js": "js/room.js", "js/door.js": "js/door.js", "js/entrance.js": "js/entrance.js", "js/interior.js": "js/interior.js", "js/trips.js": "js/trips.js", "js/towns.js": "js/towns.js", "js/pets.js": "js/pets.js", "js/calendar.js": "js/calendar.js", "js/life.js": "js/life.js", "js/social.js": "js/social.js", "js/work2.js": "js/work2.js", "js/cars.js": "js/cars.js", "js/build.js": "js/build.js", "js/toys.js": "js/toys.js", "js/everyday.js": "js/everyday.js", "js/home2.js": "js/home2.js", "js/people2.js": "js/people2.js", "js/town2.js": "js/town2.js", "js/home3.js": "js/home3.js", "js/hobbies.js": "js/hobbies.js", "js/town3.js": "js/town3.js", "js/money2.js": "js/money2.js", "js/interact.js": "js/interact.js", "js/holidays2.js": "js/holidays2.js", "js/life4.js": "js/life4.js", "js/town4.js": "js/town4.js", "js/money3.js": "js/money3.js", "js/money4.js": "js/money4.js", "js/reading.js": "js/reading.js", "js/ui.js": "js/ui.js", "js/wallet.js": "js/wallet.js"}`.
+   and `files` = `{"css/style.css": "css/style.css", "js/data.js": "js/data.js", "js/game.js": "js/game.js", "js/people.js": "js/people.js", "js/map.js": "js/map.js", "js/world.js": "js/world.js", "js/money.js": "js/money.js", "js/home.js": "js/home.js", "js/room.js": "js/room.js", "js/door.js": "js/door.js", "js/entrance.js": "js/entrance.js", "js/interior.js": "js/interior.js", "js/trips.js": "js/trips.js", "js/towns.js": "js/towns.js", "js/pets.js": "js/pets.js", "js/calendar.js": "js/calendar.js", "js/life.js": "js/life.js", "js/social.js": "js/social.js", "js/work2.js": "js/work2.js", "js/cars.js": "js/cars.js", "js/build.js": "js/build.js", "js/toys.js": "js/toys.js", "js/capybara.js": "js/capybara.js", "js/everyday.js": "js/everyday.js", "js/home2.js": "js/home2.js", "js/people2.js": "js/people2.js", "js/town2.js": "js/town2.js", "js/home3.js": "js/home3.js", "js/hobbies.js": "js/hobbies.js", "js/town3.js": "js/town3.js", "js/money2.js": "js/money2.js", "js/interact.js": "js/interact.js", "js/holidays2.js": "js/holidays2.js", "js/life4.js": "js/life4.js", "js/town4.js": "js/town4.js", "js/money3.js": "js/money3.js", "js/money4.js": "js/money4.js", "js/reading.js": "js/reading.js", "js/ui.js": "js/ui.js", "js/wallet.js": "js/wallet.js", "js/adopt.js": "js/adopt.js", "js/games.js": "js/games.js"}`.
    (Read the artifact first if this session hasn't, as the tool requires.)
 3. Commit, then push to BOTH the session branch and `main` (`git push origin HEAD:main`).
    Pushing to `main` is what updates the Vercel website. Check that the push said it worked.

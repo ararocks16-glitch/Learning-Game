@@ -403,6 +403,56 @@ details.walls summary { cursor: pointer; }
 .bill { display: inline-block; padding: 2px 8px; margin: 2px; border-radius: 4px; background: #d7ecd0; color: #1b4d1b; border: 1px solid #8cbf86; font-weight: 700; font-size: .85rem; }
 .bill.coin { border-radius: 999px; background: #eee3c2; color: #5b4a1a; border-color: #c9b27a; }
 
+/* dog adoption center */
+canvas.adoptpic { width: 100%; max-width: 220px; height: auto; display: block; border-radius: 8px; margin: 0 auto 6px; }
+canvas.adoptpic.big { max-width: 300px; }
+.adq { margin: 10px 0; padding: 8px 10px; background: #fff8ee; border-radius: 8px; }
+.adopt-opt { display: inline-flex; align-items: center; gap: 4px; margin: 4px 10px 0 0; cursor: pointer; }
+
+/* ===== Capybara Hot Springs board game ===== */
+.capy-ov { position: fixed; inset: 0; background: rgba(10, 20, 35, .6); z-index: 60; display: flex; align-items: flex-start; justify-content: center; padding: 12px; overflow: auto; }
+.capy-box { background: #fffaf0; border-radius: 16px; padding: 14px 16px; width: min(560px, 100%); box-shadow: 0 10px 40px rgba(0,0,0,.35); color: #2b2b2b; }
+.capy-box.wide { width: min(1000px, 100%); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr); gap: 12px; }
+.capy-box.wide .capy-head { grid-column: 1 / -1; }
+.capy-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.capy-head h2 { margin: 0; }
+.capy-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin: 10px 0; }
+.capy-slot { border: 2px solid #e0d4bb; border-radius: 12px; padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; }
+.capy-slot.off { opacity: .6; }
+.capy-slot input { width: 100%; padding: 5px 7px; border: 1px solid #ccc; border-radius: 8px; font: inherit; text-align: center; }
+.capy-pick { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.capy-pick button { border: 1px solid #c9b994; background: #fff; border-radius: 999px; padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+.capy-pick button.on { background: #ffcf70; border-color: #e0a020; font-weight: bold; }
+.capy-rules ul { margin: 6px 0; padding-left: 20px; line-height: 1.5; }
+.capy-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 8px; }
+.capy-board { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(5, 1fr); gap: 4px; padding: 8px; border-radius: 14px;
+  background: linear-gradient(135deg, #8fd16a, #5fb04a); align-self: start; }
+.capy-cell { position: relative; aspect-ratio: 1; background: #f3e3b5; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
+.capy-cell.orange { background: #ffd8a1; } .capy-cell.river { background: #9fd8f5; } .capy-cell.mud { background: #c89b6a; }
+.capy-cell.bird { background: #fff3a6; } .capy-cell.nap { background: #d9d2f5; } .capy-cell.fact { background: #fff; }
+.capy-cell.spring, .capy-cell.end { background: #ffc7c7; } .capy-cell.start { background: #c9f2c0; }
+.capy-cell.end { box-shadow: 0 0 0 3px #ff7a7a; }
+.capy-num { position: absolute; top: 1px; left: 4px; font-size: 9px; color: #6b5a3a; }
+.capy-ic { font-size: clamp(12px, 2.4vw, 22px); line-height: 1; }
+.capy-to { position: absolute; bottom: 1px; right: 3px; font-size: 9px; font-weight: bold; color: #3d2f1a; }
+.capy-tokens { position: absolute; inset: 10px 1px 1px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; pointer-events: none; }
+.capy-tokens svg { filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); max-width: 50%; }
+.capy-tokens svg:only-child { max-width: 90%; }
+.capy-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.capy-players { display: grid; gap: 5px; }
+.capy-pl { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 6px; align-items: center; border: 2px solid; border-radius: 10px; padding: 3px 8px; background: #fff; }
+.capy-pl svg { grid-row: 1 / 3; }
+.capy-pl small { color: #666; }
+.capy-pl.now { background: #fff1c9; box-shadow: 0 0 0 2px #ffb020; }
+.capy-msg { background: #fff; border-radius: 10px; padding: 8px; display: flex; gap: 8px; align-items: center; min-height: 56px; }
+.capy-dice { font-size: 40px; line-height: 1; white-space: nowrap; }
+.capy-fact { background: #e9f6ff; border-radius: 10px; padding: 8px; }
+.capy-roll { display: flex; flex-direction: column; gap: 6px; }
+.capy-roll .big { font-size: 18px; padding: 12px; }
+.capy-win { background: #fff6d6; border-radius: 10px; padding: 10px; }
+.capy-win h3 { margin: 0 0 6px; }
+@media (max-width: 720px) { .capy-box.wide { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -1895,6 +1945,8 @@ const HOME_ACTIONS = [
     fn: () => feedKittens() },
   { id: 'gamenight', icon: '🎲', name: 'Host Game Night', hint: '5–10 PM · neighbors, family & friends',
     fn: () => gameNight() },
+  { id: 'capyboard', icon: '♨️', name: 'Play Capybara Hot Springs', hint: () => typeof hasToy === 'function' && hasToy('capyboard') ? 'Board game · friends & robots' : 'Buy it at the Mall (Toys) · $20',
+    fn: () => capyGame() },
   { id: 'photo', icon: '📷', name: 'Take a Photo', hint: () => has('camera') ? `${S.hob ? S.hob.photos.length : 0} in your album` : 'Needs a camera (Mall)',
     fn: () => takePhoto() },
   { id: 'mailbox', icon: '📬', name: 'Check the Mailbox', hint: () => { const n = S.mail ? unreadMail() : 0; return n ? `${n} new!` : 'Letters, bills, packages'; },
@@ -9691,6 +9743,7 @@ const TOYS = {
   bricks:    { name: 'Building Bricks', icon: '🧱', price: 40, hours: 1, fun: 12, skill: ['build', 1.5], desc: 'Snap bricks together to build anything! Building skill.' },
   puzzle:    { name: '500-Piece Puzzle', icon: '🧩', price: 12, hours: 1, fun: 9, skill: ['math', 0.8], desc: 'Finish it a piece at a time. Good for your brain!' },
   boardgame: { name: 'Board Game', icon: '🎲', price: 25, hours: 1.5, fun: 15, skill: ['comm', 1], desc: 'You need at least 2 players — play with friends or family!' },
+  capyboard: { name: 'Capybara Hot Springs (board game)', icon: '♨️', price: 20, hours: 1, fun: 18, skill: ['math', 0.6], desc: 'Race capybaras to the hot spring! Play with friends on the same screen, or with robots.' },
   rccar:     { name: 'Remote Control Car', icon: '🏎️', price: 60, hours: 0.75, fun: 14, desc: 'Zoom zoom! It needs batteries (Mall).' },
   yoyo:      { name: 'Yo-Yo', icon: '🪀', price: 5, hours: 0.5, fun: 7, desc: 'Practice to learn cool tricks.' },
   slime:     { name: 'Slime Kit', icon: '🟢', price: 12, hours: 0.75, fun: 10, skill: ['sci', 1], consumable: 3, desc: 'Mix your own slime — it\'s science! Makes 3 batches. A bit messy.' },
@@ -9759,6 +9812,7 @@ function playToy(id, friendIdx) {
   if (t.outside && !outside) return nope(`${t.icon} The ${t.name.toLowerCase()} is an outside toy. Take it to the 🌳 Park or the 🏖️ Beach!`);
   if (t.outside && (S.weather === 'rainy' || S.storm)) return nope('It\'s raining! Play with it another day.');
   if (S.powerOut && id === 'trainset') return nope('🔌 The power is out — the train needs electricity!');
+  if (id === 'capyboard') return capyGame();
   let msg;
   if (id === 'rccar') {
     if (S.toys.batteries <= 0) return nope('🔋 The batteries are dead! Buy batteries at the Mall.');
@@ -9873,6 +9927,302 @@ function drawToys(c) {
     c.fillStyle = '#212121'; [tx + 3, tx + 14, tx - 13, tx - 5].forEach(wx => { c.beginPath(); c.arc(wx, ty - 1, 2.6, 0, Math.PI * 2); c.fill(); });
   }
   if (hasToy('ball')) { const g = c.createRadialGradient(450, 352, 1, 452, 355, 8); g.addColorStop(0, '#ff8a80'); g.addColorStop(1, '#c62828'); c.fillStyle = g; c.beginPath(); c.arc(452, 356, 7, 0, Math.PI * 2); c.fill(); }
+}
+
+</script>
+  <script>
+// ===================== CAPYBARA HOT SPRINGS: a board game for you, your friends and robots =====================
+// Buy it at the Mall (Toys aisle). Up to 6 players: real people take turns on this screen, robots play by themselves.
+
+const CAPY_COLORS = ['#e74c3c', '#2e86de', '#27ae60', '#8e44ad', '#ff6fb5', '#f1c40f'];
+const CAPY_ROBOTS = ['Robo-Bolt', 'Beep', 'Gizmo', 'Sprocket', 'Zippy', 'Chip'];
+const CAPY_END = 49;
+
+// what is on each space of the board (0 = Start, 49 = the Big Hot Spring)
+const CAPY_SPACES = (() => {
+  const s = {};
+  [3, 11, 18, 26, 33, 41, 46].forEach(i => s[i] = { t: 'orange' });
+  [[5, 12], [15, 22], [28, 35], [38, 44]].forEach(([a, b]) => s[a] = { t: 'river', to: b });
+  [[14, 9], [24, 17], [31, 25], [43, 36], [47, 40]].forEach(([a, b]) => s[a] = { t: 'mud', to: b });
+  [8, 20, 37].forEach(i => s[i] = { t: 'bird' });
+  [13, 30, 45].forEach(i => s[i] = { t: 'nap' });
+  [2, 10, 19, 27, 34, 42].forEach(i => s[i] = { t: 'fact' });
+  [23, 39].forEach(i => s[i] = { t: 'spring' });
+  return s;
+})();
+const CAPY_ICONS = { orange: '🍊', river: '🌊', mud: '🟫', bird: '🐦', nap: '😴', fact: '💡', spring: '♨️' };
+
+// real capybara facts
+const CAPY_FACTS = [
+  'Capybaras are the biggest rodents in the whole world!',
+  'Capybaras live in South America, near rivers, lakes and swamps.',
+  'A capybara can hold its breath underwater for up to 5 minutes.',
+  'Capybaras have webbed toes that help them swim.',
+  'Capybaras eat grass and water plants. They are herbivores (plant eaters).',
+  'Capybaras live together in groups, often 10 to 20 of them.',
+  'Birds like to sit on capybaras\' backs and eat the bugs off them.',
+  'A capybara\'s front teeth never stop growing. Chewing grass keeps them short.',
+  'Capybaras can nap in the water with just their nose, eyes and ears sticking out.',
+  'Capybaras "talk" with purrs, whistles, clicks and little barks.',
+  'A grown-up capybara can weigh about as much as a grown-up person.',
+  'In some zoos in Japan, capybaras relax in warm hot-spring baths in winter.',
+  'Capybaras are so calm that lots of other animals like to sit next to them.',
+  'Capybaras can run fast on land, about as fast as a horse for a short dash!',
+];
+
+let CG = null; // the game being played right now
+let capySetup = null;
+
+// a drawn capybara with a colored scarf (and an orange on its head if it has some)
+function capySVG(color, size = 36, orange = false) {
+  return `<svg width="${size}" height="${size * 0.8}" viewBox="0 0 40 32" aria-hidden="true">
+    <ellipse cx="17" cy="20" rx="14" ry="9" fill="#a8743f"/>
+    <rect x="6" y="25" width="4" height="6" rx="2" fill="#8a5a2e"/><rect x="22" y="25" width="4" height="6" rx="2" fill="#8a5a2e"/>
+    <rect x="24" y="8" width="14" height="13" rx="6" fill="#9a6837"/>
+    <rect x="33" y="11" width="6" height="9" rx="3" fill="#7d5229"/>
+    <circle cx="27" cy="8" r="2.4" fill="#7d5229"/>
+    <circle cx="31" cy="12.5" r="1.4" fill="#222"/>
+    <ellipse cx="37.2" cy="13.5" rx="1" ry="0.7" fill="#222"/>
+    <path d="M22 11 Q24 22 30 20 L31 25 Q20 27 19 13 Z" fill="${color}" stroke="#fff" stroke-width=".8"/>
+    ${orange ? '<circle cx="30" cy="5" r="3.4" fill="#ff9f1a"/><rect x="29.5" y="0.8" width="1.4" height="1.8" fill="#3a7d2c"/>' : ''}
+  </svg>`;
+}
+
+function capyGame() {
+  ensureToyState();
+  if (!hasToy('capyboard')) return nope('♨️ You need the Capybara Hot Springs board game! Buy it at the 🛍️ Mall (Toys aisle).');
+  if (S.needs.energy < 8) return nope('You\'re too tired to play. Take a nap first!');
+  if (!capySetup) {
+    const fr = S.friends || [];
+    capySetup = [
+      { type: 'person', name: S.name || 'Me' },
+      { type: 'robot', name: CAPY_ROBOTS[0] },
+      ...[1, 2, 3, 4].map(i => ({ type: 'off', name: fr[i - 1] ? fr[i - 1].name : `Friend ${i}` })),
+    ];
+  }
+  capySetup[0].name = capySetup[0].name || S.name || 'Me';
+  capyOpen();
+  capyRenderSetup();
+}
+
+function capyOpen() {
+  let ov = document.getElementById('capy');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'capy';
+    document.body.appendChild(ov);
+  }
+  ov.className = 'capy-ov open';
+}
+
+function capyRenderSetup() {
+  const ov = document.getElementById('capy');
+  const n = capySetup.filter(s => s.type !== 'off').length;
+  ov.innerHTML = `<div class="capy-box">
+    <div class="capy-head"><h2>♨️ Capybara Hot Springs</h2><button class="btn ghost" onclick="capyClose()">✖ Close</button></div>
+    <p class="muted">Race your capybara along the river to the Big Hot Spring! Pick who is playing. 🙂 People take turns on this screen. 🤖 Robots play by themselves.</p>
+    <div class="capy-slots">${capySetup.map((s, i) => `
+      <div class="capy-slot ${s.type}">
+        ${capySVG(CAPY_COLORS[i], 44)}
+        ${s.type === 'person' ? `<input maxlength="14" value="${esc(s.name)}" oninput="capySetup[${i}].name=this.value" aria-label="Player ${i + 1} name">`
+          : s.type === 'robot' ? `<b>🤖 ${esc(CAPY_ROBOTS[i])}</b>` : `<b class="muted">Empty seat</b>`}
+        <div class="capy-pick">
+          <button class="${s.type === 'person' ? 'on' : ''}" onclick="capySeat(${i},'person')">🙂 Person</button>
+          <button class="${s.type === 'robot' ? 'on' : ''}" onclick="capySeat(${i},'robot')">🤖 Robot</button>
+          ${i ? `<button class="${s.type === 'off' ? 'on' : ''}" onclick="capySeat(${i},'off')">✖ Off</button>` : ''}
+        </div>
+      </div>`).join('')}
+    </div>
+    <details class="capy-rules"><summary>📖 How to play</summary>
+      <ul>
+        <li>🎲 Roll the die and hop your capybara that many spaces.</li>
+        <li>🍊 Orange: pick up an orange. Use 2 oranges for a <b>Super Roll</b> (2 dice!).</li>
+        <li>🌊 River: swim ahead with the current!</li>
+        <li>🟫 Mud: oops, you slide back down the muddy bank.</li>
+        <li>♨️ Little hot spring: warm and happy, hop 2 more.</li>
+        <li>🐦 Bird friend: a bird rides on your back. Roll again!</li>
+        <li>😴 Nap spot: capybaras love naps. Skip your next turn.</li>
+        <li>💡 Fact: learn a real capybara fact and get an orange.</li>
+        <li>🏆 The first capybara to reach the Big Hot Spring wins!</li>
+      </ul>
+    </details>
+    <div class="capy-foot"><span class="muted">${n} player${n === 1 ? '' : 's'}${n < 2 ? ' · you need at least 2' : ''}</span>
+      <button class="btn primary" ${n < 2 ? 'disabled' : ''} onclick="capyStart()">▶ Start the game!</button></div>
+  </div>`;
+}
+function capySeat(i, type) {
+  capySetup[i].type = type;
+  if (type === 'person' && !capySetup[i].name) capySetup[i].name = `Friend ${i}`;
+  capyRenderSetup();
+}
+
+function capyStart() {
+  capyApply();
+  const players = capySetup.map((s, i) => s.type === 'off' ? null : {
+    name: s.type === 'robot' ? CAPY_ROBOTS[i] : (s.name.trim() || `Player ${i + 1}`),
+    robot: s.type === 'robot', color: CAPY_COLORS[i], pos: 0, oranges: 0, skip: false, you: i === 0,
+  }).filter(Boolean);
+  if (players.length < 2) return;
+  CG = { id: Date.now(), players, turn: 0, busy: false, over: false, dice: [1], turns: 0, msg: `Everyone is at the Start. ${players[0].name} goes first!`, fact: '', applied: false, facts: CAPY_FACTS.slice().sort(() => Math.random() - 0.5) };
+  capyRender();
+  capyBeginTurn();
+}
+
+function capyCell(i) { // where space i is on the 10 x 5 board (it zig-zags like a river)
+  const row = Math.floor(i / 10), col = row % 2 ? 9 - (i % 10) : i % 10;
+  return [row + 1, col + 1];
+}
+
+function capyRender() {
+  const ov = document.getElementById('capy');
+  if (!ov || !CG) return;
+  const p = CG.players[CG.turn];
+  const cells = [];
+  for (let i = 0; i <= CAPY_END; i++) {
+    const sp = CAPY_SPACES[i], [r, c] = capyCell(i);
+    const here = CG.players.filter(q => q.pos === i);
+    const sz = here.length > 3 ? 20 : here.length > 1 ? 24 : 30;
+    const label = i === 0 ? '🏁' : i === CAPY_END ? '♨️' : sp ? CAPY_ICONS[sp.t] : '';
+    const arrow = sp && sp.to !== undefined ? `<small class="capy-to">→${sp.to}</small>` : '';
+    cells.push(`<div class="capy-cell ${i === 0 ? 'start' : i === CAPY_END ? 'end' : sp ? sp.t : ''}" style="grid-row:${r};grid-column:${c}">
+      <span class="capy-num">${i === 0 ? 'Start' : i === CAPY_END ? 'Finish' : i}</span><span class="capy-ic">${label}</span>${arrow}
+      <div class="capy-tokens">${here.map(q => capySVG(q.color, sz, q.oranges > 0)).join('')}</div></div>`);
+  }
+  const canSuper = p && !p.robot && p.oranges >= 2;
+  const myTurn = !CG.over && !CG.busy && p && !p.robot;
+  ov.innerHTML = `<div class="capy-box wide">
+    <div class="capy-head"><h2>♨️ Capybara Hot Springs</h2><button class="btn ghost" onclick="capyClose()">${CG.over ? '✔ Done' : '✖ Stop playing'}</button></div>
+    <div class="capy-board">${cells.join('')}</div>
+    <div class="capy-side">
+      <div class="capy-players">${CG.players.map((q, i) => `<div class="capy-pl ${i === CG.turn && !CG.over ? 'now' : ''}" style="border-color:${q.color}">
+        ${capySVG(q.color, 30, q.oranges > 0)}<b>${q.robot ? '🤖 ' : ''}${esc(q.name)}</b><small>Space ${q.pos} · 🍊 ${q.oranges}${q.skip ? ' · 😴' : ''}</small></div>`).join('')}</div>
+      <div class="capy-msg"><span class="capy-dice">${CG.dice.map(d => '⚀⚁⚂⚃⚄⚅'[d - 1]).join(' ')}</span><span>${CG.msg}</span></div>
+      ${CG.fact ? `<div class="capy-fact">💡 <b>Capybara fact:</b> ${CG.fact}</div>` : ''}
+      ${CG.over ? capyWinnerHTML() : myTurn ? `<div class="capy-roll">
+        <button class="btn primary big" onclick="capyRoll(false)">🎲 Roll, ${esc(p.name)}!</button>
+        ${canSuper ? `<button class="btn" onclick="capyRoll(true)">🍊🍊 Super Roll (2 dice)</button>` : ''}</div>`
+        : `<div class="capy-roll muted">${p && p.robot ? `🤖 ${esc(p.name)} is thinking... beep boop` : '...'}</div>`}
+    </div>
+  </div>`;
+}
+
+function capyWinnerHTML() {
+  const order = CG.players.slice().sort((a, b) => b.pos - a.pos || b.oranges - a.oranges);
+  return `<div class="capy-win"><h3>🏆 ${esc(order[0].name)} reached the Big Hot Spring first!</h3>
+    <ol>${order.map(q => `<li>${q.robot ? '🤖 ' : ''}${esc(q.name)} <small class="muted">(space ${q.pos}, 🍊 ${q.oranges})</small></li>`).join('')}</ol>
+    <p>Good game, everyone! 🤝</p>
+    <button class="btn primary" onclick="capyStart()">🔁 Play again</button> <button class="btn" onclick="capyApply();capyRenderSetup()">👥 Change players</button></div>`;
+}
+
+const capyWait = (ms, fn) => { const id = CG && CG.id; setTimeout(() => { if (CG && CG.id === id) fn(); }, ms); };
+
+function capyBeginTurn() {
+  const p = CG.players[CG.turn];
+  CG.busy = false;
+  if (p.skip) {
+    p.skip = false; CG.busy = true;
+    CG.msg = `😴 ${esc(p.name)} is still napping... zzz. They wake up for next time!`;
+    capyRender();
+    return capyWait(1400, capyNext);
+  }
+  capyRender();
+  if (p.robot) {
+    CG.busy = true; capyRender();
+    capyWait(1000, () => {
+      const lead = Math.max(...CG.players.map(q => q.pos));
+      capyRoll(p.oranges >= 2 && (p.pos < lead || Math.random() < 0.4), true);
+    });
+  }
+}
+
+function capyRoll(superRoll, robot) {
+  if (!CG || CG.over || (CG.busy && !robot)) return;
+  const p = CG.players[CG.turn];
+  if (superRoll && p.oranges < 2) superRoll = false;
+  if (superRoll) p.oranges -= 2;
+  CG.busy = true; CG.turns++; CG.fact = '';
+  const nd = superRoll ? 2 : 1;
+  let frame = 0;
+  const spin = () => {
+    CG.dice = Array.from({ length: nd }, () => 1 + Math.floor(Math.random() * 6));
+    capyRender();
+    if (++frame < 7) return capyWait(80, spin);
+    const total = CG.dice.reduce((a, b) => a + b, 0);
+    CG.msg = `${p.robot ? '🤖 ' : ''}${esc(p.name)} rolled <b>${total}</b>${superRoll ? ' with a 🍊 Super Roll' : ''}!`;
+    capyHop(p, total, () => capyLand(p));
+  };
+  spin();
+}
+
+function capyHop(p, steps, then) { // move one space at a time so you can watch it
+  if (steps <= 0 || p.pos >= CAPY_END) return then();
+  p.pos += steps > 0 ? 1 : -1;
+  capyRender();
+  capyWait(170, () => capyHop(p, steps - 1, then));
+}
+function capyJump(p, to, then) {
+  capyWait(650, () => { p.pos = to; capyRender(); capyWait(500, then); });
+}
+
+function capyLand(p) {
+  const name = esc(p.name);
+  if (p.pos >= CAPY_END) return capyWinGame(p);
+  const sp = CAPY_SPACES[p.pos];
+  const end = () => capyWait(p.robot ? 900 : 700, capyNext);
+  if (!sp) { capyRender(); return end(); }
+  if (sp.t === 'orange') { p.oranges++; CG.msg += ` 🍊 ${name} found a yummy orange!`; capyRender(); return end(); }
+  if (sp.t === 'fact') { p.oranges++; CG.fact = CG.facts[CG.turns % CG.facts.length]; CG.msg += ` 💡 ${name} learned a capybara fact and got an orange!`; capyRender(); return capyWait(1200, capyNext); }
+  if (sp.t === 'river') { CG.msg += ` 🌊 Splash! ${name} swims with the river current to space ${sp.to}!`; capyRender(); return capyJump(p, sp.to, end); }
+  if (sp.t === 'mud') { CG.msg += ` 🟫 Oh no, a muddy bank! ${name} slides back to space ${sp.to}.`; capyRender(); return capyJump(p, sp.to, end); }
+  if (sp.t === 'spring') { CG.msg += ` ♨️ A little hot spring! ${name} feels warm and hops 2 more.`; capyRender(); return capyWait(500, () => capyHop(p, 2, () => p.pos >= CAPY_END ? capyWinGame(p) : end())); }
+  if (sp.t === 'nap') { p.skip = true; CG.msg += ` 😴 A sunny nap spot! ${name} will skip the next turn.`; capyRender(); return end(); }
+  if (sp.t === 'bird') {
+    CG.msg += ` 🐦 A bird friend hopped on ${name}'s back. Roll again!`;
+    capyRender();
+    return capyWait(900, capyBeginTurn);
+  }
+}
+
+function capyNext() {
+  if (!CG || CG.over) return;
+  CG.turn = (CG.turn + 1) % CG.players.length;
+  const p = CG.players[CG.turn];
+  if (!p.skip) CG.msg += `<br>Now it's ${p.robot ? '🤖 ' : ''}${esc(p.name)}'s turn.`;
+  capyBeginTurn();
+}
+
+function capyWinGame(p) {
+  p.pos = CAPY_END; CG.over = true; CG.busy = false; CG.winner = p;
+  CG.msg = `🎉 ${p.robot ? '🤖 ' : ''}${esc(p.name)} made it to the Big Hot Spring! Ahhh, so warm. ♨️`;
+  if (p.robot) CG.msg += ` "Beep boop! Good game, everyone!"`;
+  capyRender();
+}
+
+// what playing does in your life: time goes by, it's fun, and you practice counting
+function capyApply() {
+  if (!CG || CG.applied) return;
+  CG.applied = true;
+  if (CG.turns < 2) return;
+  ensureToyState();
+  const t = TOYS.capyboard, people = CG.players.filter(q => !q.robot).length;
+  pass(CG.over ? t.hours : 0.5, 'relax');
+  const f = toyFun('capyboard', t.fun); fun2(f);
+  addSkill('math', 0.6);
+  if (people > 1) addSkill('comm', 1);
+  const me = CG.players.find(q => q.you);
+  let msg;
+  if (!CG.over) msg = '♨️ You played some Capybara Hot Springs, then put the game away.';
+  else if (CG.winner === me) { S.toys.capyWins = (S.toys.capyWins || 0) + 1; msg = `♨️ You played Capybara Hot Springs and YOUR capybara won! 🏆 (${S.toys.capyWins} win${S.toys.capyWins > 1 ? 's' : ''} so far)`; }
+  else msg = `♨️ You played Capybara Hot Springs. ${esc(CG.winner.name)} won this time. Good game!`;
+  log(msg, 'good');
+  done();
+}
+
+function capyClose() {
+  capyApply();
+  CG = null;
+  const ov = document.getElementById('capy');
+  if (ov) ov.remove();
 }
 
 </script>
@@ -14900,6 +15250,1124 @@ resetGame = function () {
     showSetup();
   });
 };
+
+</script>
+  <script>
+// ===================== YOUR OWN PET ADOPTION CENTER =====================
+// You run "Forever Friends Pet Adoption Center". Rescue dogs, cats, small pets (hamsters, guinea pigs, rabbits), fish and birds
+// live there. You pet them, play, walk, clean and feed them, and get to know each animal. Families come in looking for a pet:
+// you tell them honestly about the animals, and when one is a good match, the family adopts it and pays the adoption fee.
+// Buy supplies (food, litter, bedding, fish flakes, bird seed, shampoo, toys, beds) at Happy Paws Pet Shop. Loads after wallet.js.
+// (The list of animals is still saved as S.adopt.dogs so older saved games keep working.)
+
+// ---------- the 5 kinds of animals ----------
+const AD_SP = {
+  dog:   { icon: '🐶', word: 'dog', words: 'dogs', young: 'puppy', kinds: ['dog', 'dog', 'dog', 'lab', 'golden', 'beagle', 'shepherd', 'poodle', 'bulldog', 'dachshund', 'husky', 'chihuahua', 'corgi'],
+           food: 'food', clean: 'shampoo', cleanBtn: '🛁 Bath', petBtn: '🤚 Pet', playBtn: '🎾 Play', other: 'cat', vet: 25, odds: 0.34 },
+  cat:   { icon: '🐱', word: 'cat', words: 'cats', young: 'kitten', kinds: ['cat', 'cat', 'cat', 'cat', 'siamese', 'persian', 'mainecoon', 'ragdoll'],
+           food: 'catfood', clean: 'litter', cleanBtn: '🧹 Clean litter box', petBtn: '🤚 Pet', playBtn: '🪶 Feather wand', other: 'dog', vet: 25, odds: 0.26 },
+  small: { icon: '🐹', word: 'small pet', words: 'small pets', young: 'baby', kinds: ['hamster', 'hamster', 'guinea', 'guinea', 'rabbit'],
+           food: 'pellets', clean: 'bedding', cleanBtn: '🧹 Clean the cage', petBtn: '🤲 Hold gently', playBtn: '🎉 Play time', vet: 10, odds: 0.16 },
+  fish:  { icon: '🐠', word: 'fish', words: 'fish', kinds: ['fish', 'fish', 'betta'],
+           food: 'flakes', clean: 'conditioner', cleanBtn: '🫧 Clean the tank', other: 'fish', vet: 5, odds: 0.12 },
+  bird:  { icon: '🐦', word: 'bird', words: 'birds', young: 'baby', kinds: ['cockatiel', 'canary', 'cockatiel'],
+           food: 'seed', clean: 'bedding', cleanBtn: '🧹 Clean the cage', petBtn: '🎵 Talk & whistle', playBtn: '🔔 Bird toys', vet: 10, odds: 0.12 },
+};
+const AD_FEES = { dog: 90, cat: 60, siamese: 120, persian: 120, mainecoon: 120, ragdoll: 120, hamster: 20, guinea: 35, rabbit: 50, fish: 10, betta: 15, canary: 30, cockatiel: 60 };
+const AD_KIND_NAMES = { cat: 'Mixed-Breed Cat' };
+
+const AD_NAMES = {
+  pet: ['Max', 'Luna', 'Bella', 'Charlie', 'Coco', 'Biscuit', 'Peanut', 'Pepper', 'Ziggy', 'Mochi', 'Rocky', 'Daisy', 'Nugget', 'Sunny', 'Pickles', 'Oreo', 'Waffles', 'Pumpkin', 'Shadow', 'Noodle',
+    'Buddy', 'Rosie', 'Teddy', 'Maple', 'Scout', 'Hazel', 'Bear', 'Lucy', 'Milo', 'Ginger', 'Duke', 'Penny', 'Toby', 'Willow', 'Ollie', 'Cookie', 'Bingo', 'Lady', 'Jasper', 'Honey', 'Whiskers', 'Mittens', 'Smokey', 'Tiger', 'Cleo', 'Felix'],
+  small: ['Peanut', 'Nugget', 'Mochi', 'Biscuit', 'Cinnamon', 'Pip', 'Hazel', 'Clover', 'Squeak', 'Button', 'Marshmallow', 'Acorn', 'Cocoa', 'Popcorn', 'Bean'],
+  fish: ['Bubbles', 'Goldie', 'Finn', 'Splash', 'Sunny', 'Coral', 'Blue', 'Flash', 'Pebble', 'Ripple', 'Sparkle', 'Captain'],
+  bird: ['Kiwi', 'Sunny', 'Mango', 'Pip', 'Sky', 'Lemon', 'Peaches', 'Echo', 'Melody', 'Chirp', 'Banana', 'Rio'],
+};
+const AD_GIRLS = ['Luna', 'Bella', 'Daisy', 'Rosie', 'Maple', 'Hazel', 'Lucy', 'Ginger', 'Penny', 'Willow', 'Lady', 'Honey', 'Mittens', 'Cleo', 'Melody', 'Peaches', 'Coral', 'Clover'];
+const AD_BOYS = ['Max', 'Charlie', 'Rocky', 'Buddy', 'Teddy', 'Bear', 'Milo', 'Duke', 'Toby', 'Jasper', 'Ollie', 'Bingo', 'Felix', 'Tiger', 'Finn', 'Captain'];
+const AD_STORIES = {
+  pet: ['was found wandering near the farm, with no collar', 'came from a family who moved to a home that doesn\'t allow pets', 'came on the rescue van from a crowded shelter in another town',
+    'was brought in by a kind neighbor who found them in the rain', 'lived with an older lady who can\'t take care of a pet anymore', 'was found sleeping under a picnic table at the park',
+    'came from a family where someone turned out to be allergic', 'was saved from a flood in a faraway town'],
+  cage: ['lived in a school classroom, and now school is out for the summer', 'came from a family who had too many pets to care for', 'was found in a box outside the pet shop with a note that said "please love me"',
+    'came from a family who moved far away', 'was given up because the kids in the family grew up and went to college'],
+  fish: ['lived in a classroom tank, and now school is out for the summer', 'was won at a fair, and needs a real tank instead of a tiny bag', 'came from a family who moved far away', 'came from an office that closed its fish tank'],
+};
+const AD_FAMILIES = ['Garcia', 'Nguyen', 'Johnson', 'Patel', 'Kim', 'Smith', 'Okafor', 'Rossi', 'Brown', 'Lopez', 'Chen', 'Miller', 'Haddad', 'Wilson', 'Silva', 'Murphy', 'Cohen', 'Yamamoto', 'Davis', 'Ali'];
+const AD_ENERGY = { calm: ['😌', 'calm', 'likes naps and quiet time'], playful: ['🙂', 'playful', 'likes to play, then rest'], active: ['⚡', 'very active', 'needs lots of playing every day'] };
+const AD_HOMES = { apartment: ['🏢', 'an apartment'], house: ['🏡', 'a house with a yard'], farm: ['🌾', 'a farm with lots of space'] };
+
+// Real facts you learn by reading about each kind of animal
+const AD_BREED_FACTS = {
+  dog: ['Mixed-breed dogs (also called "mutts") have parents of different breeds, so every one is one of a kind.', 'Mixed-breed dogs are often very healthy, because they get a mix of genes from many breeds.', 'A DNA test can tell you which breeds are in a mixed-breed dog!'],
+  lab: ['Labrador Retrievers come from Newfoundland in Canada, where they helped fishermen pull in nets.', 'Labs have webbed toes, which make them great swimmers.', 'Labs come in 3 colors: yellow, black and chocolate.'],
+  golden: ['Golden Retrievers were first raised in Scotland to fetch birds for hunters without biting them.', 'Goldens are one of the most popular guide dogs for people who are blind.', 'Golden Retrievers have a water-proof outer coat and a soft undercoat.'],
+  beagle: ['A Beagle\'s nose has about 220 million smell sensors. People have about 5 million!', 'Beagles work at airports sniffing bags for fruits and plants that aren\'t allowed.', 'Beagles "bay", which is a long, loud howl, when they find a smell.'],
+  shepherd: ['German Shepherds are police dogs, rescue dogs and guide dogs, because they learn so fast.', 'German Shepherds can learn a new command after hearing it only about 5 times.', 'Their big pointy ears can turn to hear sounds from far away.'],
+  poodle: ['Poodles are among the smartest dog breeds in the world.', 'Poodles come in 3 sizes: toy, miniature and standard.', 'Poodle fur keeps growing like people hair, so they need haircuts.'],
+  bulldog: ['Bulldogs have short snouts, so they can get too hot easily. Keep them cool in summer!', 'Most Bulldogs can\'t swim well because of their heavy bodies.', 'Bulldogs are gentle and calm, and many love to snore.'],
+  dachshund: ['Dachshund means "badger dog" in German.', 'Dachshunds should not jump off high furniture, because their long backs can get hurt.', 'Dachshunds come with smooth, long or wiry fur.'],
+  husky: ['Siberian Huskies were raised to pull sleds for long distances in the snow.', 'Huskies can have blue eyes, brown eyes, or one of each!', 'Huskies "talk" with howls and woo-woo sounds instead of barking much.'],
+  chihuahua: ['Chihuahuas are the smallest dog breed, named after a state in Mexico.', 'Chihuahuas get cold easily, so many wear sweaters in winter.', 'Chihuahuas can live 15 to 20 years.'],
+  corgi: ['Corgis were herding dogs that nipped at cows\' heels to move them along.', 'Queen Elizabeth II of England had more than 30 Corgis in her life.', 'Corgis have short legs but can run fast!'],
+  cat: ['Most pet cats are mixed-breed, sometimes called "domestic shorthair" or "domestic longhair".', 'Cats sleep about 12 to 16 hours a day!', 'A cat\'s purr can mean it\'s happy, and cats also purr to calm themselves down.'],
+  siamese: ['Siamese cats come from Thailand, which used to be called Siam.', 'Siamese kittens are born all white. Their dark ears, face and paws come in as they grow.', 'Siamese cats are famous for "talking" with loud meows.'],
+  persian: ['Persian cats have very long fur that needs brushing every day so it doesn\'t tangle.', 'Persians are one of the oldest cat breeds in the world.', 'Persians are calm cats that like quiet homes.'],
+  mainecoon: ['Maine Coons are one of the biggest house cat breeds. Some weigh more than 20 pounds!', 'Maine Coons have furry, tufted paws that work like snowshoes.', 'Many Maine Coons love playing with water.'],
+  ragdoll: ['Ragdolls got their name because they go floppy and relaxed when you pick them up.', 'Ragdolls have bright blue eyes.', 'Ragdolls often follow their people from room to room, like a puppy.'],
+  hamster: ['Hamsters are awake mostly at night, and sleep during the day.', 'Hamsters stuff food into stretchy cheek pouches to carry it home.', 'Syrian hamsters must live alone, or they will fight.'],
+  guinea: ['Guinea pigs are happiest living with a guinea pig friend.', 'Guinea pigs need vitamin C every day, from foods like bell peppers.', 'When guinea pigs are happy, they jump in the air. This is called "popcorning"!'],
+  rabbit: ['A rabbit\'s teeth never stop growing, so they chew hay all day to wear them down.', 'Rabbits can turn their ears to hear in two directions at once.', 'Happy rabbits jump and twist in the air. This is called a "binky"!'],
+  fish: ['Goldfish need a big tank with a filter, not a small bowl, to stay healthy.', 'Goldfish can live more than 10 years with good care.', 'Goldfish like to live with other goldfish.'],
+  betta: ['Male betta fish must live alone, because they fight other male bettas.', 'Bettas can breathe air from the top of the water, using a special body part called a labyrinth.', 'Bettas come from rice paddies and slow streams in Thailand.'],
+  cockatiel: ['Cockatiels come from Australia.', 'Cockatiels raise the feathers on their heads (their crest) when they\'re excited.', 'Many cockatiels learn to whistle songs they hear.'],
+  canary: ['Canaries are famous for singing. Usually the boys sing the most.', 'Canaries are named after the Canary Islands, where they come from.', 'Canaries like to look at people but don\'t like to be held.'],
+};
+const AD_CARE_FACTS = {
+  dog: ['Dogs should eat about the same time each day.', 'Never give dogs chocolate, grapes or onions. They can make dogs very sick.', 'Let a new dog sniff your hand before you pet it.', 'A dog that wags its tail low and slow may be nervous, not happy.', 'A microchip is a tiny chip under the skin that helps lost pets get home.', 'Most dogs need at least one walk every day.'],
+  cat: ['Cats need a clean litter box. Scoop it every day!', 'When a cat blinks slowly at you, it is saying it trusts you.', 'Cats need a scratching post to keep their claws healthy.', 'Cats should live indoors, where they are safe from cars.'],
+  small: ['Small pets need a big cage with a hiding place, a water bottle and fresh bedding.', 'Always hold small pets low, over a soft place, in case they wiggle.', 'Small pets need things to chew, like wooden toys and hay.'],
+  fish: ['Feed fish only a pinch of food. Too much food makes the water dirty.', 'Tap water must get water conditioner before fish can live in it.', 'Change part of the tank water every week to keep fish healthy.'],
+  bird: ['Birds need time out of their cage every day, in a safe room.', 'Birds like a cover over their cage at night so they can sleep.', 'Birds need fresh water every day, and some fruits and veggies too.'],
+};
+
+// Supplies, bought at Happy Paws Pet Shop and kept at your adoption center: [icon, name, price, how many, unit, about, stock key]
+const AD_SUPPLIES = {
+  food:        ['🍖', 'Dog Food Bag', 18, 20, 'dog meals', '20 meals. Each dog eats 1 meal a day.'],
+  bigfood:     ['🍖', 'Giant Dog Food Bag', 45, 60, 'dog meals', '60 meals. Bigger bags cost less per meal!', 'food'],
+  catfood:     ['🐟', 'Cat Food (wet & dry)', 15, 20, 'cat meals', '20 meals. Cats eat 1 meal a day.'],
+  litter:      ['🪣', 'Cat Litter', 10, 8, 'litter cleanings', 'For cleaning the cats\' litter boxes 8 times.'],
+  pellets:     ['🥕', 'Small Pet Pellets & Hay', 10, 20, 'small pet meals', 'Food for hamsters, guinea pigs and rabbits.'],
+  bedding:     ['🌾', 'Cage Bedding', 8, 8, 'cage cleanings', 'Fresh bedding for small pet and bird cages.'],
+  flakes:      ['🐠', 'Fish Flakes', 5, 40, 'fish meals', 'Only a pinch at a time!'],
+  conditioner: ['💧', 'Tank Water Conditioner', 7, 6, 'tank cleanings', 'Makes tap water safe for fish.'],
+  seed:        ['🌻', 'Bird Seed', 7, 25, 'bird meals', 'Seeds and pellets for cockatiels and canaries.'],
+  shampoo:     ['🧴', 'Dog Shampoo', 9, 8, 'dog baths', '8 baths. Clean dogs get adopted faster.'],
+  treats:      ['🦴', 'Training Treats', 8, 15, 'treats', '15 treats for teaching dogs tricks.'],
+  toys:        ['🎾', 'Box of Pet Toys', 14, 5, 'toy boxes', 'Balls, feather wands, chew sticks and bird bells for everyone.'],
+  kit:         ['🎀', 'Take-Home Kit', 12, 1, 'kits', 'A collar or carrier, a bowl and a name tag. Families pay more!'],
+  bed:         ['🛏️', 'Comfy Pet Bed', 30, 1, 'beds', 'For dogs and cats. Pets with beds stay happier.'],
+  brush:       ['🪮', 'Pet Brush', 10, 1, 'brush', 'Lets you brush dogs and cats. You only need one.'],
+};
+const AD_STOCK_KEYS = ['food', 'catfood', 'litter', 'pellets', 'bedding', 'flakes', 'conditioner', 'seed', 'shampoo', 'treats', 'toys', 'kit', 'bed', 'brush'];
+const AD_TRICKS = ['Sit', 'Shake a paw', 'Lie down', 'Roll over'];
+
+function ensureAdoptState() {
+  if (!S.adopt) S.adopt = { open: false, dogs: [], fams: [], stock: {}, kennels: 6, rep: 0, adopted: 0, earned: 0, honest: 0, book: {}, bookCare: {}, care: 0, happyTails: [], day: S.day, nextId: 1, v: 2 };
+  const A = S.adopt;
+  AD_STOCK_KEYS.forEach(k => { if (A.stock[k] === undefined) A.stock[k] = 0; });
+  if (!A.v) {   // a center opened before cats, small pets, fish and birds came
+    A.v = 2; A.kennels += 2;
+    if (typeof A.bookCare === 'number') A.bookCare = { dog: A.bookCare };
+    A.dogs.forEach(d => { if (d.pets === undefined) { d.pets = d.cats; if (d.knows.cats) d.knows.pets = true; } });
+    A.fams.forEach(f => { if (!f.sp) { f.sp = 'dog'; f.energy = f.wants; f.other = f.cat; } });
+    if (A.open) {
+      A.stock.catfood += 10; A.stock.pellets += 10; A.stock.flakes += 20; A.stock.seed += 10; A.stock.litter += 3; A.stock.bedding += 3; A.stock.conditioner += 2;
+      ['cat', 'small'].forEach(sp => adNewPet(sp));
+      log('🐱🐹🐠🐦 Your adoption center now takes cats, small pets, fish and birds too! The town added 2 more spaces, and a cat and a small pet moved in.', 'good');
+    }
+  }
+  if (!A.bookCare) A.bookCare = {};
+  adCatchUp();
+  return A;
+}
+const adDog = id => S.adopt.dogs.find(d => d.id === id);
+const adSp = d => PET_TYPES[d.kind].base;
+const adHe = d => d.boy ? 'he' : 'she';
+const adHeC = d => d.boy ? 'He' : 'She';
+const adHim = d => d.boy ? 'him' : 'her';
+const adHis = d => d.boy ? 'his' : 'her';
+const adSize = d => { const t = PET_TYPES[d.kind]; return t.tiny || t.size === 'small' ? 'small' : ['golden', 'lab', 'shepherd', 'husky'].includes(d.kind) || d.big ? 'big' : 'medium'; };
+const adBreed = d => AD_KIND_NAMES[d.kind] || PET_TYPES[d.kind].name;
+const adSpWord = sp => AD_SP[sp].word;
+
+function adPickSpecies() { let r = Math.random(); for (const [k, s] of Object.entries(AD_SP)) { r -= s.odds; if (r < 0) return k; } return 'dog'; }
+function adNewPet(sp = adPickSpecies()) {
+  const A = S.adopt, kind = pickR(AD_SP[sp].kinds), t = PET_TYPES[kind];
+  const used = A.dogs.map(d => d.name);
+  const list = AD_NAMES[sp === 'dog' || sp === 'cat' ? 'pet' : sp];
+  const name = pickR(list.filter(n => !used.includes(n))) || pickR(list);
+  const energy = kind === 'husky' ? 'active' : ['bulldog', 'persian', 'ragdoll'].includes(kind) ? 'calm' : pickR(['calm', 'playful', 'playful', 'active']);
+  const d = { id: A.nextId++, name, kind, boy: kind === 'betta' ? true : AD_BOYS.includes(name) ? true : AD_GIRLS.includes(name) ? false : Math.random() < 0.5, color: pickR(t.colors),
+    age: sp === 'fish' || sp === 'small' ? 1 + Math.floor(Math.random() * 3) : 1 + Math.floor(Math.random() * 9), big: kind === 'dog' && Math.random() < 0.35,
+    energy, kids: Math.random() < (sp === 'small' || sp === 'bird' ? 0.6 : 0.7), pets: sp === 'fish' ? kind !== 'betta' : Math.random() < 0.5,
+    story: pickR(AD_STORIES[sp === 'fish' ? 'fish' : sp === 'small' || sp === 'bird' ? 'cage' : 'pet']), tricks: 0, happy: 55, clean: 45, full: 60, trust: sp === 'fish' ? 100 : 10, knows: {}, day: S.day };
+  if (d.age === 1 && AD_SP[sp].young) d.puppy = true;
+  A.dogs.push(d);
+  return d;
+}
+const adNewDog = () => adNewPet('dog');
+function adNewFamily() {
+  const A = S.adopt, used = A.fams.map(f => f.name);
+  const name = pickR(AD_FAMILIES.filter(n => !used.includes(n))) || pickR(AD_FAMILIES);
+  // families mostly look for kinds of animals you have
+  const here = [...new Set(A.dogs.map(adSp))];
+  const sp = here.length && Math.random() < 0.7 ? pickR(here) : adPickSpecies();
+  const home = pickR(['apartment', 'house', 'house', 'farm']);
+  const energy = home === 'farm' ? pickR(['playful', 'active']) : pickR(['calm', 'playful', 'playful', 'active']);
+  return { name, sp, home, kids: Math.random() < 0.6, other: Math.random() < (sp === 'fish' ? 0.4 : 0.3), energy, day: S.day };
+}
+
+// Each new day: animals get hungry, a bit dirty and lonely; families come and go; rescues bring animals when you have room
+function adCatchUp() {
+  const A = S.adopt;
+  if (!A.open) { A.day = S.day; return; }
+  const days = Math.min(7, S.day - A.day);
+  for (let k = 0; k < days; k++) {
+    A.dogs.forEach((d, i) => {
+      const sp = adSp(d), food = AD_SP[sp].food, fish = sp === 'fish';
+      if (A.stock[food] > 0 && d.full < 30 && k > 0) { A.stock[food]--; d.full = 70; }   // a helper feeds them on days you're not there
+      d.full = clamp(d.full - (fish ? 30 : 40), 5);
+      d.clean = clamp(d.clean - (fish ? 7 : 10));
+      d.happy = clamp(d.happy - (d.full < 20 ? 20 : fish ? 5 : 10) + ((sp === 'dog' || sp === 'cat') && A.stock.bed > i ? 5 : 0));
+      d.walked = false; d.petted = 0;
+    });
+    A.fams = A.fams.filter(f => S.day - f.day < 3);
+    const maxFams = Math.min(4, 2 + Math.floor(A.rep / 8));
+    while (A.fams.length < maxFams && Math.random() < 0.75) A.fams.push(adNewFamily());
+    if (A.dogs.length < 2) { const d = adNewPet(); log(`🚐 The rescue van brought a new ${adSpWord(adSp(d))}, ${d.name}, to your adoption center!`); }
+  }
+  if (days > 0 && A.dogs.some(d => d.full < 20)) log('🍖 Animals at your adoption center are hungry! Buy their food at Happy Paws Pet Shop.', 'bad');
+  A.day = S.day;
+}
+
+function openAdoptCenter() {
+  const A = ensureAdoptState();
+  A.open = true; A.day = S.day;
+  ['dog', 'dog', 'cat', 'small'].forEach(sp => adNewPet(sp));
+  A.fams = [adNewFamily(), adNewFamily()];
+  Object.assign(A.stock, { food: 10, catfood: 8, pellets: 8, flakes: 20, seed: 8, shampoo: 3, litter: 3, bedding: 3, conditioner: 2, treats: 5 });
+  log('🐾 You opened Forever Friends Pet Adoption Center! 2 dogs, a cat and a small pet moved in. The town gave you some food to start.', 'good');
+  done();
+}
+
+// ---------- caring for the animals (and learning about them) ----------
+function adCare(id, what) {
+  const A = ensureAdoptState(), d = adDog(id); if (!d) return;
+  const sp = adSp(d), SP = AD_SP[sp], He = adHeC(d), he = adHe(d);
+  if (S.needs && S.needs.energy < 5 && what !== 'feed') return nope('You\'re too tired. Get some sleep first!');
+  let msg = '', learned = '';
+  if (what === 'pet') {
+    if (d.petted >= 3) return nope(`${d.name} has had lots of attention! Try something else now.`);
+    pass(1 / 6); d.petted = (d.petted || 0) + 1; d.trust = clamp(d.trust + 12); d.happy = clamp(d.happy + 8); fun2(4);
+    msg = {
+      dog: pickR([`🤚 You let ${d.name} sniff your hand, then scratched behind ${adHis(d)} ears. ${He} leaned in for more!`, `🤚 You petted ${d.name}'s soft back. ${He} wagged and wagged!`, `🤚 ${d.name} rolled over for a belly rub. So cute!`]),
+      cat: pickR([`🤚 You held out a finger and ${d.name} rubbed ${adHis(d)} cheek on it. Purrrr!`, `🤚 You stroked ${d.name} from head to tail. ${He} kneaded ${adHis(d)} paws like making bread!`, `🤚 ${d.name} hopped onto your lap and curled up.`]),
+      small: pickR([`🤲 You sat on the floor and scooped up ${d.name} gently with two hands. ${He} sniffed your fingers.`, `🤲 You gave ${d.name} a tiny piece of carrot from your hand. Nibble nibble!`]),
+      bird: pickR([`🎵 You whistled a little song to ${d.name}. ${He} tilted ${adHis(d)} head and listened.`, `🎵 You talked softly to ${d.name}. ${He} fluffed up ${adHis(d)} feathers and chirped back!`]),
+    }[sp];
+    if (d.trust >= 40 && !d.knows.kids) {
+      d.knows.kids = true;
+      learned = {
+        dog: d.kids ? `${d.name} is gentle and patient, so ${he}'d be good with kids. 👧` : `${d.name} gets nervous when things are loud and busy, so ${he}'s better in a home without little kids.`,
+        cat: d.kids ? `${d.name} is gentle and loves being held, so ${he}'d be good with kids. 👧` : `${d.name} hides when it gets noisy, so ${he}'s better in a quiet home without little kids.`,
+        small: d.kids ? `${d.name} sits calmly in your hands. ${He} likes being held, so ${he}'s great for kids! 👧` : `${d.name} squirms and wants to get down. ${He}'s shy, so ${he}'s better with a calm grown-up who doesn't hold ${adHim(d)} much.`,
+        bird: d.kids ? `${d.name} steps right onto your finger. ${He}'s friendly, so ${he}'s great for kids! 👧` : `${d.name} stays on ${adHis(d)} perch and fluffs up when hands come close. ${He}'s shy, so ${he}'s better with a patient grown-up.`,
+      }[sp];
+    }
+  }
+  if (what === 'play') {
+    pass(1 / 3); d.happy = clamp(d.happy + 18); d.trust = clamp(d.trust + 6); d.full = clamp(d.full - 5); fun2(10);
+    msg = {
+      dog: pickR([`🎾 You threw the ball and ${d.name} brought it back ${d.energy === 'active' ? '30 times and still wanted more!' : d.energy === 'calm' ? 'twice, then lay down for a rest.' : '10 times!'}`, `🪢 You played tug-of-war with a rope toy. ${d.name} ${d.energy === 'calm' ? 'gently tugged, then took a nap.' : 'growled a happy play growl!'}`]),
+      cat: `🪶 You wiggled a feather wand. ${d.name} ${d.energy === 'active' ? 'leaped, flipped and chased it all around the room!' : d.energy === 'calm' ? 'batted it twice with a paw, then yawned.' : 'pounced on it again and again!'}`,
+      small: `🎉 You set up cardboard tunnels for ${d.name}. ${He} zoomed through them and ${d.kind === 'hamster' ? 'ran on the wheel' : d.kind === 'rabbit' ? 'did a happy jump-and-twist (a "binky")!' : 'jumped in the air (that\'s called "popcorning")!'}`,
+      bird: `🔔 You hung a new bell toy in ${d.name}'s cage. ${He} rang it and climbed all over it!`,
+    }[sp];
+    if ((sp === 'dog' || sp === 'cat') && !d.knows.energy) { d.knows.energy = true; learned = `${d.name} is ${AD_ENERGY[d.energy][1]} (${AD_ENERGY[d.energy][2]}).`; }
+  }
+  if (what === 'walk') {
+    if (d.walked) return nope(`${d.name} already had a walk today.`);
+    pass(0.5); d.walked = true; d.happy = clamp(d.happy + 15); d.trust = clamp(d.trust + 6); fun2(6); addSkill('fit', 0.5);
+    msg = `🦮 You clipped on a leash and walked ${d.name} around the block. ${He} sniffed every tree!`;
+    if (!d.knows.pets) { d.knows.pets = true; learned = d.pets ? `On the walk you passed a neighbor's cat. ${d.name} just wagged and sniffed. ${He} gets along with cats! 🐱` : `On the walk you passed a neighbor's cat, and ${d.name} barked and pulled to chase it. ${He} should live in a home without cats.`; }
+  }
+  if (what === 'meetdog') {
+    if (d.knows.pets) return nope(`You already know how ${d.name} acts with dogs.`);
+    pass(1 / 4); d.knows.pets = true;
+    msg = `🐕 You let ${d.name} meet Pudding, the center's calm old dog, through a baby gate.`;
+    learned = d.pets ? `${d.name} sniffed Pudding's nose and blinked slowly. ${He} gets along with dogs! 🐶` : `${d.name} hissed and puffed up ${adHis(d)} tail. ${He} should live in a home without dogs.`;
+  }
+  if (what === 'watch') {
+    pass(1 / 4); d.happy = clamp(d.happy + 5); fun2(5); addSkill('sci', 0.3);
+    msg = `👀 You watched ${d.name} swim around the plants and through the little castle. So relaxing!`;
+    if (!d.knows.pets) { d.knows.pets = true; learned = d.pets ? `${d.name} swims peacefully next to other fish. ${He} can share a tank! 🐟` : `${d.name} flared ${adHis(d)} fins at ${adHis(d)} own reflection! Bettas fight other bettas, so ${he} needs a tank all alone.`; }
+  }
+  if (what === 'clean') {
+    const k = SP.clean;
+    if (A.stock[k] < 1) return nope(`You're out of ${AD_SUPPLIES[k][1].toLowerCase()}! Buy some at Happy Paws Pet Shop.`);
+    pass(sp === 'fish' ? 0.5 : sp === 'dog' ? 0.5 : 0.25); A.stock[k]--; d.clean = 100; d.happy = clamp(d.happy + 3);
+    msg = {
+      dog: `🛁 You gave ${d.name} a warm bath with bubbles. ${He} shook and splashed you! Now ${he} smells great.`,
+      cat: `🧹 You scooped ${d.name}'s litter box and filled it with fresh litter. Cats clean their own fur, but they need a clean litter box!`,
+      small: `🧹 You cleaned ${d.name}'s cage, put in fresh bedding and filled the water bottle. ${He} dug a cozy nest right away!`,
+      fish: `🫧 You scooped out some old water and added fresh water with water conditioner. ${d.name}'s tank is sparkling!`,
+      bird: `🧹 You changed the paper in ${d.name}'s cage, washed the dishes and gave fresh water. ${He} took a splashy bird bath!`,
+    }[sp];
+  }
+  if (what === 'brush') {
+    if (!A.stock.brush) return nope('You need a pet brush. Buy one at Happy Paws Pet Shop.');
+    pass(1 / 4); d.clean = clamp(d.clean + 20); d.happy = clamp(d.happy + 6); d.trust = clamp(d.trust + 5);
+    msg = `🪮 You brushed ${d.name}'s fur until it was shiny and soft.`;
+  }
+  if (what === 'feed') {
+    const k = SP.food;
+    if (A.stock[k] < 1) return nope(`You're out of ${AD_SUPPLIES[k][1].toLowerCase()}! Buy some at Happy Paws Pet Shop.`);
+    if (d.full > 85) return nope(`${d.name} is full!`);
+    pass(1 / 12); A.stock[k]--; d.full = 100; d.happy = clamp(d.happy + 5);
+    msg = { dog: `🍖 You filled ${d.name}'s bowl with dog food and fresh water. Crunch crunch!`, cat: `🐟 You gave ${d.name} a bowl of cat food. ${He} ate it all and licked ${adHis(d)} whiskers.`,
+      small: `🥕 You gave ${d.name} pellets, fresh hay and a little piece of veggie.`, fish: `🐠 You sprinkled a tiny pinch of fish flakes. ${d.name} gobbled them up at the top of the water!`,
+      bird: `🌻 You filled ${d.name}'s dish with seeds and added a slice of apple. Chirp!` }[sp];
+  }
+  if (what === 'trick') {
+    if (d.tricks >= AD_TRICKS.length) return nope(`${d.name} already knows all the tricks!`);
+    if (A.stock.treats < 3) return nope('You need 3 training treats. Buy them at Happy Paws Pet Shop.');
+    pass(1 / 3); A.stock.treats -= 3; addSkill('animal', 1);
+    const ok = Math.random() < 0.45 + d.trust / 200;
+    if (ok) { msg = `🦴 You taught ${d.name} to "${AD_TRICKS[d.tricks]}"! Good ${d.boy ? 'boy' : 'girl'}! Families love dogs that know tricks.`; d.tricks++; d.happy = clamp(d.happy + 8); }
+    else msg = `🦴 You practiced "${AD_TRICKS[d.tricks]}" with ${d.name}. Almost! Try again. (Dogs learn faster when they trust you.)`;
+  }
+  addSkill('animal', 0.4); A.care++;
+  log(msg, 'good');
+  if (learned) { log(`📝 You learned: ${learned}`, 'good'); toast('📝 You learned something new about ' + d.name + '!', 'good'); }
+  done();
+}
+function adFeedAll() {
+  const A = ensureAdoptState(), hungry = A.dogs.filter(d => d.full <= 85);
+  if (!hungry.length) return nope('All the animals are full!');
+  let n = 0; const out = new Set();
+  hungry.forEach(d => { const k = AD_SP[adSp(d)].food; if (A.stock[k] > 0) { A.stock[k]--; d.full = 100; d.happy = clamp(d.happy + 5); n++; } else out.add(AD_SUPPLIES[k][1].toLowerCase()); });
+  if (!n) return nope(`You're out of ${[...out].join(' and ')}! Buy some at Happy Paws Pet Shop.`);
+  pass(0.25);
+  log(`🍖 You fed ${n} animal${n > 1 ? 's' : ''} and gave everyone fresh water.${out.size ? ` You ran out of ${[...out].join(' and ')}.` : ''}`, out.size ? '' : 'good'); done();
+}
+function adToys() {
+  const A = ensureAdoptState();
+  if (A.stock.toys < 1) return nope('You don\'t have any pet toys. Buy a box at Happy Paws Pet Shop.');
+  A.stock.toys--; A.dogs.forEach(d => { if (adSp(d) !== 'fish') d.happy = clamp(d.happy + 20); }); pass(1 / 6);
+  log('🎾 You handed out new toys: balls, feather wands, chew sticks and bird bells. Everyone is happy!', 'good'); done();
+}
+function adReadAbout(id) {
+  const A = ensureAdoptState(), d = adDog(id); if (!d) return;
+  const sp = adSp(d), facts = AD_BREED_FACTS[d.kind], n = A.book[d.kind] || 0;
+  pass(0.25); addSkill('animal', 0.8); addSkill('write', 0.2);
+  if (n < facts.length) { A.book[d.kind] = n + 1; log(`📖 You read about ${adBreed(d)}s: ${facts[n]}`, 'good'); }
+  else {
+    const cf = AD_CARE_FACTS[sp], c = (A.bookCare[sp] || 0) % cf.length;
+    A.bookCare[sp] = Math.min(cf.length, (A.bookCare[sp] || 0) + 1);
+    log(`📖 You read a ${adSpWord(sp)} care book: ${cf[c]}`, 'good');
+  }
+  done();
+}
+function adRescue(sp) {
+  const A = ensureAdoptState(), SP = AD_SP[sp];
+  if (A.dogs.length >= A.kennels) return nope('All your spaces are full! Find homes for some animals first, or build another space.');
+  if (!spend(SP.vet, `Vet checkup for a rescue ${SP.word}`)) return;
+  const d = adNewPet(sp); pass(0.5);
+  log(`🚐 You took in ${d.name}, a ${adBreed(d)}. The vet checked ${adHim(d)}${sp === 'dog' || sp === 'cat' ? ', gave vaccines and a microchip' : ''} (${money(SP.vet)}). ${d.name} ${d.story}.`, 'good');
+  done();
+}
+function adBuildKennel() {
+  const A = ensureAdoptState();
+  if (A.kennels >= 10) return nope('Your building is full. 10 spaces is the most it can hold.');
+  if (!spend(150, 'New animal space')) return;
+  A.kennels++; pass(2); addSkill('build', 1);
+  log(`🔨 You built a new space for animals! Now you have room for ${A.kennels}.`, 'good'); done();
+}
+
+// ---------- families: tell them about the animals ----------
+// which questions a family asks about an animal
+function adQuestions(f, d) {
+  const sp = adSp(d), q = [];
+  if (sp === 'dog' || sp === 'cat') { q.push('energy'); if (f.kids) q.push('kids'); if (f.other) q.push('pets'); }
+  if (sp === 'small' || sp === 'bird') q.push('kids');
+  if (sp === 'fish' && f.other) q.push('pets');
+  return q;
+}
+function adNote(d, key) {
+  const sp = adSp(d);
+  if (key === 'energy') return AD_ENERGY[d.energy][1];
+  if (key === 'kids') return sp === 'small' ? (d.kids ? 'likes being held' : 'shy, doesn\'t like being held') : sp === 'bird' ? (d.kids ? 'friendly, steps on your finger' : 'shy') : (d.kids ? 'good with kids' : 'not with little kids');
+  return sp === 'fish' ? (d.pets ? 'can share a tank' : 'must live alone') : sp === 'cat' ? (d.pets ? 'OK with dogs' : 'doesn\'t like dogs') : (d.pets ? 'OK with cats' : 'chases cats');
+}
+function adTell(fi, id) {
+  const A = ensureAdoptState(), f = A.fams[fi], d = adDog(id); if (!f || !d) return;
+  const sp = adSp(d);
+  const q = (key, text, opts) => `<div class="adq"><b>${text}</b>${d.knows[key] ? ` <span class="chip ok">📝 Your notes: ${adNote(d, key)}</span>` : ' <span class="chip warn">❔ You haven\'t found out yet</span>'}
+    <div class="row">${opts.map(([v, l], i) => `<label class="adopt-opt"><input type="radio" name="adq_${key}" value="${v}" ${i === opts.length - 1 ? 'checked' : ''}> ${l}</label>`).join('')}</div></div>`;
+  const idk = ['idk', '🤷 I don\'t know yet'], n = esc(d.name);
+  const Q = {
+    energy: () => q('energy', `"How much energy does ${n} have?"`, [['calm', '😌 Calm'], ['playful', '🙂 Playful'], ['active', '⚡ Very active'], idk]),
+    kids: () => sp === 'small' ? q('kids', `"Does ${n} like being held?"`, [['yes', '🤲 Yes'], ['no', '🙅 No, ' + adHe(d) + '\'s shy'], idk])
+      : sp === 'bird' ? q('kids', `"Is ${n} friendly? Will ${adHe(d)} step onto our finger?"`, [['yes', '🐦 Yes'], ['no', '🙅 No, ' + adHe(d) + '\'s shy'], idk])
+      : q('kids', `"Is ${n} good with kids?"`, [['yes', '👧 Yes'], ['no', '🙅 Not with little kids'], idk]),
+    pets: () => sp === 'fish' ? q('pets', `"We already have fish. Can ${n} share their tank?"`, [['yes', '🐟 Yes'], ['no', '🙅 No, ' + adHe(d) + ' must live alone'], idk])
+      : sp === 'cat' ? q('pets', `"We have a dog. Does ${n} get along with dogs?"`, [['yes', '🐶 Yes'], ['no', '🙅 No'], idk])
+      : q('pets', `"We have a cat. Does ${n} get along with cats?"`, [['yes', '🐱 Yes'], ['no', '🙅 No, chases cats'], idk]),
+  };
+  const asks = adQuestions(f, d);
+  const fact = (AD_BREED_FACTS[d.kind] || []).slice(0, A.book[d.kind] || 0);
+  showModal(`<h2>🗣️ Tell the ${esc(f.name)} family about ${n}</h2>
+    <p>${n} is a ${d.age}-year-old ${sp === 'dog' ? adSize(d) + ' ' : ''}${adBreed(d)}. ${adHeC(d)} ${d.story}.${d.tricks ? ` ${adHeC(d)} knows ${d.tricks} trick${d.tricks > 1 ? 's' : ''}!` : ''}</p>
+    ${asks.length ? '<p class="muted small">The family asks you some questions. Answer honestly! Only say what you really know.</p>' : `<p class="muted small">The family just wants to meet ${n}.</p>`}
+    ${asks.map(k => Q[k]()).join('')}
+    ${fact.length ? `<label class="adopt-opt"><input type="checkbox" id="adq_fact"> 📖 Share a fun fact: "${esc(pickR(fact))}"</label>` : `<p class="muted small">📖 Tip: read about ${adBreed(d)}s to share fun facts with families.</p>`}`,
+    [{ label: `🗣️ Tell them`, fn: () => adTellDone(fi, id) }, { label: 'Cancel', cls: 'ghost' }]);
+}
+function adTellDone(fi, id) {
+  const A = S.adopt, f = A.fams[fi], d = adDog(id); if (!f || !d) return;
+  const sp = adSp(d), n = esc(d.name), he = adHe(d);
+  const val = k => { const el = document.querySelector(`input[name="adq_${k}"]:checked`); return el ? el.value : 'idk'; };
+  const truth = { energy: d.energy, kids: d.kids ? 'yes' : 'no', pets: d.pets ? 'yes' : 'no' };
+  const asked = adQuestions(f, d);
+  const ans = {}; asked.forEach(k => ans[k] = val(k));
+  const sharedFact = !!(document.getElementById('adq_fact') || {}).checked;
+  const wrong = asked.filter(k => ans[k] !== 'idk' && ans[k] !== truth[k]);
+  const idk = asked.filter(k => ans[k] === 'idk');
+  pass(0.5); addSkill('comm', 0.8);
+  const why = [];
+  if (sp === 'dog' || sp === 'cat') {
+    if (!{ calm: ['calm'], playful: ['playful', 'calm'], active: ['active', 'playful'] }[f.energy].includes(d.energy)) why.push(`${d.name} is ${AD_ENERGY[d.energy][1]}, but they want a ${AD_ENERGY[f.energy][1]} ${sp}`);
+    if (f.kids && !d.kids) why.push(`${d.name} isn't comfortable around little kids`);
+    if (f.other && !d.pets) why.push(sp === 'cat' ? `${d.name} doesn't like dogs, and they have a dog` : `${d.name} chases cats, and they have a cat`);
+    if (sp === 'dog' && f.home === 'apartment' && adSize(d) === 'big') why.push(`${d.name} is a big dog and they live in a small apartment`);
+  }
+  if ((sp === 'small' || sp === 'bird') && f.kids && !d.kids) why.push(`${d.name} is shy and doesn't like being held, and their kids want a pet to hold`);
+  if (sp === 'fish' && f.other && !d.pets) why.push(`${d.name} is a betta and must live alone, but they want a fish for their shared tank`);
+  let html;
+  if (wrong.length) {
+    A.rep = Math.max(0, A.rep - 2);
+    const k = wrong[0];
+    const real = k === 'energy' ? `is really ${AD_ENERGY[d.energy][1]}` : k === 'kids' ? (d.kids ? `is actually very friendly` : `got scared and wiggled away from their kids`)
+      : sp === 'fish' ? (d.pets ? 'actually can share a tank' : 'chased their fish around the tank') : sp === 'cat' ? (d.pets ? 'actually likes dogs' : 'hissed at their dog') : (d.pets ? 'actually likes cats' : 'really does chase cats');
+    html = `<h2>😟 Oops!</h2><p>At the meet-and-greet, the ${esc(f.name)} family found out that ${n} ${real}. That's not what you told them, so they decided to keep looking.</p>
+      <p class="lesson">💡 Only tell people what you really know. Spend time with an animal to learn about it before you tell families.</p>`;
+    A.fams.splice(fi, 1);
+  } else if (idk.length) {
+    html = `<h2>🤔 "Can you find out?"</h2><p>The ${esc(f.name)} family says: "Thanks for being honest! Could you find out ${idk.map(k => k === 'energy' ? `how much energy ${n} has` : k === 'kids' ? `if ${he}'s friendly with kids` : sp === 'fish' ? `if ${he} can share a tank` : `if ${he} gets along with ${sp === 'cat' ? 'dogs' : 'cats'}`).join(' and ')}? We'll wait."</p>
+      <p class="lesson">💡 ${sp === 'fish' ? 'Watch a fish swim to see how it acts with others.' : sp === 'dog' ? 'Play with a dog to learn its energy, pet it a lot to see if it\'s gentle enough for kids, and walk it to see how it acts with cats.' : sp === 'cat' ? 'Play with a cat to learn its energy, pet it a lot to see if it\'s gentle, and let it meet a calm dog.' : `Spend time with ${n} (${AD_SP[sp].petBtn.replace(/^\S+\s/, "").toLowerCase()}) until ${he} trusts you, and you'll see if ${he}'s friendly.`}</p>`;
+  } else if (why.length) {
+    A.rep += 1; A.honest++;
+    html = `<h2>🤝 Not the right match</h2><p>You told the truth: ${esc(why[0])}. The ${esc(f.name)} family says: "Thank you for being honest! We'll wait for the right pet."</p>
+      <p class="lesson">💡 A good match matters more than a quick adoption. The right family will come for ${n} too!</p>`;
+    if (A.honest >= 5) unlock('honest_helper');
+  } else if (d.happy < 40 || d.clean < 40 || d.full < 25) {
+    const need = d.full < 25 ? `${he} looks hungry` : d.clean < 40 ? (sp === 'dog' ? `${he} is muddy and smelly` : sp === 'fish' ? `${adHis(d)} tank water is cloudy` : sp === 'cat' ? `${adHis(d)} litter box is dirty` : `${adHis(d)} cage is messy`) : `${he} looks a little sad and lonely`;
+    html = `<h2>💭 Almost!</h2><p>The ${esc(f.name)} family really likes ${n}, but ${need}. "We'll come back after ${he}'s had some care!"</p>
+      <p class="lesson">💡 Happy, clean, well-fed animals get adopted. ${d.full < 25 ? 'Feed' : d.clean < 40 ? `Use "${AD_SP[sp].cleanBtn.replace(/^\S+\s/, "")}" for` : 'Play with'} ${n}, then try again.</p>`;
+  } else {
+    let fee = AD_FEES[d.kind] || 90;
+    if (sp === 'dog' && d.kind !== 'dog') fee = 150;
+    if (d.puppy) fee += sp === 'dog' ? 50 : sp === 'cat' ? 30 : 5;
+    fee += d.tricks * 10;
+    if (d.happy >= 80 && d.clean >= 80) fee += sp === 'dog' || sp === 'cat' ? 10 : 5;
+    const kit = A.stock.kit > 0; if (kit) { A.stock.kit--; fee += sp === 'dog' || sp === 'cat' ? 20 : 10; }
+    const tip = sharedFact ? 10 : 0;
+    sideEarn(fee + tip, `Adoption fee: ${d.name}`);
+    A.earned += fee + tip; A.adopted++; A.rep += 2;
+    A.happyTails.unshift({ name: d.name, kind: d.kind, color: d.color, fam: f.name, day: S.day }); if (A.happyTails.length > 12) A.happyTails.pop();
+    A.dogs = A.dogs.filter(x => x.id !== id); A.fams.splice(fi, 1);
+    addSkill('animal', 1.5); fun2(20);
+    log(`🏡 The ${f.name} family adopted ${d.name}! You earned ${money(fee + tip)}.`, 'good');
+    unlock('first_adopt'); if (A.adopted >= 10) unlock('matchmaker');
+    const joy = { dog: `${n} is wagging so hard ${adHis(d)} whole body wiggles!`, cat: `${n} purred the whole time in ${adHis(d)} carrier.`, small: `${n} is snuggled in a little travel box with some hay.`,
+      fish: `${n} is going home in a bag of water inside a cozy box, to a big new tank.`, bird: `${n} whistled a happy song all the way to the car.` }[sp];
+    html = `<h2>🏡 ${n} found a forever home!</h2>
+      <canvas class="adoptpic big" data-kind="${d.kind}" data-color="${d.color}" width="240" height="120"></canvas>
+      <p>The ${esc(f.name)} family is taking ${n} home to ${AD_HOMES[f.home][1]}${f.kids ? ' with their kids' : ''}. ${joy}</p>
+      <p>Adoption fee: <b>${money(fee)}</b>${kit ? ' (with a take-home kit)' : ''}${tip ? ` + <b>$10</b> tip for teaching them a fun fact` : ''}.</p>
+      <p class="lesson">💡 Adoption fees help pay for vet checkups${sp === 'dog' || sp === 'cat' ? ', vaccines and microchips' : ''}, and for food for the animals still waiting.</p>`;
+  }
+  done(false);
+  showModal(html);
+  adDrawPics();
+}
+
+// ---------- the screen ----------
+function adStars() { const n = Math.min(5, 1 + Math.floor(S.adopt.rep / 6)); return '⭐'.repeat(n) + '☆'.repeat(5 - n); }
+function adDogCard(d) {
+  const A = S.adopt, kn = d.knows, sp = adSp(d), SP = AD_SP[sp];
+  const notes = sp === 'dog' ? [`📏 ${adSize(d)}`] : [];
+  if (sp === 'dog' || sp === 'cat') notes.push(kn.energy ? `${AD_ENERGY[d.energy][0]} ${AD_ENERGY[d.energy][1]}` : '❔ energy?');
+  if (sp !== 'fish') notes.push(kn.kids ? `${d.kids ? '👧' : '🙅'} ${adNote(d, 'kids')}` : sp === 'dog' || sp === 'cat' ? '❔ kids?' : '❔ friendly?');
+  if (sp === 'dog' || sp === 'cat' || sp === 'fish') notes.push(kn.pets ? `${d.pets ? (sp === 'fish' ? '🐟' : sp === 'cat' ? '🐶' : '🐱') : '🙅'} ${adNote(d, 'pets')}` : sp === 'fish' ? '❔ tank mates?' : sp === 'cat' ? '❔ dogs?' : '❔ cats?');
+  const btns = [];
+  if (SP.petBtn) btns.push(b(SP.petBtn, `adCare(${d.id},'pet')`));
+  if (SP.playBtn) btns.push(b(SP.playBtn, `adCare(${d.id},'play')`));
+  if (sp === 'dog') btns.push(b(d.walked ? '✅ Walked' : '🦮 Walk', `adCare(${d.id},'walk')`, d.walked ? 'ghost' : 'primary'));
+  if (sp === 'cat' && !kn.pets) btns.push(b('🐕 Meet a calm dog', `adCare(${d.id},'meetdog')`));
+  if (sp === 'fish') btns.push(b('👀 Watch them swim', `adCare(${d.id},'watch')`));
+  btns.push(b(sp === 'fish' ? '🐠 Feed a pinch' : '🍖 Feed', `adCare(${d.id},'feed')`, 'ghost'), b(SP.cleanBtn, `adCare(${d.id},'clean')`, 'ghost'));
+  if ((sp === 'dog' || sp === 'cat') && A.stock.brush) btns.push(b('🪮 Brush', `adCare(${d.id},'brush')`, 'ghost'));
+  if (sp === 'dog' && d.tricks < AD_TRICKS.length) btns.push(b(`🦴 Teach "${AD_TRICKS[d.tricks]}"`, `adCare(${d.id},'trick')`, 'ghost'));
+  btns.push(b('📖 Read about them', `adReadAbout(${d.id})`, 'ghost'));
+  return `<div class="petcard">
+    <canvas class="adoptpic" data-kind="${d.kind}" data-color="${d.color}" data-sad="${d.happy < 30 ? 1 : 0}" width="160" height="80" aria-label="${esc(d.name)}"></canvas>
+    <div class="jt"><b>${PET_TYPES[d.kind].icon} ${esc(d.name)} ${d.boy ? '♂️' : '♀️'}</b><span class="muted small">${d.age} yr${d.age > 1 ? 's' : ''}${d.puppy ? ' · ' + SP.young : ''}</span></div>
+    <div class="muted small">${adBreed(d)}${d.tricks ? ` · knows: ${AD_TRICKS.slice(0, d.tricks).join(', ')}` : ''}</div>
+    <div class="muted small">${notes.join(' · ')}</div>
+    ${petBar(d.full, '🍖 Food')}${petBar(d.happy, '😊 Happy')}${petBar(d.clean, sp === 'fish' ? '💧 Water' : sp === 'dog' ? '🧽 Clean' : sp === 'cat' ? '🧽 Litter' : '🧽 Cage')}${sp === 'fish' ? '' : petBar(d.trust, '🤝 Trust')}
+    <div class="row">${btns.join('')}</div></div>`;
+}
+function adFamCard(f, i) {
+  const A = S.adopt, sp = f.sp, SP = AD_SP[sp];
+  const want = {
+    dog: `We'd love a <b>${AD_ENERGY[f.energy][1]}</b> dog."${f.kids ? ' We have <b>kids</b> 👧👦.' : ''}${f.other ? ' We have a <b>cat</b> 🐱.' : ''}${f.home === 'apartment' ? ' Our place is small, so <b>no big dogs</b>.' : ''}`,
+    cat: `We'd love a <b>${AD_ENERGY[f.energy][1]}</b> cat."${f.kids ? ' We have <b>kids</b> 👧👦.' : ''}${f.other ? ' We have a <b>dog</b> 🐶.' : ''}`,
+    small: `We'd love a hamster, guinea pig or rabbit${f.kids ? ' that our <b>kids can hold</b> 👧👦' : ''}."`,
+    fish: `We'd love a fish${f.other ? ' to join the <b>other fish in our tank</b> 🐟' : ' for our new tank'}."`,
+    bird: `We'd love a bird that sings${f.kids ? ', and is <b>friendly with our kids</b> 👧👦' : ''}."`,
+  }[sp];
+  const pets = A.dogs.filter(d => adSp(d) === sp);
+  return `<div class="card"><h3>${SP.icon} The ${esc(f.name)} family <span class="muted small">· wants a ${SP.word} · waiting ${S.day - f.day ? (S.day - f.day) + ' day' + (S.day - f.day > 1 ? 's' : '') : 'since today'}</span></h3>
+    <p>"We live in ${AD_HOMES[f.home][0]} ${AD_HOMES[f.home][1]}. ${want}</p>
+    <div class="row">${pets.map(d => b(`Show ${esc(d.name)}`, `adTell(${i},${d.id})`, 'ghost')).join('') || `<span class="muted">No ${SP.words} here right now. Take in a rescue ${SP.word}!</span>`}</div></div>`;
+}
+function viewAdopt() {
+  const A = ensureAdoptState();
+  if (!A.open) return `<div class="card"><h3>🐾 Forever Friends Pet Adoption Center</h3>
+    <p>This building is empty, and lots of rescue animals need homes! The town will let you <b>run your own pet adoption center here for free</b>.</p>
+    <ul><li>🐶🐱🐹🐠🐦 Dogs, cats, hamsters, guinea pigs, rabbits, fish and birds</li><li>🤚 Pet, play with, walk, feed and clean up after the animals</li><li>📝 Get to know each animal, and read real facts about them</li><li>🗣️ Tell families about the animals and help them find the right one</li><li>💵 Earn the adoption fee when a pet goes home</li><li>🛒 Buy pet supplies at Happy Paws Pet Shop</li></ul>
+    <button class="btn primary" onclick="openAdoptCenter()">🐾 Open my adoption center</button></div>`;
+  const st = A.stock;
+  const facts = Object.entries(A.book).flatMap(([k, n]) => AD_BREED_FACTS[k].slice(0, n).map(f => `<li><b>${AD_KIND_NAMES[k] || PET_TYPES[k].name}:</b> ${f}</li>`))
+    .concat(Object.entries(A.bookCare).flatMap(([sp, n]) => AD_CARE_FACTS[sp].slice(0, n).map(f => `<li><b>${AD_SP[sp].icon} ${AD_SP[sp].word[0].toUpperCase() + AD_SP[sp].word.slice(1)} care:</b> ${f}</li>`)));
+  const groups = Object.keys(AD_SP).map(sp => [sp, A.dogs.filter(d => adSp(d) === sp)]).filter(([, l]) => l.length);
+  return `<div class="card"><h3>🐾 Forever Friends Pet Adoption Center <span class="muted small">· you own it! ${adStars()}</span></h3>
+    <p>🏡 Pets adopted: <b>${A.adopted}</b> · 💵 Earned from adoptions: <b>${money(A.earned)}</b> · 🐾 Animals here: <b>${A.dogs.length}/${A.kennels}</b> spaces</p>
+    <p class="muted small">Supply closet: 🍖 ${st.food} dog meals · 🐟 ${st.catfood} cat meals · 🥕 ${st.pellets} small pet meals · 🐠 ${st.flakes} fish meals · 🌻 ${st.seed} bird meals · 🧴 ${st.shampoo} dog baths · 🪣 ${st.litter} litter · 🌾 ${st.bedding} bedding · 💧 ${st.conditioner} tank cleanings · 🦴 ${st.treats} treats · 🎾 ${st.toys} toy boxes · 🎀 ${st.kit} kits · 🛏️ ${st.bed} beds${st.brush ? ' · 🪮 brush' : ''} — <a onclick="setTab('petshop')">buy more at Happy Paws Pet Shop</a></p>
+    <div class="row">${b('🍖 Feed everyone', 'adFeedAll()')}${b('🎾 Hand out toys', 'adToys()', 'ghost')}${b('🔨 Build a space ($150)', 'adBuildKennel()', 'ghost', A.kennels >= 10)}</div>
+    <p class="small"><b>🚐 Take in a rescue animal</b> <span class="muted">(pays for the vet checkup)</span></p>
+    <div class="row">${Object.entries(AD_SP).map(([sp, s]) => b(`${s.icon} ${s.word[0].toUpperCase() + s.word.slice(1)} (${money(s.vet)})`, `adRescue('${sp}')`, 'ghost', A.dogs.length >= A.kennels)).join('')}</div></div>
+    ${groups.length ? groups.map(([sp, l]) => `<h3>${AD_SP[sp].icon} ${AD_SP[sp].words[0].toUpperCase() + AD_SP[sp].words.slice(1)}</h3><div class="grid petgrid">${l.map(adDogCard).join('')}</div>`).join('') : '<p class="muted">No animals right now. Take in a rescue animal!</p>'}
+    <h3>👨‍👩‍👧 Families Looking for a Pet</h3>
+    ${A.fams.length ? `<div class="grid two">${A.fams.map(adFamCard).join('')}</div>` : '<p class="muted">No families right now. More come every morning!</p>'}
+    <div class="grid two">
+      <div class="card"><h3>📖 My Animal Book <span class="muted small">· ${facts.length} facts learned</span></h3>${facts.length ? `<ul class="small">${facts.join('')}</ul>` : '<p class="muted">Tap "📖 Read about them" on an animal to learn real facts.</p>'}</div>
+      <div class="card"><h3>📸 Happy Tails <span class="muted small">· pets that found homes</span></h3>${A.happyTails.length ? A.happyTails.map(h => `<div>${PET_TYPES[h.kind].icon} <b>${esc(h.name)}</b> went home with the ${esc(h.fam)} family <span class="muted small">(day ${h.day})</span></div>`).join('') : '<p class="muted">No adoptions yet. You can do it!</p>'}</div>
+    </div>
+    <p class="lesson">💡 Real adoption centers check that each animal and family are a good match, so the pet stays in its new home forever.</p>`;
+}
+function adDrawPics() {
+  document.querySelectorAll('canvas.adoptpic').forEach(cv => {
+    if (cv.dataset.done) return; cv.dataset.done = 1;
+    const w = cv.width, h = cv.height, c = cv.getContext('2d'), kind = cv.dataset.kind, base = PET_TYPES[kind].base;
+    cv.width = w * 2; cv.height = h * 2; c.scale(2, 2);
+    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#fff4e0'); g.addColorStop(0.72, '#fdebd0'); g.addColorStop(0.72, '#d7c4a5'); g.addColorStop(1, '#c4ad88');
+    c.fillStyle = g; c.fillRect(0, 0, w, h);
+    const s = h / 90 * (base === 'fish' || base === 'bird' ? 1.3 : base === 'small' ? 1.2 : 1);
+    drawPetAt(c, { kind, color: cv.dataset.color, happy: cv.dataset.sad === '1' ? 10 : 90, clean: 100, name: '' }, base === 'dog' || base === 'cat' ? w / 2 - 14 : w / 2, h * (base === 'bird' ? 0.7 : 0.82), s, true);
+  });
+}
+const _renderAd = render;
+render = function () { _renderAd(); adDrawPics(); };
+
+// ---------- supplies for animals at Happy Paws Pet Shop ----------
+function adBuy(k) {
+  const A = ensureAdoptState(), [icon, name, price, n, unit] = AD_SUPPLIES[k];
+  if ((k === 'brush' && A.stock.brush) || (k === 'bed' && A.stock.bed >= A.kennels)) return nope(k === 'brush' ? 'You already have a pet brush.' : 'Every space already has a bed!');
+  if (!spend(price, name)) return;
+  const key = AD_SUPPLIES[k][6] || k;
+  A.stock[key] += n;
+  log(`${icon} You bought ${name.toLowerCase()} for your adoption center. Now you have ${A.stock[key]} ${unit}.`); done();
+}
+function adSuppliesCard() {
+  const A = ensureAdoptState();
+  return `<h3>🐾 Animal Supplies for Your Adoption Center</h3>
+    <p class="muted small">${A.open ? 'Food, cleaning supplies, toys and beds for the dogs, cats, small pets, fish and birds at your adoption center.' : 'Open your own pet adoption center (east of the pet shop) to use these!'}</p>
+    <div class="grid shop">${Object.entries(AD_SUPPLIES).map(([k, [icon, name, price, , unit, about, key]]) => `<div class="card item"><div class="jt"><b>${icon} ${name}</b><span class="pay">${money(price)}</span></div><p class="muted small">${about}${A.open ? ` <b>You have ${A.stock[key || k]}${k === 'brush' ? '' : ' ' + unit}.</b>` : ''}</p>${A.open ? `<button class="btn primary sm" onclick="adBuy('${k}')">Buy</button>` : ''}</div>`).join('')}</div>`;
+}
+
+// ---------- the building ----------
+Object.assign(PLACES, {
+  adopt: { kind: 'place', far: true, shop: true, town: 'maple', name: 'Pet Adoption Center', icon: '🐾', r: [1720, 414, 190, 140], door: [1815, 414], blurb: 'Your own pet adoption center! Care for rescue dogs, cats, small pets, fish and birds, and help families adopt them.' },
+});
+Object.assign(ENTRANCE, {
+  adopt: { facade: 'siding', wall: '#fff3e0', door: 'swing', doorCol: '#e65100', signBg: '#fb8c00', signFg: '#fff', hours: [8, 20], inside: '#fff8ee', awning: '#ffb74d', keeper: false },
+});
+INTERIORS.adopt = c => {
+  iWall(c, '#fff3e0', { tiles: true }); iFloor(c, 'tile', ['#efe3cf']); iLights(c, 'strip', [250, 750]);
+  iSign(c, 330, 22, 340, 28, '#fb8c00', '#fff', '🐾 FOREVER FRIENDS ADOPTION', 13);
+  iBoard(c, 40, 70, 210, 110, '#fff', 'HAPPY TAILS ❤️', S.adopt && S.adopt.happyTails.length ? S.adopt.happyTails.slice(0, 4).map(h => `🏡 ${h.name} + ${h.fam}s`) : ['Your adopted pets', 'will go here!'], '#e65100');
+  const pets = (S.adopt && S.adopt.dogs) || [];
+  for (let k = 0; k < 4; k++) {
+    const kx = 290 + k * 170, ky = 150, d = pets[k], base = d ? PET_TYPES[d.kind].base : 'dog';
+    c.fillStyle = '#f6ead6'; c.fillRect(kx, ky, 150, 118);
+    if (d && (base === 'fish' || base === 'small' || base === 'bird')) { c.fillStyle = '#a1887f'; c.fillRect(kx + 10, ky + 96, 130, 22); }   // a table for the tank or cage
+    else if (S.adopt && S.adopt.stock.bed > k) { c.fillStyle = '#7e57c2'; c.beginPath(); c.ellipse(kx + 75, ky + 106, 52, 10, 0, 0, Math.PI * 2); c.fill(); }
+    if (d) {
+      const fy = base === 'fish' || base === 'small' || base === 'bird' ? ky + 94 : ky + 106;
+      drawPetAt(c, { kind: d.kind, color: d.color, happy: d.happy, clean: d.clean, name: '' }, base === 'dog' || base === 'cat' ? kx + 62 : kx + 75, base === 'bird' ? fy - 20 : fy, base === 'fish' ? 1.4 : base === 'small' ? 1.3 : 1.1, true);
+    }
+    if (!d || base === 'dog' || base === 'cat') { c.strokeStyle = '#9aa3aa'; c.lineWidth = 2; for (let j = 0; j <= 150; j += 15) { c.beginPath(); c.moveTo(kx + j, ky); c.lineTo(kx + j, ky + 118); c.stroke(); } c.beginPath(); c.moveTo(kx, ky); c.lineTo(kx + 150, ky); c.stroke(); }
+    if (d) iSign(c, kx + 35, ky - 26, 80, 20, '#e91e63', '#fff', d.name.toUpperCase(), 10);
+  }
+  iPeople(c, [[160, 330, 2, S.look || guest(70)]]);
+};
+PLACE_VIEWS.adopt = () => viewAdopt();
+const _petshopView = PLACE_VIEWS.petshop;
+PLACE_VIEWS.petshop = () => _petshopView() + adSuppliesCard();
+TABS.splice(TABS.findIndex(t => t.id === 'vet') + 1, 0, { id: 'adopt', icon: '🐾', name: 'Adoption' });
+ACHIEVEMENTS.push(
+  { id: 'first_adopt', icon: '🏡', name: 'Forever Home', desc: 'Help a pet get adopted at your adoption center.' },
+  { id: 'matchmaker', icon: '🐾', name: 'Pet Matchmaker', desc: 'Help 10 pets get adopted.' },
+  { id: 'honest_helper', icon: '🤝', name: 'Honest Helper', desc: 'Tell 5 families the honest truth when a pet wasn\'t right for them.' },
+);
+
+</script>
+  <script>
+// ===== Game Room: party games with the Puppy Pals =====
+// Simon Says, Sweet Treat Trail (a color board game), Poison the Candy, Make the Teacher Mad.
+// The puppies are our own cartoon dogs (real dog breeds), drawn here with SVG.
+
+const PUPS = {
+  pepper: { name: 'Pepper', kind: 'Beagle', fur: '#c98a4b', belly: '#fff6ea', ear: '#6b4426', ears: 'flop', blaze: true, shirt: '#ef4444' },
+  biscuit: { name: 'Biscuit', kind: 'Golden Retriever', fur: '#e8b45c', belly: '#f8e1ae', ear: '#cf9440', ears: 'flop', shirt: '#14b8a6' },
+  ziggy: { name: 'Ziggy', kind: 'Corgi', fur: '#e0843a', belly: '#ffffff', ear: '#e0843a', ears: 'pointy', shirt: '#facc15' },
+  dot: { name: 'Dot', kind: 'Dalmatian', fur: '#ffffff', belly: '#ffffff', ear: '#2b2b2b', ears: 'flop', spots: true, shirt: '#a855f7' },
+  maple: { name: 'Ms. Maple', kind: 'Sheepdog', fur: '#c4bdb3', belly: '#f1eee9', ear: '#8d857b', ears: 'flop', glasses: true, shirt: '#16a34a', grownup: true }
+};
+const KIDS = ['pepper', 'biscuit', 'ziggy', 'dot'];
+
+// pose: stand up clap nose ears wave jump stomp spin eyes eat write
+// mood: happy mad yuck surprised laugh sad
+function pupSVG(id, o = {}) {
+  const p = PUPS[id];
+  const pose = o.pose || 'stand', mood = o.mood || 'happy', back = !!o.back, size = o.size || 110;
+  const dark = '#2b1d14';
+  const ARMS = {
+    stand: [[30, 100], [70, 100]], up: [[20, 50], [80, 50]], clap: [[47, 63], [53, 63]],
+    nose: [[30, 100], [53, 47]], ears: [[27, 27], [73, 27]], wave: [[30, 100], [84, 46]],
+    jump: [[18, 52], [82, 52]], stomp: [[24, 96], [76, 96]], spin: [[14, 80], [86, 80]],
+    eyes: [[43, 34], [57, 34]], eat: [[30, 100], [51, 52]], write: [[30, 100], [80, 40]]
+  };
+  const arms = ARMS[pose] || ARMS.stand;
+  let s = `<svg class="pup ${pose === 'spin' ? 'spin' : ''} ${pose === 'jump' ? 'jump' : ''}" viewBox="0 0 100 130" width="${size}" height="${size * 1.3}" aria-label="${p.name} the ${p.kind}">`;
+  // tail
+  s += back ? `<path d="M50 104 q-4 -14 6 -22" stroke="${p.fur}" stroke-width="7" fill="none" stroke-linecap="round"/>`
+            : `<path d="M66 100 q16 -4 13 -22" stroke="${p.fur}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  // legs
+  const lift = pose === 'stomp' ? 8 : 0;
+  s += `<rect x="38" y="102" width="10" height="20" rx="5" fill="${p.fur}" stroke="#0002"/>`;
+  s += `<rect x="52" y="${102 - lift}" width="10" height="20" rx="5" fill="${p.fur}" stroke="#0002"/>`;
+  s += `<ellipse cx="42" cy="122" rx="7" ry="4" fill="${p.belly}" stroke="#0002"/><ellipse cx="58" cy="${122 - lift}" rx="7" ry="4" fill="${p.belly}" stroke="#0002"/>`;
+  // body + shirt
+  s += `<ellipse cx="50" cy="90" rx="20" ry="22" fill="${p.fur}" stroke="#0002"/>`;
+  s += `<path d="M31 80 Q50 68 69 80 L70 104 Q50 111 30 104 Z" fill="${p.shirt}" stroke="#0002"/>`;
+  if (p.spots) s += [[40, 98], [60, 92], [55, 104]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="#2b2b2b" opacity=".85"/>`).join('');
+  // head
+  const earL = p.ears === 'pointy'
+    ? `<polygon points="31,28 25,4 45,19" fill="${p.ear}" stroke="#0002"/><polygon points="32,23 29,11 39,19" fill="#f7b3b8"/>`
+    : `<ellipse cx="30" cy="36" rx="7.5" ry="15" fill="${p.ear}" transform="rotate(18 30 36)" stroke="#0002"/>`;
+  const earR = p.ears === 'pointy'
+    ? `<polygon points="69,28 75,4 55,19" fill="${p.ear}" stroke="#0002"/><polygon points="68,23 71,11 61,19" fill="#f7b3b8"/>`
+    : `<ellipse cx="70" cy="36" rx="7.5" ry="15" fill="${p.ear}" transform="rotate(-18 70 36)" stroke="#0002"/>`;
+  if (p.ears === 'pointy') s += earL + earR;
+  s += `<circle cx="50" cy="38" r="21" fill="${p.fur}" stroke="#0002"/>`;
+  if (p.ears !== 'pointy') s += earL + earR;
+  if (p.grownup) s += `<path d="M34 24 q8 -10 16 -6 q8 -4 16 6 q-8 -3 -16 2 q-8 -5 -16 -2z" fill="${p.belly}"/>`;
+  if (!back) {
+    if (p.blaze) s += `<ellipse cx="50" cy="31" rx="4.5" ry="11" fill="${p.belly}"/>`;
+    if (p.spots) s += [[38, 26], [62, 44], [60, 24]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#2b2b2b" opacity=".85"/>`).join('');
+    s += `<ellipse cx="50" cy="47" rx="11.5" ry="8.5" fill="${p.belly}"/>`;
+    s += `<ellipse cx="50" cy="43" rx="4.2" ry="3" fill="${dark}"/>`;
+    // eyes
+    if (mood === 'yuck') s += `<path d="M39 30 l6 6 M45 30 l-6 6 M55 30 l6 6 M61 30 l-6 6" stroke="${dark}" stroke-width="2.2" stroke-linecap="round"/>`;
+    else if (mood === 'laugh') s += `<path d="M38 34 q4 -5 8 0 M54 34 q4 -5 8 0" stroke="${dark}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+    else {
+      const r = mood === 'surprised' ? 3.8 : 3;
+      s += `<circle cx="42" cy="33" r="${r}" fill="${dark}"/><circle cx="58" cy="33" r="${r}" fill="${dark}"/><circle cx="43" cy="32" r="1" fill="#fff"/><circle cx="59" cy="32" r="1" fill="#fff"/>`;
+    }
+    if (mood === 'mad') s += `<path d="M36 25 l10 4 M64 25 l-10 4" stroke="${dark}" stroke-width="2.4" stroke-linecap="round"/>`;
+    if (mood === 'sad') s += `<path d="M37 28 l9 -3 M63 28 l-9 -3" stroke="${dark}" stroke-width="2" stroke-linecap="round"/>`;
+    // mouth
+    if (mood === 'happy') s += `<path d="M44 49 q6 6 12 0" stroke="${dark}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    if (mood === 'laugh') s += `<path d="M43 49 q7 10 14 0 z" fill="${dark}"/><ellipse cx="50" cy="53" rx="3.5" ry="2" fill="#f58ba0"/>`;
+    if (mood === 'mad' || mood === 'sad') s += `<path d="M44 53 q6 -5 12 0" stroke="${dark}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    if (mood === 'surprised') s += `<ellipse cx="50" cy="52" rx="3" ry="4" fill="${dark}"/>`;
+    if (mood === 'yuck') s += `<path d="M43 50 q2 -2 4 0 t4 0 t4 0 t4 0" stroke="${dark}" stroke-width="2" fill="none"/><ellipse cx="51" cy="54" rx="4" ry="3.5" fill="#7ac143"/>`;
+    if (mood !== 'mad') s += `<circle cx="36" cy="44" r="3.5" fill="#ff7a90" opacity=".35"/><circle cx="64" cy="44" r="3.5" fill="#ff7a90" opacity=".35"/>`;
+    if (o.red) s += `<circle cx="50" cy="38" r="21" fill="#ff2a2a" opacity="${Math.min(0.55, o.red)}"/>`;
+    if (p.glasses) s += `<circle cx="42" cy="33" r="6.5" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="58" cy="33" r="6.5" fill="none" stroke="#333" stroke-width="1.6"/><path d="M48.5 33 h3" stroke="#333" stroke-width="1.6"/>`;
+    if (mood === 'yuck') s += `<circle cx="50" cy="38" r="21" fill="#7ac143" opacity=".25"/>`;
+  }
+  // arms (paws on top)
+  [[36, 76], [64, 76]].forEach(([sx, sy], k) => {
+    const [ex, ey] = arms[k];
+    s += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#0002" stroke-width="10" stroke-linecap="round"/>`;
+    s += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${p.fur}" stroke-width="8" stroke-linecap="round"/>`;
+    s += `<circle cx="${ex}" cy="${ey}" r="4.5" fill="${p.belly}" stroke="#0002"/>`;
+  });
+  if (pose === 'write') s += `<rect x="78" y="32" width="3" height="9" fill="#fff" stroke="#999" stroke-width=".5"/>`;
+  return s + '</svg>';
+}
+
+// ---------- the Game Room ----------
+const GR = { me: null, timers: [], keys: null };
+function grClearTimers() { GR.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); GR.timers = []; }
+function grLater(fn, ms) { const t = setTimeout(fn, ms); GR.timers.push(t); return t; }
+function grBody(html) { $('#gr-body').innerHTML = html; }
+function grShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function grOthers() { return KIDS.filter(k => k !== GR.me); }
+function grPick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+function openGames() {
+  let el = $('#gr');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'gr';
+    el.innerHTML = `<div class="gr-top"><button class="btn" onclick="gamesMenu()">🎲 Games</button><b id="gr-title">Puppy Pals Game Room</b><button class="btn" onclick="closeGames()" aria-label="Close the Game Room">✖ Close</button></div><div id="gr-body"></div>`;
+    document.body.appendChild(el);
+  }
+  el.classList.add('open');
+  if (GR.me) gamesMenu(); else gamesPickPup();
+}
+function closeGames() {
+  grClearTimers(); grStopKeys();
+  const el = $('#gr'); if (el) el.classList.remove('open');
+}
+function grTitle(t) { $('#gr-title').textContent = t; }
+function grStopKeys() { if (GR.keys) { window.removeEventListener('keydown', GR.keys.d, true); window.removeEventListener('keyup', GR.keys.u, true); GR.keys = null; } }
+
+function gamesPickPup() {
+  grClearTimers(); grStopKeys(); grTitle('Pick your puppy!');
+  grBody(`<p class="gr-say">Who do you want to be? 🐾</p><div class="gr-pick">${KIDS.map(k =>
+    `<button class="gr-card" onclick="GR.me='${k}';gamesMenu()">${pupSVG(k, { pose: 'wave' })}<b>${PUPS[k].name}</b><small>${PUPS[k].kind}</small></button>`).join('')}</div>`);
+}
+
+function gamesMenu() {
+  if (!GR.me) return gamesPickPup();
+  grClearTimers(); grStopKeys(); grTitle('Puppy Pals Game Room');
+  const G = [
+    ['simonStart', '🙋', 'Simon Says', 'Only move when Simon says so!'],
+    ['trailStart', '🍭', 'Sweet Treat Trail', 'Draw color cards and race to the Ice Cream Party.'],
+    ['poisonStart', '🍬', 'Poison the Candy', 'Pick the secret yucky candy. Who eats the most before finding it?'],
+    ['teacherStart', '🍎', 'Make the Teacher Mad', 'Be silly while Ms. Maple writes on the board. Don\'t get caught!']
+  ];
+  grBody(`<div class="gr-me">${pupSVG(GR.me, { pose: 'up', size: 80 })}<div><b>You are ${PUPS[GR.me].name}!</b><br><button class="btn" onclick="gamesPickPup()">Change puppy</button></div></div>
+  <div class="gr-games">${G.map(g => `<button class="gr-game" onclick="${g[0]}()"><span>${g[1]}</span><b>${g[2]}</b><small>${g[3]}</small></button>`).join('')}</div>`);
+}
+function grLog(name) { if (typeof S !== 'undefined' && S && typeof log === 'function') { log(`🎲 You played ${name} with the Puppy Pals.`); } }
+
+// ===================== 1. SIMON SAYS =====================
+const SIMON_ACTS = [['nose', '👃', 'touch your nose'], ['up', '🙌', 'put your hands up'], ['clap', '👏', 'clap your hands'], ['jump', '🦘', 'jump'],
+  ['ears', '👂', 'touch your ears'], ['wave', '👋', 'wave'], ['stomp', '🦶', 'stomp your foot'], ['spin', '🌀', 'spin around']];
+let SIM = null;
+function simonStart() {
+  grClearTimers(); grTitle('🙋 Simon Says'); grLog('Simon Says');
+  const o = grOthers();
+  SIM = { leader: o[0], pals: o.slice(1), score: 0, lives: 3, round: 0, act: null, says: true, answered: false, myPose: 'stand', best: SIM ? SIM.best : 0 };
+  grBody(`<p class="gr-say">${PUPS[SIM.leader].name} is Simon! Only do it when you hear <b>"Simon says"</b>. If Simon doesn't say it, don't move!</p>
+    <div class="gr-center"><button class="btn primary big" onclick="simonRound()">Start! ▶</button></div>`);
+}
+function simonDraw(msg = '') {
+  const timeLeft = SIM.answered ? 0 : 1;
+  grBody(`<div class="gr-stats"><span>⭐ Score: <b>${SIM.score}</b></span><span>${'❤️'.repeat(SIM.lives)}${'🤍'.repeat(3 - SIM.lives)}</span><span>🏆 Best: ${SIM.best}</span></div>
+  <div class="gr-stage">
+    <div class="gr-leader"><div class="gr-bubble">${SIM.says ? 'Simon says… ' : ''}${SIM.act[2]}!</div>${pupSVG(SIM.leader, { pose: SIM.act[0], size: 120 })}<b>${PUPS[SIM.leader].name} (Simon)</b></div>
+    <div class="gr-row">
+      ${SIM.pals.map(k => `<div class="gr-pal">${pupSVG(k, { pose: SIM.palPose[k], mood: SIM.palPose[k] !== 'stand' && !SIM.says ? 'surprised' : 'happy', size: 70 })}<small>${PUPS[k].name}</small></div>`).join('')}
+      <div class="gr-pal gr-you">${pupSVG(GR.me, { pose: SIM.myPose, mood: SIM.mood || 'happy', size: 90 })}<small>You</small></div>
+    </div>
+  </div>
+  <div class="gr-timer"><div id="sim-bar" style="width:${timeLeft * 100}%"></div></div>
+  <p class="gr-msg">${msg}</p>
+  <div class="gr-acts">${SIMON_ACTS.map(a => `<button class="gr-act" onclick="simonDo('${a[0]}')" ${SIM.answered ? 'disabled' : ''}><span>${a[1]}</span>${a[2]}</button>`).join('')}</div>`);
+}
+function simonRound() {
+  grClearTimers();
+  SIM.round++; SIM.answered = false; SIM.myPose = 'stand'; SIM.mood = 'happy';
+  SIM.act = grPick(SIMON_ACTS);
+  SIM.says = Math.random() < 0.65;
+  SIM.palPose = {};
+  SIM.pals.forEach(k => { const right = Math.random() < 0.8; SIM.palPose[k] = (SIM.says === right) ? SIM.act[0] : 'stand'; });
+  simonDraw('');
+  const limit = Math.max(1400, 3600 - SIM.round * 120);
+  const start = Date.now();
+  const iv = setInterval(() => {
+    const bar = $('#sim-bar'); if (bar) bar.style.width = Math.max(0, 100 - (Date.now() - start) / limit * 100) + '%';
+  }, 50);
+  GR.timers.push(iv);
+  grLater(() => { clearInterval(iv); if (!SIM.answered) simonTimeUp(); }, limit);
+}
+function simonDo(id) {
+  if (!SIM || SIM.answered) return;
+  SIM.answered = true; SIM.myPose = id;
+  const act = SIMON_ACTS.find(a => a[0] === id);
+  if (!SIM.says) { SIM.mood = 'surprised'; return simonResult(false, `Oops! Simon didn't say! You did "${act[2]}".`); }
+  if (id === SIM.act[0]) { SIM.mood = 'laugh'; return simonResult(true, 'Great job! ✅'); }
+  SIM.mood = 'surprised';
+  simonResult(false, `Oops! Simon said to ${SIM.act[2]}, not "${act[2]}".`);
+}
+function simonTimeUp() {
+  SIM.answered = true;
+  if (SIM.says) { SIM.mood = 'sad'; simonResult(false, 'Too slow! Simon said to do it. 🐢'); }
+  else { SIM.mood = 'laugh'; simonResult(true, 'You stayed still! Simon didn\'t say! ✅'); }
+}
+function simonResult(good, msg) {
+  grClearTimers();
+  if (good) SIM.score++; else SIM.lives--;
+  SIM.best = Math.max(SIM.best, SIM.score);
+  simonDraw(msg);
+  if (SIM.lives <= 0) {
+    grLater(() => grBody(`<div class="gr-end">${pupSVG(SIM.leader, { pose: 'clap', mood: 'laugh' })}${pupSVG(GR.me, { pose: 'wave', mood: 'happy' })}
+      <h2>Game over!</h2><p>You got <b>${SIM.score}</b> right. ${SIM.score >= SIM.best && SIM.score > 0 ? '🏆 That\'s your best!' : ''}</p>
+      <button class="btn primary big" onclick="simonStart()">Play again</button> <button class="btn big" onclick="gamesMenu()">Other games</button></div>`), 1400);
+  } else grLater(simonRound, 1500);
+}
+
+// ===================== 2. SWEET TREAT TRAIL (color board game) =====================
+const TR_COLORS = [['Red', '#ef4444'], ['Orange', '#f97316'], ['Yellow', '#facc15'], ['Green', '#22c55e'], ['Blue', '#3b82f6'], ['Purple', '#a855f7']];
+const TR_TREATS = { 9: ['🧁', 'Cupcake Corner'], 18: ['🍭', 'Lollipop Lane'], 27: ['🍩', 'Donut Dip'], 35: ['🍪', 'Cookie Hill'] };
+const TR_JUMPS = { 4: [13, '🌈 Rainbow Bridge! Zoom ahead!'], 22: [30, '🍬 Gumball Shortcut! Zoom ahead!'] };
+const TR_STICKY = 32, TR_END = 41, TR_COLS = 7;
+let TR = null;
+function trSquares() {
+  const sq = []; let k = 0;
+  for (let i = 0; i <= TR_END; i++) {
+    if (i === 0) sq.push({ start: true });
+    else if (i === TR_END) sq.push({ end: true });
+    else if (TR_TREATS[i]) sq.push({ treat: TR_TREATS[i][0] });
+    else sq.push({ color: (k++) % 6 });
+  }
+  return sq;
+}
+function trailStart() {
+  grClearTimers(); grTitle('🍭 Sweet Treat Trail'); grLog('Sweet Treat Trail');
+  const players = [GR.me, ...grOthers().slice(0, 2)];
+  TR = { sq: trSquares(), players, pos: players.map(() => 0), stuck: players.map(() => false), turn: 0, card: null, msg: `Draw a card and move to the next square of that color. First to the 🍦 Ice Cream Party wins!`, over: false, busy: false };
+  trDraw();
+}
+function trCardHTML(c) {
+  if (!c) return `<div class="tr-card back">🍬</div>`;
+  if (c.treat !== undefined) return `<div class="tr-card"><span class="tr-pic">${TR_TREATS[c.treat][0]}</span></div>`;
+  const col = TR_COLORS[c.color][1];
+  return `<div class="tr-card">${Array(c.double ? 2 : 1).fill(`<span class="tr-dot" style="background:${col}"></span>`).join('')}</div>`;
+}
+function trDraw() {
+  const cells = TR.sq.map((q, i) => {
+    const row = Math.floor(i / TR_COLS), c = i % TR_COLS, col = row % 2 ? TR_COLS - 1 - c : c;
+    const bg = q.start ? '#ffffff' : q.end ? '#fde68a' : q.treat ? '#fbcfe8' : TR_COLORS[q.color][1];
+    let label = q.start ? 'Start' : q.end ? '🍦 Party!' : q.treat || '';
+    if (TR_JUMPS[i]) label = TR_JUMPS[i][1].slice(0, 2);
+    if (i === TR_STICKY) label = '🍯';
+    const toks = TR.players.map((p, n) => TR.pos[n] === i ? `<span class="tr-tok">${pupSVG(p, { size: 22 })}</span>` : '').join('');
+    return `<div class="tr-sq" style="grid-row:${row + 1};grid-column:${col + 1};background:${bg}"><span class="tr-lbl ${q.start || q.end ? 'word' : ''}">${label}</span>${toks}</div>`;
+  }).join('');
+  const who = TR.players[TR.turn];
+  grBody(`<div class="tr-wrap"><div class="tr-board">${cells}</div>
+    <div class="tr-side">
+      ${TR.players.map((p, n) => `<div class="tr-pl ${n === TR.turn && !TR.over ? 'on' : ''}">${pupSVG(p, { size: 34 })}<b>${n === 0 ? 'You' : PUPS[p].name}</b>${TR.stuck[n] ? ' 🍯' : ''}</div>`).join('')}
+      ${trCardHTML(TR.card)}
+      <p class="gr-msg">${TR.msg}</p>
+      ${TR.over ? `<button class="btn primary" onclick="trailStart()">Play again</button> <button class="btn" onclick="gamesMenu()">Other games</button>`
+        : TR.turn === 0 && !TR.busy ? `<button class="btn primary big" onclick="trTurn()">Draw a card 🃏</button>` : `<p>${PUPS[who].name} is drawing…</p>`}
+      <small class="tr-help">🌈 🍬 = shortcut · 🍯 = sticky honey, miss a turn · treat cards send you to that treat!</small>
+    </div></div>`);
+}
+function trTurn() {
+  if (TR.over || TR.busy) return;
+  const n = TR.turn, name = n === 0 ? 'You' : PUPS[TR.players[n]].name;
+  if (TR.stuck[n]) {
+    TR.stuck[n] = false; TR.card = null;
+    TR.msg = `${name} ${n === 0 ? 'are' : 'is'} stuck in sticky honey 🍯 and miss${n === 0 ? '' : 'es'} this turn.`;
+    return trNext();
+  }
+  const r = Math.random(); let card;
+  if (r < 0.12) card = { treat: +grPick(Object.keys(TR_TREATS)) };
+  else card = { color: Math.floor(Math.random() * 6), double: r > 0.75 };
+  TR.card = card;
+  let to;
+  if (card.treat !== undefined) {
+    to = card.treat;
+    TR.msg = `${name} drew ${TR_TREATS[to][0]} and ${to < TR.pos[n] ? 'go back' : 'jump'} to ${TR_TREATS[to][1]}!`;
+  } else {
+    to = TR.pos[n];
+    for (let t = 0; t < (card.double ? 2 : 1); t++) {
+      let j = to + 1;
+      while (j < TR_END && TR.sq[j].color !== card.color) j++;
+      to = j;
+    }
+    TR.msg = `${name} drew ${card.double ? 'double ' : ''}${TR_COLORS[card.color][0]}.`;
+  }
+  TR.pos[n] = to;
+  if (TR_JUMPS[to]) { TR.pos[n] = TR_JUMPS[to][0]; TR.msg += ' ' + TR_JUMPS[to][1]; }
+  if (TR.pos[n] === TR_STICKY) { TR.stuck[n] = true; TR.msg += ' Uh oh, sticky honey! 🍯 Miss the next turn.'; }
+  if (TR.pos[n] === TR_END) {
+    TR.over = true;
+    TR.msg = n === 0 ? `🎉 You made it to the Ice Cream Party first! You win! 🍦` : `🍦 ${PUPS[TR.players[n]].name} made it to the Ice Cream Party first! Good game!`;
+    return trDraw();
+  }
+  trNext();
+}
+function trNext() {
+  TR.turn = (TR.turn + 1) % TR.players.length;
+  TR.busy = TR.turn !== 0;
+  trDraw();
+  if (TR.turn !== 0) grLater(() => { TR.busy = false; trTurn(); }, 1300);
+}
+
+// ===================== 3. POISON THE CANDY =====================
+const CANDY = ['🍬', '🍭', '🍫', '🍩', '🧁', '🍪', '🍡', '🍮', '🍰', '🍦', '🥧', '🍓'];
+let PC = null;
+function poisonStart() {
+  grClearTimers(); grTitle('🍬 Poison the Candy'); grLog('Poison the Candy');
+  PC = { opp: grPick(grOthers()), phase: 'hide1', poison: -1, candies: [], themScore: 0, meScore: 0, count: 0, msg: '' };
+  pcNewCandies();
+  PC.msg = `${PUPS[PC.opp].name} is covering their eyes 🙈. Click one candy to make it the secret <b>POISON</b> candy!`;
+  pcDraw();
+}
+function pcNewCandies() { PC.candies = grShuffle(CANDY.slice()).map(e => ({ e, eaten: false })); PC.poison = -1; PC.count = 0; }
+function pcDraw() {
+  const p = PC.phase;
+  const oppPose = p === 'hide1' ? 'eyes' : p === 'eat1' ? 'eat' : 'stand';
+  const oppMood = PC.oppMood || 'happy';
+  const myPose = p === 'hide2' ? 'eyes' : p === 'eat2' ? 'eat' : 'stand';
+  grBody(`<div class="gr-stats"><span>${PUPS[PC.opp].name}: <b>${PC.themScore === null ? '…' : PC.themScore}</b> safe candies</span><span>You: <b>${PC.meScore === null ? '…' : PC.meScore}</b> safe candies</span></div>
+    <div class="pc-scene">
+      <div class="gr-pal">${pupSVG(PC.opp, { pose: oppPose, mood: oppMood, size: 100 })}<small>${PUPS[PC.opp].name}</small></div>
+      <div class="pc-table">${PC.candies.map((c, i) => `<button class="pc-candy ${c.eaten ? 'eaten' : ''} ${c.bad ? 'bad' : ''}" onclick="pcClick(${i})" ${c.eaten ? 'disabled' : ''}>${c.bad ? '🤢' : c.eaten ? '' : c.e}${p === 'eat1' && i === PC.poison && !c.eaten ? '<i>☠️</i>' : ''}</button>`).join('')}</div>
+      <div class="gr-pal gr-you">${pupSVG(GR.me, { pose: myPose, mood: PC.myMood || 'happy', size: 100 })}<small>You</small></div>
+    </div>
+    <p class="gr-msg">${PC.msg}</p>
+    <div class="gr-center">${p === 'hide2' ? `<button class="btn primary big" onclick="pcOppHides()">🙈 I'm not peeking!</button>` : ''}
+    ${p === 'end' ? `<button class="btn primary big" onclick="poisonStart()">Play again</button> <button class="btn big" onclick="gamesMenu()">Other games</button>` : ''}</div>`);
+}
+function pcClick(i) {
+  if (PC.phase === 'hide1') {
+    PC.poison = i; PC.phase = 'eat1';
+    PC.msg = `Shh! 🤫 Only you know which one it is (the ☠️ one). ${PUPS[PC.opp].name} opens their eyes and starts eating…`;
+    pcDraw(); grLater(pcOppEat, 1400);
+  } else if (PC.phase === 'eat2') {
+    const c = PC.candies[i]; if (c.eaten) return;
+    c.eaten = true;
+    if (i === PC.poison) {
+      c.bad = true; PC.myMood = 'yuck'; PC.meScore = PC.count; PC.phase = 'done2';
+      PC.msg = `☠️ POISON! Bleh! 🤢 That was the yucky one! You ate <b>${PC.count}</b> safe candies.`;
+      pcDraw(); grLater(pcEnd, 2000);
+    } else { PC.count++; PC.myMood = 'laugh'; PC.msg = `Yum! ${c.e} That's <b>${PC.count}</b>. Pick another one… if you dare!`; pcDraw(); }
+  }
+}
+function pcOppEat() {
+  const left = PC.candies.map((c, i) => c.eaten ? -1 : i).filter(i => i >= 0);
+  const i = grPick(left), c = PC.candies[i];
+  c.eaten = true;
+  if (i === PC.poison) {
+    c.bad = true; PC.oppMood = 'yuck'; PC.themScore = PC.count;
+    PC.msg = `☠️ POISON! ${PUPS[PC.opp].name} ate the yucky one! Bleh! 🤢 They got <b>${PC.count}</b> safe candies.`;
+    pcDraw();
+    grLater(() => { PC.phase = 'hide2'; pcNewCandies(); PC.oppMood = 'happy'; PC.msg = `Your turn to eat! Cover your eyes while ${PUPS[PC.opp].name} picks the poison candy.`; pcDraw(); }, 2300);
+  } else {
+    PC.count++; PC.oppMood = 'laugh';
+    PC.msg = `${PUPS[PC.opp].name} ate ${c.e}. Yum! That's <b>${PC.count}</b>.`;
+    pcDraw(); grLater(pcOppEat, 1000);
+  }
+}
+function pcOppHides() {
+  PC.phase = 'picking'; PC.msg = `${PUPS[PC.opp].name} is choosing… 🤔`; pcDraw();
+  grLater(() => { PC.poison = Math.floor(Math.random() * PC.candies.length); PC.phase = 'eat2'; PC.myMood = 'happy'; PC.msg = 'Okay, open your eyes! 👀 Click candies to eat them. Watch out for the poison one!'; pcDraw(); }, 1300);
+}
+function pcEnd() {
+  PC.phase = 'end';
+  const a = PC.meScore, b = PC.themScore;
+  PC.myMood = a > b ? 'laugh' : a < b ? 'sad' : 'happy';
+  PC.oppMood = a < b ? 'laugh' : 'happy';
+  PC.msg = a > b ? `🎉 You win! You ate ${a} safe candies and ${PUPS[PC.opp].name} ate ${b}.`
+    : a < b ? `${PUPS[PC.opp].name} wins this time, ${b} to ${a}. Good game! 🤝` : `It's a tie! ${a} to ${b}. 🤝`;
+  pcDraw();
+}
+
+// ===================== 4. MAKE THE TEACHER MAD =====================
+const SILLY = [['✈️', 'threw a paper airplane'], ['🤪', 'made a funny face'], ['💃', 'did a wiggle dance'], ['🖍️', 'drew a doodle on the desk'], ['🐸', 'hopped like a frog'], ['🎶', 'hummed a silly song'], ['🧻', 'made a paper hat'], ['🍌', 'balanced a banana on their nose']];
+const BOARD_LINES = ['2 + 2 = 4', 'Spelling: apple', 'The cat sat on the mat.', '5 - 3 = 2', 'Dogs have 4 legs.', 'Read page 10', '10 + 10 = 20', 'Be kind!'];
+let TM = null;
+function teacherStart() {
+  grClearTimers(); grTitle('🍎 Make the Teacher Mad'); grLog('Make the Teacher Mad');
+  TM = { state: 'back', grumpy: 0, chances: 3, mischief: 0, holding: false, silly: grPick(SILLY), floor: [], board: [], say: '', over: false };
+  grBody(`<p class="gr-say">Ms. Maple is writing on the board. While her back is turned, <b>hold the Silly button</b> (or the space bar) to be silly!</p>
+    <p class="gr-say">When she turns around and sees the mess, she gets grumpier. Fill her 😤 Grumpy meter to win.<br>But if she <b>catches you</b> being silly, you lose a chance! Watch for "Hmm?" 🤔 — that means she's about to turn!</p>
+    <div class="gr-center"><button class="btn primary big" onclick="tmGo()">Start! ▶</button></div>`);
+}
+function tmGo() {
+  tmDraw();
+  GR.timers.push(setInterval(tmTick, 100));
+  tmBack();
+  GR.keys = {
+    d: e => { if (e.code === 'Space') { e.preventDefault(); e.stopPropagation(); tmHold(true); } },
+    u: e => { if (e.code === 'Space') { e.preventDefault(); e.stopPropagation(); tmHold(false); } }
+  };
+  window.addEventListener('keydown', GR.keys.d, true); window.addEventListener('keyup', GR.keys.u, true);
+}
+function tmSpeed() { return 1 - TM.grumpy / 200; }   // she gets quicker as she gets grumpier
+function tmBack() {
+  if (TM.over) return;
+  TM.state = 'back'; TM.say = '';
+  TM.board.push(grPick(BOARD_LINES)); if (TM.board.length > 4) TM.board.shift();
+  tmDraw();
+  grLater(tmWarn, (1600 + Math.random() * 2800) * tmSpeed());
+}
+function tmWarn() {
+  if (TM.over) return;
+  TM.state = 'warn'; TM.say = 'Hmm? 🤔'; tmDraw();
+  grLater(tmFront, Math.random() < 0.2 ? 350 : 750 * tmSpeed() + 150);
+}
+function tmFront() {
+  if (TM.over) return;
+  TM.state = 'front';
+  if (TM.holding) return tmCaught();
+  if (TM.mischief > 0) {
+    TM.grumpy = Math.min(100, TM.grumpy + TM.mischief);
+    TM.say = TM.grumpy >= 100 ? 'WHO DID ALL THIS?! 😤' : grPick(['Who made this mess?! 😠', 'Hey! What is going on here?', 'Hmmph! Somebody is being silly!', 'Is that a paper airplane?!']);
+    TM.mischief = 0;
+  } else TM.say = grPick(['Good, everyone is working. 🙂', 'Nice and quiet. 🙂', 'Keep up the good work!']);
+  tmDraw();
+  if (TM.grumpy >= 100) return grLater(tmWin, 1800);
+  grLater(tmBack, (1300 + Math.random() * 1300));
+}
+function tmCaught() {
+  TM.chances--; TM.holding = false; TM.mischief = 0;
+  TM.say = `${PUPS[GR.me].name}! I saw that! 😠 Back to work, please.`;
+  TM.caught = true; tmDraw(); TM.caught = false;
+  if (TM.chances <= 0) return grLater(tmLose, 1800);
+  grLater(tmBack, 2000);
+}
+function tmHold(on) {
+  if (!TM || TM.over || on === TM.holding) return;
+  TM.holding = on;
+  if (on) { TM.silly = grPick(SILLY); if (TM.state === 'front') return tmCaught(); }
+  tmDraw();
+}
+function tmTick() {
+  if (!TM || TM.over || !TM.holding) return;
+  if (TM.state === 'front') return tmCaught();
+  TM.mischief += 0.9;
+  if (Math.random() < 0.08 && TM.floor.length < 24) { TM.floor.push(TM.silly[0]); }
+  tmMeters();
+}
+function tmMeters() {
+  const g = $('#tm-g'), m = $('#tm-m');
+  if (g) g.style.width = TM.grumpy + '%';
+  if (m) m.style.width = Math.min(100, TM.grumpy + TM.mischief) + '%';
+  const f = $('#tm-floor'); if (f) f.innerHTML = TM.floor.map((e, i) => `<span style="left:${(i * 37) % 92}%;top:${(i * 53) % 70}%">${e}</span>`).join('');
+}
+function tmDraw() {
+  if (!TM) return;
+  const st = TM.state, back = st === 'back';
+  const mood = TM.caught ? 'mad' : st === 'front' ? (TM.grumpy > 15 && TM.say && !TM.say.includes('🙂') && !TM.say.includes('good') ? 'mad' : 'happy') : 'surprised';
+  const kids = grOthers();
+  grBody(`<div class="gr-stats"><span>Chances: ${'❤️'.repeat(TM.chances)}${'🤍'.repeat(3 - TM.chances)}</span><span>😤 Grumpy meter</span></div>
+  <div class="gr-timer tm-meter"><div class="tm-pend" id="tm-m" style="width:${Math.min(100, TM.grumpy + TM.mischief)}%"></div><div class="tm-g" id="tm-g" style="width:${TM.grumpy}%"></div></div>
+  <div class="tm-room">
+    <div class="tm-board">${TM.board.map(l => `<div>${l}</div>`).join('')}</div>
+    <div class="tm-teacher ${st === 'warn' ? 'wiggle' : ''}">${TM.say ? `<div class="gr-bubble">${TM.say}</div>` : ''}${pupSVG('maple', { back, pose: back ? 'write' : TM.caught ? 'stand' : 'stand', mood, red: TM.grumpy / 180, size: 120 })}</div>
+    <div class="tm-floor" id="tm-floor"></div>
+    <div class="tm-desks">
+      ${kids.map(k => `<div class="tm-desk">${pupSVG(k, { size: 56, mood: back ? 'laugh' : 'happy' })}<div class="desk"></div></div>`).join('')}
+      <div class="tm-desk me">${TM.holding ? `<div class="gr-bubble small">${TM.silly[0]}</div>` : ''}${pupSVG(GR.me, { size: 70, pose: TM.holding ? 'jump' : 'stand', mood: TM.caught ? 'surprised' : TM.holding ? 'laugh' : 'happy' })}<div class="desk"></div><small>You</small></div>
+    </div>
+  </div>
+  <div class="gr-center"><button id="tm-btn" class="btn primary big tm-btn ${TM.holding ? 'on' : ''}">🤪 Hold to be SILLY!</button></div>
+  <p class="gr-msg">${TM.holding ? `You ${TM.silly[1]}! ${TM.silly[0]}` : 'Press and hold the button (or space bar) while her back is turned.'}</p>`);
+  const b = $('#tm-btn');
+  b.onpointerdown = e => { e.preventDefault(); tmHold(true); };
+  b.onpointerup = b.onpointerleave = b.onpointercancel = () => tmHold(false);
+  tmMeters();
+}
+function tmEnd(html) { TM.over = true; grClearTimers(); grStopKeys(); grBody(`<div class="gr-end">${html}<br><button class="btn primary big" onclick="teacherStart()">Play again</button> <button class="btn big" onclick="gamesMenu()">Other games</button></div>`); }
+function tmWin() {
+  tmEnd(`${pupSVG('maple', { mood: 'laugh', pose: 'up' })}${pupSVG(GR.me, { mood: 'laugh', pose: 'wave' })}
+    <h2>You did it! Ms. Maple got grumpy! 😤</h2>
+    <p>She takes a big deep breath… then she starts to laugh! 😂<br>"You silly pups! Okay, let's all clean up together."</p>
+    <p>Everyone helps tidy the classroom 🧹 and says sorry. Ms. Maple gives out stickers ⭐ for being good helpers.</p>`);
+}
+function tmLose() {
+  tmEnd(`${pupSVG('maple', { mood: 'happy', pose: 'clap' })}${pupSVG(GR.me, { mood: 'sad' })}
+    <h2>Caught three times!</h2><p>Ms. Maple smiles: "Nice try, ${PUPS[GR.me].name}! Let's finish our work, then it's recess." 🙂</p>`);
+}
+
+// ---------- styles ----------
+(function () {
+  const css = `
+#gr { position: fixed; inset: 0; z-index: 45; background: linear-gradient(#bfe3ff, #e9f7e4); color: #1d2b3a; display: none; flex-direction: column; overflow: hidden; }
+#gr.open { display: flex; }
+.gr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; background: #ffffffcc; box-shadow: 0 2px 8px #0002; }
+.gr-top b { font-size: 1.15rem; text-align: center; }
+#gr-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#gr .btn.big { font-size: 1.1rem; padding: 10px 20px; }
+.gr-say { max-width: 620px; text-align: center; font-size: 1.05rem; margin: 4px; }
+.gr-pick, .gr-games { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.gr-card, .gr-game { background: #fff; border: 3px solid #fff; border-radius: 18px; padding: 10px; display: flex; flex-direction: column; align-items: center; cursor: pointer; box-shadow: 0 3px 10px #0002; color: #1d2b3a; font: inherit; }
+.gr-card:hover, .gr-game:hover { border-color: #2f80ed; transform: translateY(-2px); }
+.gr-game { width: 200px; min-height: 140px; gap: 4px; }
+.gr-game span { font-size: 2.4rem; }
+.gr-game small, .gr-card small { color: #64748b; text-align: center; }
+.gr-me { display: flex; align-items: center; gap: 12px; background: #fff8; border-radius: 16px; padding: 6px 14px; }
+.gr-stats { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; background: #fff; border-radius: 12px; padding: 6px 14px; }
+.gr-stage { display: flex; flex-direction: column; align-items: center; }
+.gr-leader, .gr-pal { display: flex; flex-direction: column; align-items: center; position: relative; }
+.gr-row { display: flex; gap: 20px; align-items: flex-end; }
+.gr-you small { font-weight: bold; color: #2f80ed; }
+.gr-bubble { background: #fff; border-radius: 16px; padding: 8px 14px; font-weight: bold; font-size: 1.15rem; box-shadow: 0 2px 8px #0002; position: relative; margin-bottom: 6px; text-align: center; }
+.gr-bubble::after { content: ''; position: absolute; bottom: -8px; left: 50%; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.gr-bubble.small { font-size: 1.4rem; padding: 2px 8px; position: absolute; top: -34px; }
+.gr-timer { width: min(500px, 90%); height: 14px; background: #fff; border-radius: 8px; overflow: hidden; position: relative; }
+#sim-bar { height: 100%; background: #22c55e; }
+.gr-msg { font-size: 1.1rem; font-weight: bold; text-align: center; min-height: 1.4em; margin: 2px; }
+.gr-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 620px; width: 100%; }
+.gr-act { background: #fff; border: 2px solid #dbe4ee; border-radius: 14px; padding: 8px 4px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; color: #1d2b3a; }
+.gr-act span { font-size: 1.7rem; }
+.gr-act:disabled { opacity: .5; }
+.gr-center { text-align: center; }
+.gr-end { text-align: center; background: #fff; border-radius: 20px; padding: 16px 24px; max-width: 560px; }
+.pup.jump { animation: grJump .5s ease-in-out infinite alternate; }
+.pup.spin { animation: grSpin 1s linear infinite; }
+@keyframes grJump { to { transform: translateY(-12px); } }
+@keyframes grSpin { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+.tr-wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.tr-board { display: grid; grid-template-columns: repeat(7, 62px); grid-template-rows: repeat(6, 62px); gap: 4px; background: #fff7; padding: 8px; border-radius: 16px; }
+.tr-sq { border-radius: 12px; position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; border: 2px solid #fff; box-shadow: inset 0 -3px #0002; }
+.tr-lbl { position: absolute; top: 2px; left: 0; right: 0; text-align: center; font-size: .8rem; font-weight: bold; }
+.tr-sq .tr-lbl { font-size: 1.3rem; }
+.tr-sq .tr-lbl.word { font-size: .75rem; }
+.tr-tok svg { display: block; }
+.tr-side { background: #fff; border-radius: 16px; padding: 12px; width: 230px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.tr-pl { display: flex; align-items: center; gap: 6px; width: 100%; padding: 2px 8px; border-radius: 10px; }
+.tr-pl.on { background: #fde68a; }
+.tr-card { width: 90px; height: 120px; border-radius: 12px; background: #fff; border: 3px solid #f472b6; display: flex; flex-direction: column; gap: 8px; align-items: center; justify-content: center; box-shadow: 0 3px 8px #0003; }
+.tr-card.back { background: repeating-linear-gradient(45deg, #fbcfe8, #fbcfe8 8px, #fff 8px, #fff 16px); font-size: 2rem; }
+.tr-dot { width: 46px; height: 32px; border-radius: 8px; display: block; }
+.tr-pic { font-size: 3rem; }
+.tr-help { color: #64748b; text-align: center; }
+@media (max-width: 560px) { .tr-board { grid-template-columns: repeat(7, 44px); grid-template-rows: repeat(6, 44px); } .gr-acts { grid-template-columns: repeat(2, 1fr); } }
+.pc-scene { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.pc-table { display: grid; grid-template-columns: repeat(4, 60px); gap: 8px; background: #c08457; padding: 14px; border-radius: 50%/30%; box-shadow: inset 0 -6px #0003; padding: 24px 30px; }
+.pc-candy { width: 60px; height: 60px; font-size: 2.2rem; border-radius: 50%; border: none; background: #fff; cursor: pointer; position: relative; box-shadow: 0 3px 6px #0003; }
+.pc-candy.eaten { background: #fff5; box-shadow: none; }
+.pc-candy.bad { background: #bbf7d0; }
+.pc-candy i { position: absolute; top: -6px; right: -6px; font-size: 1rem; font-style: normal; }
+.tm-meter { height: 20px; }
+.tm-meter .tm-pend, .tm-meter .tm-g { position: absolute; left: 0; top: 0; bottom: 0; }
+.tm-pend { background: #fecaca; } .tm-g { background: #ef4444; }
+.tm-room { position: relative; width: min(680px, 100%); height: 400px; background: linear-gradient(#fef3c7 0 62%, #d6b48a 62%); border-radius: 18px; overflow: hidden; box-shadow: 0 3px 10px #0002; }
+.tm-board { position: absolute; top: 14px; left: 10%; width: 80%; height: 130px; background: #1f5135; border: 8px solid #8b5a2b; border-radius: 6px; color: #f8fafc; font-family: 'Comic Sans MS', cursive; padding: 6px 14px; font-size: 1rem; }
+.tm-teacher { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.tm-teacher.wiggle svg { animation: grWig .15s linear infinite alternate; }
+@keyframes grWig { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.tm-floor { position: absolute; left: 4%; right: 4%; top: 64%; bottom: 4%; pointer-events: none; }
+.tm-floor span { position: absolute; font-size: 1.3rem; }
+.tm-desks { position: absolute; bottom: 6px; left: 0; right: 0; display: flex; justify-content: space-around; align-items: flex-end; }
+.tm-desk { display: flex; flex-direction: column; align-items: center; position: relative; }
+.tm-desk .desk { width: 80px; height: 22px; background: #a16207; border-radius: 4px; margin-top: -26px; box-shadow: 0 4px #713f12; }
+.tm-desk.me small { font-weight: bold; color: #1d4ed8; margin-top: 6px; }
+.tm-btn { user-select: none; -webkit-user-select: none; touch-action: none; font-size: 1.3rem !important; padding: 14px 28px !important; }
+.tm-btn.on { background: #f97316 !important; transform: scale(1.05); }
+`;
+  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+})();
+
+// ---------- a Games button in the quick bar ----------
+const _quickBarGames = quickBar;
+quickBar = function () { return S ? _quickBarGames() + '<button class="qb" onclick="openGames()"><span>🎲</span>Games</button>' : ''; };
 
 </script>
 </body>

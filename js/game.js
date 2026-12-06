@@ -754,6 +754,8 @@ const HOME_ACTIONS = [
     fn: () => feedKittens() },
   { id: 'gamenight', icon: '🎲', name: 'Host Game Night', hint: '5–10 PM · neighbors, family & friends',
     fn: () => gameNight() },
+  { id: 'capyboard', icon: '♨️', name: 'Play Capybara Hot Springs', hint: () => typeof hasToy === 'function' && hasToy('capyboard') ? 'Board game · friends & robots' : 'Buy it at the Mall (Toys) · $20',
+    fn: () => capyGame() },
   { id: 'photo', icon: '📷', name: 'Take a Photo', hint: () => has('camera') ? `${S.hob ? S.hob.photos.length : 0} in your album` : 'Needs a camera (Mall)',
     fn: () => takePhoto() },
   { id: 'mailbox', icon: '📬', name: 'Check the Mailbox', hint: () => { const n = S.mail ? unreadMail() : 0; return n ? `${n} new!` : 'Letters, bills, packages'; },
