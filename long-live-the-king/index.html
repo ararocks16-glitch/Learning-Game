@@ -96,7 +96,7 @@ footer{padding:8px 14px 14px;color:var(--dim);font-size:14px;text-align:center}
 <!-- Title -->
 <div class="ov on" id="ovTitle"><div class="card">
   <h2>Long Live the King!</h2>
-  <p>You are a soldier in the King's army. The Shadow Raiders are marching on the castle. Blast them with your weapon, collect coins, and keep the King safe!</p>
+  <p>You are the leader of the King's army. The King and your team march behind you wherever you go. The Shadow Raiders are coming! Blast them with your weapon, collect coins, and keep the King safe!</p>
   <p class="muted" id="bestLine"></p>
   <div class="row-btns"><button class="big" id="bStart">Start the battle</button><button class="ghost" data-help>How to play</button></div>
 </div></div>
@@ -111,6 +111,9 @@ footer{padding:8px 14px 14px;color:var(--dim);font-size:14px;text-align:center}
     <li>Press <b>1</b>, <b>2</b>, <b>3</b>, <b>4</b> or <b>5</b> to switch to a weapon you own.</li>
     <li>On a tablet or phone, use the arrow pad and the big red <b>Z</b> button.</li>
   </ul>
+  <h3>Your team</h3>
+  <ul><li>The King and 3 warriors (Sir Tom, Lady Rose and Sir Max) march behind you in a line, wherever you go.</li>
+  <li>Your warriors blast the bad guys too, but their blasts are small. Your blasts do the most damage!</li></ul>
   <h3>Moving</h3>
   <ul><li>Arrow keys or W A S D. Press <b>P</b> to pause.</li></ul>
   <h3>Lives</h3>
@@ -248,9 +251,20 @@ function person(x,y,o){
 /* ---------- game ---------- */
 function newGame(){
  S={lives:5,coins:0,wave:0,score:0,owned:[1,0,0,0,0],wpn:0,t:0,shake:0,banner:0,
-  p:{x:230,y:H/2,r:17,dx:1,dy:0,cd:0,inv:0,walk:0},shots:[],bolts:[],foes:[],fx:[],queue:[],spawnT:0,over:false};
+  p:{x:340,y:H/2,r:17,dx:1,dy:0,cd:0,inv:0,walk:0},shots:[],bolts:[],foes:[],fx:[],queue:[],spawnT:0,over:false,trail:[],allies:makeAllies()};
+ for(let x=340;x>=150;x-=4)S.trail.push({x,y:H/2});
  closeAll();nextWave(true);
  if(hintCount<2){showHint();hintCount++;store.set('lltk_hints',hintCount)}
+}
+const GAP=11;
+function makeAllies(){
+ return [{n:'Sir Tom',body:'#2f7d4f',plume:'#f2c14e',skin:'#a86c43'},{king:1},{n:'Lady Rose',body:'#8a2f9c',plume:'#fff',skin:'#f1c6a0'},{n:'Sir Max',body:'#c25a1b',plume:'#2448b8',skin:'#7a4a2c'}]
+  .map((a,i)=>Object.assign(a,{x:340-(i+1)*GAP*4,y:H/2,walk:0,cd:.6+i*.3,dx:1,dy:0}));
+}
+function allyFire(a){
+ let best=null,bd=430;for(const f of S.foes){const d=Math.hypot(f.x-a.x,f.y-a.y);if(d<bd&&f.x<W-10){bd=d;best=f}}
+ if(!best)return;const ang=Math.atan2(best.y-a.y,best.x-a.x);a.dx=Math.cos(ang);a.dy=Math.sin(ang);
+ S.shots.push({x:a.x+Math.cos(ang)*22,y:a.y-2+Math.sin(ang)*22,vx:Math.cos(ang)*480,vy:Math.sin(ang)*480,r:3.5,dmg:.34,col:a.king?'#fff3a8':'#bfe9ff',ally:1,hit:new Set()});
 }
 function nextWave(first){
  S.wave++;S.queue=[];const n=S.wave,cnt=3+n*2;
@@ -303,7 +317,11 @@ function update(dt){
  const p=S.p;S.t+=dt;S.shake=Math.max(0,S.shake-dt);S.banner-=dt;
  const mx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),my=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
  if(mx||my){const l=Math.hypot(mx,my);p.x+=mx/l*230*dt;p.y+=my/l*230*dt;p.dx=mx/l;p.dy=my/l;p.walk+=dt*12}
- p.x=clamp(p.x,150,W-20);p.y=clamp(p.y,44,H-26);p.cd-=dt;p.inv-=dt;
+ p.x=clamp(p.x,150,W-20);p.y=clamp(p.y,44,H-26);
+ if(Math.hypot(p.x-S.trail[0].x,p.y-S.trail[0].y)>=4){S.trail.unshift({x:p.x,y:p.y});if(S.trail.length>GAP*S.allies.length+5)S.trail.pop()}
+ S.allies.forEach((a,i)=>{const t=S.trail[Math.min(S.trail.length-1,(i+1)*GAP)],ox=a.x,oy=a.y;a.x+=(t.x-a.x)*Math.min(1,dt*8);a.y+=(t.y-a.y)*Math.min(1,dt*8);
+  const m=Math.hypot(a.x-ox,a.y-oy);if(m>.3){a.walk+=dt*12;if(!a.aimT){a.dx=(a.x-ox)/m;a.dy=(a.y-oy)/m}}a.aimT=Math.max(0,(a.aimT||0)-dt);
+  if(!a.king){a.cd-=dt;if(a.cd<=0){a.cd=1.1+Math.random()*.5;allyFire(a);a.aimT=.4}}});p.cd-=dt;p.inv-=dt;
  if(keys.z&&p.cd<=0)fire();
  if(S.queue.length){S.spawnT-=dt;if(S.spawnT<=0){spawn(S.queue.shift());S.spawnT=Math.max(.35,1.15-S.wave*.06)*(.6+Math.random()*.8)}}
  for(const b of S.shots){b.x+=b.vx*dt;b.y+=b.vy*dt}
@@ -334,20 +352,22 @@ function draw(){
  const t=S?S.t:performance.now()/1000;
  g.save();
  if(S&&S.shake>0)g.translate((Math.random()-.5)*16*S.shake,(Math.random()-.5)*16*S.shake);
- g.drawImage(bg,0,0,W,H);drawKing(t);
+ g.drawImage(bg,0,0,W,H);if(!S)drawKing(t);
  const list=[];
- if(S){for(const f of S.foes)list.push(f);list.push(S.p)}else list.push({x:260,y:H/2+40,hero:1,walk:0,dx:1,dy:0,inv:0});
+ if(S){for(const f of S.foes)list.push(f);for(const a of S.allies)list.push(a);list.push(S.p)}else list.push({x:260,y:H/2+40,hero:1,walk:0,dx:1,dy:0,inv:0});
  list.sort((a,b)=>a.y-b.y);
  for(const o of list){
   if(o===S?.p||o.hero){if(o.inv>0&&Math.floor(t*12)%2)continue;
    person(o.x,o.y,{body:'#2448b8',trim:'#f2c14e',skin:'#e9b48a',helm:'#d3d9e3',plume:'#d6343f',crest:'#f2c14e',face:o.dx<-.3?-1:1,walk:o.walk,aim:Math.atan2(o.dy,o.dx),glow:WEAPONS[S?S.wpn:0].col});continue}
+  if(o.king){person(o.x,o.y,{body:'#b3242f',trim:'#fff',skin:'#f1c6a0',beard:1,king:1,cape:'#7d1020',crest:'#f2c14e',face:o.dx<-.3?-1:1,walk:o.walk});continue}
+  if(o.n){person(o.x,o.y,{body:o.body,trim:'#f2c14e',skin:o.skin,helm:'#d3d9e3',plume:o.plume,face:o.dx<-.3?-1:1,walk:o.walk,s:.9,aim:Math.atan2(o.dy,o.dx),gun:'#9aa4b5',glow:'#bfe9ff'});continue}
   const a=Math.atan2(S.p.y-o.y,S.p.x-o.x);
   person(o.x,o.y,{body:o.body,trim:o.trim,skin:o.skin,helm:'#3b3f4a',spikes:1,mad:1,face:Math.cos(a)<0?-1:1,walk:o.walk,s:o.s,flash:o.flash>0,cape:o.boss?'#1a1a1a':null,
    aim:o.shoot?a:null,gun:'#444',glow:'#ff5a3c'});
   if(o.max>1){const w=o.r*2;g.fillStyle='rgba(0,0,0,.5)';g.fillRect(o.x-w/2,o.y-o.r*2-18,w,6);g.fillStyle=o.boss?'#ff4d5e':'#ffb74d';g.fillRect(o.x-w/2,o.y-o.r*2-18,w*Math.max(0,o.hp/o.max),6)}
  }
  if(S){
-  for(const b of S.shots){const sp=Math.hypot(b.vx,b.vy);g.strokeStyle=b.col;g.globalAlpha=.45;g.lineWidth=b.r*1.6;g.lineCap='round';g.beginPath();g.moveTo(b.x,b.y);g.lineTo(b.x-b.vx/sp*b.r*4,b.y-b.vy/sp*b.r*4);g.stroke();g.globalAlpha=1;g.fillStyle=b.col;g.shadowColor=b.col;g.shadowBlur=16;g.beginPath();g.arc(b.x,b.y,b.r+2,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(b.x,b.y,b.r*.5,0,7);g.fill()}
+  for(const b of S.shots){const sp=Math.hypot(b.vx,b.vy);g.strokeStyle=b.col;g.globalAlpha=b.ally?.3:.45;g.lineWidth=b.r*1.6;g.lineCap='round';g.beginPath();g.moveTo(b.x,b.y);g.lineTo(b.x-b.vx/sp*b.r*4,b.y-b.vy/sp*b.r*4);g.stroke();g.globalAlpha=1;g.fillStyle=b.col;g.shadowColor=b.col;g.shadowBlur=16;g.beginPath();g.arc(b.x,b.y,b.r+2,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(b.x,b.y,b.r*.5,0,7);g.fill()}
   for(const b of S.bolts){g.fillStyle='#ff5a3c';g.shadowColor='#ff3b1f';g.shadowBlur=12;g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fill();g.fillStyle='#ffd0a0';g.beginPath();g.arc(b.x,b.y,b.r*.45,0,7);g.fill()}
   g.shadowBlur=0;
   for(const e of S.fx){const a=Math.max(0,e.life/e.max);g.globalAlpha=a;
